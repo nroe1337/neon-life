@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON//LIFE</title>
+<meta name="claude:search" content="A single-player or hot-seat cyberpunk board game in the spirit of The Game of Life. Spin a neon wheel, move across nine city districts, claim turf, buy chrome, recruit crew, fall in love and survive rivals to reach Last Light. Neon-noir look with rain, card decks and a hacking mini-game.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/orbitron@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rajdhani@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono@5/400.css">
+<style>
+:root{--bg:#05060b;--panel:#090c16;--line:rgba(0,240,255,.16);--cyan:#00f0ff;--mag:#ff2bd6;--txt:#cdd6ea;--dim:#6b7592;--red:#ff3b5c;--amber:#ffb347;--green:#39ff88}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:Rajdhani,system-ui,sans-serif;font-size:15px;overflow:hidden}
+button{font-family:inherit}
+.mono{font-family:'Share Tech Mono',ui-monospace,monospace}
+.orb,h1,h2,h3{font-family:Orbitron,Rajdhani,sans-serif;letter-spacing:.06em}
+#app{display:grid;grid-template-columns:290px 1fr 310px;grid-template-rows:54px 1fr;height:100vh}
+header{grid-column:1/4;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#060811,#0d0718 60%,#060811)}
+.logo{font-family:Orbitron;font-weight:700;font-size:19px;color:#fff;text-shadow:0 0 8px var(--mag),0 0 20px var(--mag);white-space:nowrap}
+.logo b{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+.hstat{font-size:13px;color:var(--dim);white-space:nowrap}.hstat b{color:#fff;font-weight:700}
+.sp{flex:1}
+.hb{background:transparent;border:1px solid var(--line);color:var(--txt);padding:6px 11px;border-radius:4px;cursor:pointer;font-weight:700;letter-spacing:.08em;font-size:12px}
+.hb:hover{border-color:var(--cyan);color:#fff;box-shadow:0 0 10px rgba(0,240,255,.3)}
+.hb.on{border-color:var(--mag);color:#fff;box-shadow:0 0 10px rgba(255,43,214,.35)}
+#hud,#side{background:var(--panel);overflow-y:auto;padding:12px 14px;border-right:1px solid var(--line)}
+#side{border-right:0;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px;padding-bottom:0}
+.who .nm{font-size:17px;color:#fff;text-shadow:0 0 8px var(--pc,var(--cyan))}
+.who .car{color:var(--dim);font-size:13px;margin-bottom:10px}
+.who .tag{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pc);box-shadow:0 0 8px var(--pc);margin-right:6px}
+.bar{margin:7px 0}.bar .l{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.1em;color:var(--dim)}.bar .l b{color:#fff}
+.bar .t{height:9px;background:#141a2b;border-radius:2px;position:relative;overflow:hidden;margin-top:3px}
+.bar .f{position:absolute;left:0;top:0;bottom:0;transition:width .4s}
+.bar .cap{position:absolute;top:0;bottom:0;right:0;background:repeating-linear-gradient(45deg,#2a0d18,#2a0d18 3px,#160810 3px,#160810 6px)}
+.eddies{font-size:26px;color:var(--green);text-shadow:0 0 10px rgba(57,255,136,.5);margin:8px 0 4px}
+.row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-bottom:1px dashed #1a2033}.row span{color:var(--dim)}.row b{color:#fff;text-align:right}
+.sect{margin:12px 0 5px;font-size:11px;letter-spacing:.2em;color:var(--mag);display:flex;justify-content:space-between}.sect span{color:var(--dim)}
+.rep{display:grid;grid-template-columns:60px 1fr 28px;align-items:center;gap:6px;font-size:12px;margin:3px 0}.rep .t{height:6px;background:#141a2b;border-radius:2px;overflow:hidden}.rep .f{height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{font-size:12px;border:1px solid #3a1a26;background:#160a12;color:#ff9ab2;padding:2px 6px;border-radius:3px;display:inline-flex;gap:4px;align-items:center;cursor:help}
+.chip.crew{border-color:#3a1a35;background:#150a14;color:#ffb0e6}
+.empty{color:var(--dim);font-style:italic;font-size:13px}
+.piles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.pile{border:1px solid var(--c);border-radius:5px;padding:5px 4px;text-align:center;font-size:10px;letter-spacing:.12em;color:var(--c);background:repeating-linear-gradient(135deg,#0a0d18,#0a0d18 4px,#0d1120 4px,#0d1120 8px);box-shadow:2px 2px 0 #000,3px 3px 0 var(--c)}
+.pile b{display:block;font-size:15px;color:#fff;font-family:'Share Tech Mono'}
+.rv{border:1px solid #1c2236;border-left:3px solid var(--rc);padding:7px 9px;border-radius:4px;background:#0b0f1c;font-size:13px}
+.rv.dead{opacity:.5;filter:grayscale(.7)}.rv.cur{box-shadow:0 0 0 1px var(--rc),0 0 14px rgba(0,240,255,.15)}
+.rv .n{display:flex;justify-content:space-between;color:#fff;font-weight:700}.rv .n small{color:var(--dim);font-weight:500}
+.rv .s{display:flex;gap:10px;color:var(--dim);margin-top:3px;flex-wrap:wrap}.rv .s b{color:#fff}
+.side-h{font-size:11px;letter-spacing:.2em;color:var(--mag)}
+#log{flex:1;overflow-y:auto;font-size:13px;line-height:1.35;border-top:1px solid var(--line);padding:8px 0;min-height:160px}
+#log div{padding:3px 0;border-bottom:1px solid #10141f}#log .tn{color:var(--dim);font-family:'Share Tech Mono';font-size:11px;margin-right:5px}
+#log .bad{color:#ff8a9e}#log .good{color:#9dffc5}#log .rv{border:0;background:none;padding:3px 0;color:#b9b0d6}#log .story{color:#ffe9a8}
+.pos{color:var(--green)}.neg{color:var(--red)}.hum.pos{color:#7ef9ff}.hum.neg{color:#ff7ad9}
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#1a0730 0%,#05060b 65%)}
+#stage.hurt::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px rgba(255,30,60,.7);animation:fade .7s forwards}
+@keyframes fade{to{opacity:0}}
+#board{position:absolute;top:104px;left:0;bottom:8px;right:190px;width:calc(100% - 190px);height:calc(100% - 112px)}
+#map{position:absolute;top:0;left:0;bottom:0;right:190px;width:calc(100% - 190px);height:100%}
+#stage.mapmode #dtitle{display:none}
+.auto{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.1em;color:var(--txt);cursor:pointer;user-select:none}.auto input{width:16px;height:16px;accent-color:#ff2bd6;cursor:pointer}
+#map{display:none}#stage.mapmode #map{display:block}#stage.mapmode #board{display:none}
+#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dtitle{position:absolute;left:18px;top:12px;pointer-events:none;max-width:60%}
+#dtitle h2{margin:0;font-size:24px;color:#fff;text-shadow:0 0 12px var(--dc)}
+#dtitle .s{color:var(--dim);font-size:14px}#dtitle .c{font-size:13px;margin-top:3px;color:var(--txt)}
+#banner{position:absolute;left:0;right:0;top:40%;text-align:center;pointer-events:none;opacity:0;font-family:Orbitron;font-size:44px;color:#fff;letter-spacing:.2em}
+#banner.go{animation:ban 2.2s ease-out}#banner small{display:block;font-family:Rajdhani;font-size:18px;letter-spacing:.3em;color:var(--dim)}
+@keyframes ban{0%{opacity:0;transform:scale(1.3);filter:blur(8px)}15%{opacity:1;transform:scale(1);filter:none}75%{opacity:1}100%{opacity:0}}
+.cell{cursor:pointer}.cell:hover rect{stroke-width:3}
+.clab{font-family:Rajdhani;font-weight:700;font-size:11px;letter-spacing:.08em}
+.cidx{font-family:'Share Tech Mono';font-size:10px;fill:#5d6784}
+.gate{font-family:Orbitron;font-size:13px;letter-spacing:.12em}
+.flow{animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}
+.pring{animation:pr 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pr{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.8)}}
+.mblock{cursor:pointer}.mblock:hover .mb{stroke-width:3}
+#dock{position:absolute;right:16px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+#wheelSvg{width:170px;height:170px;filter:drop-shadow(0 0 12px rgba(255,43,214,.35))}
+#wheel{transition:transform 2.8s cubic-bezier(.12,.7,.08,1)}
+#spinBtn{font-family:Orbitron;font-size:15px;letter-spacing:.2em;padding:10px 28px;background:linear-gradient(90deg,#ff2bd6,#7a2bff);border:0;color:#fff;border-radius:4px;cursor:pointer;box-shadow:0 0 18px rgba(255,43,214,.5)}
+#spinBtn:disabled{filter:grayscale(1) brightness(.5);cursor:default;box-shadow:none}
+#spinWho{font-size:13px;color:var(--dim);letter-spacing:.1em}#spinWho b{color:var(--pc,#fff)}
+#cpu{position:absolute;bottom:18px;left:calc(50% - 95px);transform:translateX(-50%);display:none;align-items:center;gap:14px;background:rgba(8,11,21,.92);border:1px solid var(--line);border-left:4px solid var(--rc,#ff7a00);padding:9px 12px 9px 16px;border-radius:6px;z-index:4;box-shadow:0 8px 30px #000;font-size:15px;white-space:nowrap}
+#cpu.on{display:flex}#cpu .nm{font-family:Orbitron;color:var(--rc);text-shadow:0 0 8px var(--rc)}#cpu .ac{color:#fff}#cpu .ac b{color:var(--rc)}#cpu button{background:none;border:1px solid #2a3553;color:var(--dim);border-radius:4px;padding:5px 9px;cursor:pointer;font-weight:700;letter-spacing:.08em;font-size:11px}#cpu button:hover{color:#fff;border-color:var(--cyan)}
+#tip{position:absolute;z-index:5;max-width:260px;background:#0b0f1c;border:1px solid var(--line);padding:9px 11px;border-radius:5px;font-size:13px;display:none;pointer-events:none;box-shadow:0 6px 30px #000}
+#tip b{color:#fff}
+#toasts{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.toast{background:#0b0f1c;border:1px solid var(--line);border-left:3px solid var(--cyan);padding:8px 14px;border-radius:4px;font-size:14px;animation:tin .25s ease-out,tout .4s ease-in 3s forwards;box-shadow:0 6px 30px #000}
+.toast.bad{border-left-color:var(--red)}.toast.good{border-left-color:var(--green)}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}@keyframes tout{to{opacity:0}}
+.overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(3,4,9,.82);backdrop-filter:blur(3px)}
+.overlay.open{display:flex}
+#modal .panel{max-width:min(980px,94vw);max-height:92vh;overflow-y:auto;background:#080b15;border:1px solid var(--line);border-radius:8px;padding:20px 24px;box-shadow:0 0 60px rgba(255,43,214,.15);animation:pin .25s ease-out}
+@keyframes pin{from{opacity:0;transform:translateY(12px)}}
+.kicker{font-size:11px;letter-spacing:.3em;color:var(--mag);margin-bottom:4px}
+.panel h2{margin:0 0 8px;font-size:20px;color:#fff}
+.panel .body{color:var(--txt);margin-bottom:12px;line-height:1.45;max-width:640px}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:8px 0 14px;perspective:1200px}
+.cardwrap{animation:flip .55s cubic-bezier(.2,.8,.3,1) both}
+.cardwrap[data-v]{cursor:pointer}.cardwrap[data-v]:hover .card{transform:translateY(-4px);box-shadow:0 0 26px var(--c)}
+@keyframes flip{from{transform:rotateY(100deg) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.card{width:220px;background:linear-gradient(180deg,#0d1120,#070912);border:1px solid var(--c);border-radius:10px;overflow:hidden;box-shadow:0 0 14px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.03);transition:transform .2s,box-shadow .2s}
+.card-h{display:flex;justify-content:space-between;padding:6px 10px;font-size:10px;letter-spacing:.25em;color:var(--c);border-bottom:1px solid rgba(255,255,255,.06)}
+.card-h span:last-child{letter-spacing:.05em;color:var(--dim)}
+.art{display:block;width:100%;height:96px}
+.card h3{margin:8px 12px 4px;font-size:14px;color:#fff;text-shadow:0 0 8px var(--c)}
+.card p{margin:0 12px 10px;font-size:13.5px;line-height:1.35;color:#c4cbe0}
+.card p em{color:#fff}
+.card-f{border-top:1px solid rgba(255,255,255,.06);padding:7px 12px;font-size:12.5px;color:var(--dim);line-height:1.4}.card-f b{color:#fff}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{background:#0d1222;border:1px solid #2a3553;color:#fff;padding:9px 16px;border-radius:5px;cursor:pointer;font-weight:700;font-size:14px;letter-spacing:.03em;display:flex;flex-direction:column;align-items:center}
+.btn small{font-weight:500;color:var(--dim);font-size:11.5px}
+.btn:hover:not(:disabled){border-color:var(--cyan);box-shadow:0 0 12px rgba(0,240,255,.3)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.pri{background:linear-gradient(90deg,#ff2bd6,#7a2bff);border:0}
+.btn.big{font-family:Orbitron;font-size:17px;letter-spacing:.2em;padding:13px 30px}
+.hk{width:min(560px,86vw)}
+.hk-bar{position:relative;height:34px;background:#0a1020;border:1px solid #1d2a45;margin:10px 0;border-radius:3px;overflow:hidden;opacity:.4}
+.hk-bar.active{opacity:1;border-color:var(--cyan)}.hk-bar.ok{opacity:1;border-color:var(--green)}.hk-bar.ok .hk-zone{background:rgba(57,255,136,.5)}
+.hk-zone{position:absolute;top:0;bottom:0;background:rgba(0,240,255,.25);border-left:1px solid var(--cyan);border-right:1px solid var(--cyan)}
+.hk-cur{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 10px #fff}
+.hk-bar span{position:absolute;right:8px;top:8px;font-size:11px;letter-spacing:.2em;color:var(--dim);font-family:'Share Tech Mono'}
+.hk-bar.shake{animation:shk .3s;border-color:var(--red)}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hk-st{font-family:'Share Tech Mono';color:var(--cyan);font-size:13px;min-height:20px;margin-bottom:8px}
+#setup .sp-panel,#end .sp-panel,#handoff .sp-panel{width:min(760px,94vw);max-height:94vh;overflow-y:auto;background:#070a13;border:1px solid var(--line);border-radius:10px;padding:28px 32px;box-shadow:0 0 80px rgba(255,43,214,.18)}
+.title-big{font-family:Orbitron;font-weight:700;font-size:54px;color:#fff;text-shadow:0 0 10px var(--mag),0 0 34px var(--mag);letter-spacing:.06em}
+.title-big b{color:var(--cyan);text-shadow:0 0 10px var(--cyan)}
+.tagline{color:var(--dim);letter-spacing:.2em;font-size:13px;margin-bottom:20px}
+.lbl{font-size:11px;letter-spacing:.25em;color:var(--mag);margin:16px 0 6px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;background:#0d1222;border:1px solid #2a3553;color:#fff;padding:9px;border-radius:5px;cursor:pointer;font-weight:700;display:flex;flex-direction:column;align-items:center}
+.seg button small{color:var(--dim);font-weight:500;font-size:11.5px}
+.seg button.on{border-color:var(--mag);box-shadow:0 0 12px rgba(255,43,214,.35)}
+.pl-row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.pl-row .sw{width:14px;height:14px;border-radius:50%;flex:none}
+.pl-row input{flex:1;background:#0d1222;border:1px solid #2a3553;color:#fff;padding:9px 11px;border-radius:5px;font-size:15px;font-family:inherit}
+.pl-row input:focus{outline:none;border-color:var(--cyan)}
+.pl-row button{background:none;border:1px solid #2a3553;color:var(--dim);border-radius:5px;cursor:pointer;padding:8px 11px}
+.how{margin-top:18px;color:var(--txt);font-size:14px;line-height:1.5}.how summary{cursor:pointer;color:var(--cyan);letter-spacing:.15em;font-size:12px}
+.how ul{padding-left:18px}
+.end-h{font-family:Orbitron;font-size:40px;color:#fff;margin:0}
+.end-h.dead{text-shadow:0 0 18px var(--red)}.end-h.alive{text-shadow:0 0 18px var(--green)}
+.epi{font-size:16px;line-height:1.6;color:#dfe5f3;margin:14px 0;border-left:2px solid var(--mag);padding-left:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.tbl td,.tbl th{padding:6px 8px;border-bottom:1px solid #161c2c;text-align:left}.tbl th{color:var(--dim);font-size:11px;letter-spacing:.15em}
+.storylist{font-size:14px;color:#c8cfe2;max-height:220px;overflow-y:auto;border:1px solid #161c2c;padding:8px 12px;border-radius:5px}
+.storylist div{padding:3px 0}.storylist span{color:var(--dim);font-family:'Share Tech Mono';font-size:11px;margin-right:6px}
+.hand-name{font-family:Orbitron;font-size:40px;color:#fff;text-shadow:0 0 18px var(--pc)}
+@media (max-width:1050px){
+ html,body{overflow:auto}#app{grid-template-columns:1fr;grid-template-rows:auto 62vh auto auto;height:auto}
+ header{grid-column:1;flex-wrap:wrap;padding:8px}#hud,#side{border:0;border-top:1px solid var(--line)}#stage{order:1}#hud{order:2}#side{order:3}#log{max-height:300px}
+ #wheelSvg{width:120px;height:120px}#board{right:0;width:100%;bottom:200px;height:calc(100% - 304px)}#map{right:0;width:100%;bottom:200px;height:calc(100% - 200px)}.title-big{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <div class="logo">NEON<b>//</b>LIFE</div>
+  <div class="hstat">TURN <b id="hTurn">1</b></div>
+  <div class="hstat">DISTRICT <b id="hDist">—</b></div>
+  <div class="hstat">TURF <b id="hTurf">0</b></div>
+  <div class="sp"></div>
+  <button class="hb" id="btnMap" title="Toggle city map (M)">MAP</button>
+  <button class="hb" id="btnFollow" title="Jump to the active player's district (F)">FOLLOW</button>
+  <button class="hb" id="btnSound" title="Sound on/off">SOUND: ON</button>
+  <button class="hb" id="btnMenu">MENU</button>
+ </header>
+ <aside id="hud"></aside>
+ <main id="stage">
+  <svg id="board" preserveAspectRatio="xMidYMid meet"></svg>
+  <svg id="map" viewBox="0 0 1290 760" preserveAspectRatio="xMidYMin meet"></svg>
+  <canvas id="rain"></canvas>
+  <div id="dtitle"></div>
+  <div id="banner"></div>
+  <div id="tip"></div>
+  <div id="cpu"><span class="tg">CPU</span><span class="nm"></span><span class="ac"></span><button id="cpuSkip" title="Skip CPU animations this round (Space)">SKIP ▸▸</button></div>
+  <div id="dock">
+   <svg id="wheelSvg" viewBox="-104 -112 208 216"></svg>
+   <div id="spinWho"></div>
+   <button id="spinBtn">SPIN</button>
+   <label class="auto" title="Spin automatically at the start of each of your turns"><input type="checkbox" id="autoSpin"> AUTO-SPIN</label>
+  </div>
+ </main>
+ <aside id="side"></aside>
+</div>
+<div id="toasts"></div>
+<div id="modal" class="overlay"></div>
+<div id="setup" class="overlay open"></div>
+<div id="handoff" class="overlay"></div>
+<div id="end" class="overlay"></div>
+
+<script>
+'use strict';
+/* ===================== utilities ===================== */
+const $=s=>document.querySelector(s);
+const AUTO=()=>!!window.__AUTO;
+const sleep=ms=>AUTO()?Promise.resolve():new Promise(r=>setTimeout(r,ms));
+const rnd=Math.random;
+const R=(a,b)=>a+Math.floor(rnd()*(b-a+1));
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=n=>'€$'+Math.round(n).toLocaleString('en-US');
+const pct=x=>Math.round(x*100)+'%';
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
+
+/* ===================== icons ===================== */
+const ICONS={
+ eddie:'<path d="M12 2v20M16.5 6.5H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H7"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ case:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
+ chip:'<rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+ cross:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>',
+ glass:'<path d="M5 3h14l-7 9z"/><path d="M12 12v8M8 21h8"/>',
+ heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+ term:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l4 3-4 3M12 16h6"/>',
+ flag:'<path d="M5 22V3M5 4h13l-3 4.5 3 4.5H5"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ house:'<path d="M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/>',
+ target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>',
+ shield:'<path d="M12 2l8 3v7c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z"/>',
+ diamond:'<path d="M12 2l10 10-10 10L2 12z"/><path d="M12 7l5 5-5 5-5-5z"/>',
+ person:'<circle cx="12" cy="7" r="4"/><path d="M4 22c0-5 3.5-8 8-8s8 3 8 8"/>',
+ skull:'<path d="M5 11a7 7 0 1 1 14 0v4h-2.5v3.5h-9V15H5z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M11 18.5v-2M13 18.5v-2"/>',
+ star:'<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z"/>',
+ start:'<circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/>',
+ crown:'<path d="M3 18l2-11 5 5 2-7 2 7 5-5 2 11z"/>'
+};
+function icon(n,size=24,color='currentColor',sw=1.8){return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`}
+
+/* ===================== board data ===================== */
+const CT={
+ start:{name:'Megablock 9',icon:'start',color:'#ffffff',desc:'Where it starts. Everyone here was born owing something.'},
+ payday:{name:'Payday',icon:'eddie',color:'#39ff88',desc:'Salary, turf income, crew wages. Passing it also pays; landing on it adds a bonus.'},
+ fate:{name:'Fate',icon:'eye',color:'#b967ff',desc:'Draw from the Fate deck. The city decides.'},
+ gig:{name:'Gig',icon:'case',color:'#ffb347',desc:'A fixer has work. Take the risk or walk.'},
+ ripper:{name:'Ripperdoc',icon:'chip',color:'#ff3b6b',desc:'Buy chrome from the Chrome deck. Every implant costs Humanity.'},
+ clinic:{name:'Clinic',icon:'cross',color:'#7ef9ff',desc:'Patch your body. Pay for therapy to restore Humanity.'},
+ bar:{name:'Bar',icon:'glass',color:'#ff6ec7',desc:'Recruit crew from the Contact deck.'},
+ heart:{name:'Encounter',icon:'heart',color:'#ff4d8d',desc:'Meet someone from the Heart deck, or live through what you have with them.'},
+ hack:{name:'Netrun',icon:'term',color:'#00f0ff',desc:'Breach ICE for a payout. Fail and it bites back.'},
+ turf:{name:'Turf',icon:'flag',color:'#8a93ad',desc:'Claim it for income. Land on someone else’s turf and pay tribute, or take it.'},
+ danger:{name:'Hazard',icon:'bolt',color:'#ff2a2a',desc:'The street happens to you.'},
+ realty:{name:'Safehouse',icon:'house',color:'#ffd166',desc:'Upgrade where you sleep.'},
+ hit:{name:'Contract',icon:'target',color:'#ff7a00',desc:'Move against a rival.'},
+ rep:{name:'Faction',icon:'shield',color:'#8f9bff',desc:'The corps, the street and the runners all want something from you.'},
+ stop:{name:'Turning Point',icon:'diamond',color:'#ffffff',desc:'Mandatory stop. A choice that shapes the rest of your life.'},
+ final:{name:'Last Light',icon:'star',color:'#ffe9a8',desc:'The end of the road, if you live to see it.'}
+};
+const STOPN={rite:'RITE OF CHROME',career:'CAREER FORK',cross:'CROSSROADS',final:'LAST LIGHT'};
+const DISTRICTS=[
+ {id:'stacks',name:'The Stacks',sub:'Megablock 9 · where you were born',len:30,color:'#00f0ff',danger:.8,tp:1000,ty:100,next:['corpo','combat','net'],col:0,row:1,paydays:false,
+  fixed:{ripper:1,clinic:1,heart:1,bar:2,hack:1,rep:1},w:{turf:14,fate:5,gig:3,danger:2},stops:{14:'rite',29:'career'}},
+ {id:'corpo',name:'Corpo Plaza',sub:'Arcology towers · Kessler-Yama & Halvorsen',len:36,color:'#7dff5a',danger:.7,tp:3200,ty:320,next:['strip'],col:1,row:0,
+  fixed:{ripper:2,clinic:2,heart:1,bar:1,realty:2,hit:2,rep:3,hack:2},w:{turf:12,fate:4,gig:2,danger:1}},
+ {id:'combat',name:'The Combat Zone',sub:'No police past Ninth Street',len:36,color:'#ff4040',danger:1.35,tp:1800,ty:260,next:['strip'],col:1,row:1,
+  fixed:{ripper:3,clinic:2,heart:1,bar:3,realty:1,hit:3,rep:2,hack:1},w:{turf:14,fate:3,gig:4,danger:4}},
+ {id:'net',name:'The Glasshouse',sub:'Netrunner warrens under the data spires',len:36,color:'#c77dff',danger:1,tp:2400,ty:280,next:['strip'],col:1,row:2,
+  fixed:{ripper:2,clinic:2,heart:1,bar:1,realty:1,hit:2,rep:2,hack:6},w:{turf:12,fate:4,gig:2,danger:2}},
+ {id:'strip',name:'Neon Strip',sub:'Clubs, clinics and the Velvet Heart',len:44,color:'#ff2bd6',danger:1,tp:3000,ty:330,next:['sky','under'],col:2,row:1,
+  fixed:{ripper:2,clinic:2,heart:5,bar:4,realty:3,hit:2,rep:2,hack:2},w:{turf:14,fate:4,gig:3,danger:2},stops:{43:'cross'}},
+ {id:'sky',name:'Skyline Spires',sub:'The long way up · safer, colder, costly',len:38,color:'#9ad7ff',danger:.7,tp:5200,ty:480,next:['docks'],col:3,row:0,
+  fixed:{ripper:2,clinic:3,heart:2,bar:1,realty:3,hit:2,rep:2,hack:2},w:{turf:12,fate:4,gig:2,danger:1}},
+ {id:'under',name:'The Undercity',sub:'Flooded metro · fast, rich, lethal',len:26,color:'#3dffb5',danger:1.65,tp:2600,ty:420,next:['docks'],col:3,row:2,
+  fixed:{ripper:2,clinic:1,heart:1,bar:1,realty:1,hit:2,rep:1,hack:2},w:{turf:14,fate:3,gig:4,danger:5}},
+ {id:'docks',name:'The Rust Docks',sub:'Container towns · open turf war',len:40,color:'#ff8a3d',danger:1.25,tp:3800,ty:440,next:['last'],col:4,row:1,
+  fixed:{ripper:2,clinic:2,heart:2,bar:2,realty:2,hit:4,rep:2,hack:2},w:{turf:18,fate:3,gig:3,danger:3}},
+ {id:'last',name:'Last Light',sub:'Old town at the sea wall · the end of the road',len:30,color:'#ffe9a8',danger:1.1,tp:4500,ty:500,next:[],col:5,row:1,
+  fixed:{ripper:1,clinic:3,heart:2,bar:1,realty:1,hit:2,rep:1,hack:1},w:{turf:12,fate:5,gig:3,danger:2},stops:{29:'final'}}
+];
+const DIST={};DISTRICTS.forEach(d=>DIST[d.id]=d);
+let CELLS=[];
+function genTypes(d,rng){
+ const n=d.len,t=new Array(n).fill(null);
+ if(d.id==='stacks')t[0]='start';
+ for(const k in(d.stops||{}))t[+k]=d.stops[k]==='final'?'final':'stop';
+ if(d.paydays!==false)for(let i=3;i<n;i+=7)if(!t[i])t[i]='payday';
+ const free=()=>{const f=[];for(let i=1;i<n;i++)if(!t[i])f.push(i);return f};
+ for(const[type,cnt]of Object.entries(d.fixed)){for(let c=0;c<cnt;c++){const all=free();const f=all.filter(i=>t[i-1]!==type&&t[i+1]!==type);const arr=f.length?f:all;if(!arr.length)break;t[arr[Math.floor(rng()*arr.length)]]=type}}
+ const wl=Object.entries(d.w),tot=wl.reduce((a,b)=>a+b[1],0);
+ for(let i=0;i<n;i++)if(!t[i]){let r=rng()*tot,ty='turf';for(const[k,v]of wl){if((r-=v)<0){ty=k;break}}if(ty!=='turf'&&t[i-1]===ty)ty='turf';t[i]=ty}
+ return t;
+}
+function buildBoard(seed){
+ const rng=mulberry32(seed);CELLS=[];
+ for(const d of DISTRICTS){d.cells=[];const types=genTypes(d,rng);
+  types.forEach((ty,i)=>{const c={id:CELLS.length,d:d.id,i,type:ty,next:[]};if(ty==='stop'||ty==='final')c.stop=d.stops[i];
+   if(ty==='turf'){const f=1+i/d.len*.6;c.price=Math.round(d.tp*f/100)*100;c.yld=Math.round(d.ty*f/10)*10}
+   CELLS.push(c);d.cells.push(c.id)})}
+ for(const d of DISTRICTS)d.cells.forEach((id,k)=>{CELLS[id].next=k<d.cells.length-1?[d.cells[k+1]]:d.next.map(n=>DIST[n].cells[0])});
+}
+const TOTAL_TURF=()=>CELLS.filter(c=>c.type==='turf').length;
+
+/* ===================== content: careers, chrome, crew, hearts ===================== */
+const CAREERS={
+ analyst:{path:'corpo',name:'Security Analyst',salary:2600,text:'You watch camera feeds of people you will never meet. Steady pay. −1 Humanity every payday.',mods:{humPerPay:-1}},
+ acq:{path:'corpo',name:'Acquisitions Associate',salary:3400,text:'You buy companies and fire everyone in them. Top salary. −2 Humanity every payday.',mods:{humPerPay:-2}},
+ exec:{path:'corpo',name:'Executive Assistant to a VP',salary:2400,text:'You know where the bodies are buried because you booked the excavator. +3 Corp rep every payday.',mods:{corpPerPay:3}},
+ counsel:{path:'corpo',name:'Compliance Counsel',salary:2800,text:'You make crimes legal after the fact. Rival sabotage against you −30%.',mods:{sabotageRes:.3}},
+ solo:{path:'combat',name:'Solo',salary:1300,text:'A gun for hire. Low base pay. Gig payouts +50%, fights +10%.',mods:{gigPay:.5,fight:.1}},
+ runner:{path:'combat',name:"Fixer's Runner",salary:1500,text:'You carry what nobody trusts to the net. Gigs +15% success, crew hire −25%.',mods:{gigOdds:.15,crewDisc:.25}},
+ nomad:{path:'combat',name:'Nomad Driver',salary:1400,text:'Born on the highway, stuck in the city. Hazard damage −20%.',mods:{dmgRed:.2}},
+ enforcer:{path:'combat',name:'Gang Enforcer',salary:1800,text:'You break what you are told to break. +3 Street rep and −1 Humanity every payday.',mods:{streetPerPay:3,humPerPay:-1}},
+ freerun:{path:'net',name:'Freelance Netrunner',salary:1500,text:'Contracts by the hour, ICE by the minute. Netrun payouts +60%.',mods:{hackPay:.6}},
+ iceres:{path:'net',name:'Black ICE Researcher',salary:2200,text:'You study the programs that kill runners. Breach windows wider.',mods:{hackWin:.06}},
+ broker:{path:'net',name:'Data Broker',salary:1900,text:'Everything is for sale, secrets most of all. +3 Runner rep per payday; you see two Fate cards and choose.',mods:{netPerPay:3,fateLuck:1}},
+ editor:{path:'net',name:'Memory Editor',salary:1700,text:"You cut other people's memories into product. +1 Humanity per payday from the ones you refuse to sell.",mods:{humPerPay:1,hackWin:.03}}
+};
+const CHROME={
+ subderm:{name:'Subdermal Armor',cost:3000,hum:8,text:'Ceramic plates under the skin. Damage −20%.',mods:{dmgRed:.2}},
+ synapse:{name:'Synaptic Accelerator',cost:4500,hum:12,text:'Time stretches when you need it. After each spin you may move one more or one less.',mods:{spinAdj:1}},
+ optics:{name:'Tactical Optics',cost:2200,hum:6,text:'Threat overlays on everything. Gig success +12%.',mods:{gigOdds:.12}},
+ jack:{name:'Neural Jack',cost:2500,hum:7,text:'A clean port behind the ear. Breach windows wider.',mods:{hackWin:.05}},
+ blades:{name:'Monoblade Forearms',cost:3800,hum:14,text:'Blades that fold into the bone. Fights +20%.',mods:{fight:.2}},
+ filters:{name:'Toxin Filters',cost:1600,hum:4,text:'Lungs that ignore the rain. Max HP +15.',mods:{maxHp:15}},
+ biomon:{name:'Bio-Monitor',cost:2600,hum:5,text:'Nanites seal small wounds. Regenerate 3 HP per turn.',mods:{regen:3}},
+ wallet:{name:'Biochip Wallet',cost:2000,hum:3,text:'Pay with your palm. Salary +10%.',mods:{payPct:.1}},
+ engram:{name:'Engram Backup',cost:9000,hum:10,text:'A copy of you on a chip. Survive one flatline at 30 HP; destroyed when used.',mods:{}},
+ pain:{name:'Pain Editor',cost:2400,hum:12,text:'You feel nothing you would rather not. Damage −15%.',mods:{dmgRed:.15}},
+ reflex:{name:'Reflex Booster',cost:4000,hum:10,text:'Your body moves before you decide. Dodge hazards +20%.',mods:{dodge:.2}},
+ voice:{name:'Voice Modulator',cost:1500,hum:4,text:'Any voice you want. Crew hire −25%.',mods:{crewDisc:.25}},
+ smart:{name:'Smartlink',cost:3000,hum:7,text:'Your gun talks to your eye. Fights +12%, gigs +5%.',mods:{fight:.12,gigOdds:.05}},
+ camo:{name:'Skinweave Camo',cost:3500,hum:9,text:'Harder to find, harder to hit. Rival sabotage −35%.',mods:{sabotageRes:.35}},
+ deck:{name:'Cyberdeck Mk.IV',cost:5000,hum:9,text:'Military-surplus deck wired to the spine. Netrun payouts +50%, windows wider.',mods:{hackPay:.5,hackWin:.04}},
+ heart:{name:'Chrome Heart',cost:5500,hum:12,text:'A pump that never tires. Max HP +30.',mods:{maxHp:30}},
+ damp:{name:'Emotion Dampener',cost:2800,hum:6,text:'Grief arrives pre-filtered. Humanity losses from events −30%.',mods:{humRed:.3}},
+ legs:{name:'Hydraulic Legs',cost:3200,hum:8,text:'Jump three storeys. Dodge +10%, fights +5%.',mods:{dodge:.1,fight:.05}}
+};
+const CREW={
+ mox:{name:'Mox Delacroix',role:'Ripperdoc',cost:2500,cut:250,text:'Hands like a surgeon, bedside manner of a morgue. Clinic −40%, chrome −15%.',mods:{clinicDisc:.4,chromeDisc:.15}},
+ juno:{name:'Juno Varga',role:'Netrunner',cost:3000,cut:300,text:'Seventeen and on three corp kill lists. Breach windows wider; blocks half of rival hacks.',mods:{hackWin:.05,hackBlock:.5}},
+ saint:{name:'Saint Ojukwu',role:'Fixer',cost:2800,cut:300,text:'Knows everyone, owes no one. Gig payouts +25%, gigs +5%.',mods:{gigPay:.25,gigOdds:.05}},
+ rook:{name:'Rook',role:'Solo',cost:3500,cut:350,text:'Says nothing. Stands between you and the worst of it. Damage −15%, fights +15%.',mods:{dmgRed:.15,fight:.15}},
+ tamsin:{name:'Tamsin Reye',role:'Medtech',cost:2600,cut:250,text:'Ex-trauma team, fired for saving the wrong people. Regenerate 4 HP per turn.',mods:{regen:4}},
+ kasimir:{name:'Old Kasimir',role:'Fence',cost:2000,cut:150,text:'Moves anything that isn’t nailed down. +€$500 every payday.',mods:{payFlat:500}},
+ lark:{name:'Lark',role:'Driver',cost:2200,cut:200,text:'Knows every alley by its potholes. Dodge +12%.',mods:{dodge:.12}},
+ ash:{name:'Sister Ash',role:'Street Preacher',cost:1200,cut:100,text:'Runs a soup kitchen in a dead church. +3 Humanity every payday.',mods:{humPerPay:3}},
+ wren:{name:'Wren',role:'Tech',cost:2400,cut:200,text:'Tunes your chrome until it stops fighting you. Implant Humanity cost −30%.',mods:{chromeHumRed:.3}},
+ dagger:{name:'Dagger Bly',role:'Enforcer',cost:3000,cut:300,text:'Your turf, his problem. Turf income +50%; your turf can’t be seized.',mods:{turfPct:.5,turfGuard:1}}
+};
+const HEARTS={
+ dana:{name:'Dana Kirov',who:'ex-corp archivist',text:'She walked out of Halvorsen with a memory full of things they want back.',perk:'+2 Corp rep per payday, salary +8%.',mods:{corpPerPay:2,payPct:.08},risk:'betray',riskP:.12,trouble:'Halvorsen sends a man to collect what is in her head.'},
+ cass:{name:'Cass Moreau',who:'nomad mechanic',text:'Grease to the elbow. Laughs like an engine turning over.',perk:'Damage −10%, dodge +5%.',mods:{dmgRed:.1,dodge:.05},risk:'leave',riskP:.15,trouble:'Her clan is leaving the city for good, and they want her with them.'},
+ oren:{name:'Oren Achterberg',who:'back-alley ripperdoc',text:'He stitched you up once and refused your money.',perk:'Clinic −50%, regenerate 2 HP per turn.',mods:{clinicDisc:.5,regen:2},risk:'die',riskP:.12,trouble:'A gang wants him to work on their prisoners. He said no.'},
+ mira:{name:'Mira Sol',who:'torch singer at the Velvet Heart',text:'Her voice is the only thing on the Strip that isn’t for sale.',perk:'+4 Humanity every payday. Costs €$400 per payday.',mods:{humPerPay:4,payFlat:-400},risk:'leave',riskP:.12,trouble:'The club’s owner holds her contract, and her debts.'},
+ teo:{name:'Teo Lindqvist',who:'netrunner',text:'He talks in the pauses between packets.',perk:'Breach windows wider, netrun payouts +25%.',mods:{hackWin:.05,hackPay:.25},risk:'die',riskP:.14,trouble:'He took a job against black ICE that he won’t talk about.'},
+ halcyon:{name:'Halcyon',who:'rogue construct',text:'An intelligence that escaped a dead corp’s servers and chose a voice just for you.',perk:'See two Fate cards and choose; +3 Runner rep per payday.',mods:{fateLuck:1,netPerPay:3},risk:'betray',riskP:.1,trouble:'The hunters who erase free intelligences have found its trail.'},
+ ruth:{name:'Ruth Abara',who:'homicide detective',text:'One of maybe six honest cops left. She knows what you do.',perk:'Rival sabotage −30%.',mods:{sabotageRes:.3},risk:'betray',riskP:.14,trouble:'Internal Affairs offers to close her case — if she gives them you.'},
+ jules:{name:'Jules Okafor',who:'a fixer’s daughter',text:'She grew up in the back rooms where gigs are made.',perk:'Gig payouts +20%, gigs +5%.',mods:{gigPay:.2,gigOdds:.05},risk:'die',riskP:.1,trouble:'Her father’s enemies have decided she is the softest target.'}
+};
+const RISKTXT={betray:'May betray you',leave:'May leave the city',die:'Lives dangerously'};
+const SAFE=[
+ {name:'Coffin Hotel',cost:0,heal:0,value:0,text:'A plastic tube, rented by the night.'},
+ {name:'Megablock Unit',cost:5000,heal:6,value:4000,text:'Twelve square metres and a door that locks. Heal 6 HP each payday.'},
+ {name:'Converted Loft',cost:14000,heal:10,value:12000,text:'An old factory floor with its own generator. Heal 10 per payday; blackouts and evictions can’t touch you.'},
+ {name:'Arcology Condo',cost:32000,heal:15,value:28000,text:'Filtered air, armed lobby. Heal 15 per payday; rival sabotage −15%.',mods:{sabotageRes:.15}},
+ {name:'Sky Penthouse',cost:70000,heal:20,value:65000,text:'Above the rain line. You see the sun most mornings. Heal 20 per payday; sabotage −25%.',mods:{sabotageRes:.25}}
+];
+const RIVALS={
+ vex:{name:'Vex Ardent',tag:'Chromehound',color:'#ffb000',path:'combat',cross:'under',aggro:.6,chrome:.8,turf:.35,salary:1500,hack:0,risk:.8,method:'gangers',bio:'Replaced both arms at nineteen and never stopped. Says the meat was always the weak part.'},
+ ines:{name:'Ines Halloran',tag:'Corpo Climber',color:'#7dff5a',path:'corpo',cross:'sky',aggro:.45,chrome:.25,turf:.7,salary:2800,hack:.05,risk:.3,method:'legal',bio:'Fourth-generation Kessler-Yama. Smiles like a contract clause.'},
+ ghost:{name:'Ghost',tag:'Netrunner',color:'#c77dff',path:'net',cross:'under',aggro:.55,chrome:.5,turf:.3,salary:1900,hack:.25,risk:.5,method:'hack',bio:'No face on file. Their signature is a missing second in your logs.'},
+ marrow:{name:'Marrow',tag:'Warlord of the Zone',color:'#ff4040',path:'combat',cross:'under',aggro:.75,chrome:.5,turf:.9,salary:1700,hack:0,risk:.7,method:'crew',bio:'Ran the Saints of Rust until there were no other Saints left to run.'}
+};
+const HCOL=['#00f0ff','#ff2bd6','#c6ff3d','#ffffff'];
+const DIFFS={edge:{name:'Edgerunner',dmg:1.25,cost:1,hum:1,aggro:1,start:4000,hack:1,odds:0},night:{name:'Nightmare',dmg:1.75,cost:1.25,hum:1.3,aggro:1.8,start:2000,hack:1.3,odds:-.08}};
+const REPN={corp:'Corp rep',street:'Street rep',net:'Runner rep'};
+
+/* ===================== decks ===================== */
+const FATE=[
+ {t:'Acid Season',i:'bolt',x:'The rain doesn’t stop for eleven days. Your lungs keep the receipt.',fx:()=>({hp:-10})},
+ {t:'Dead Drop',i:'chip',x:'A data shard in a gutter, still warm from whoever dropped it. A fence pays without questions.',fx:()=>({e:1800})},
+ {t:'Eviction',i:'house',x:'The block’s owner sold your floor to a vertical farm.',fx:()=>P.safe>=2?{note:'Your lease holds. You watch the neighbours carry their lives down twenty flights.',hum:-2}:{e:-1200,note:'Moving costs eat your savings.'}},
+ {t:'Funeral in the Rain',i:'person',x:'Someone from the old block. Ten people came. You were one of them.',fx:()=>({hum:6})},
+ {t:'Insurance Lapse',i:'cross',x:'Your trauma coverage expired at midnight. Nobody told you.',choices:[{l:'Renew (€$1,500)',c:1500,fx:()=>({e:-1500})},{l:'Let it lapse',fx:()=>({maxHp:-10})}]},
+ {t:'Wrong Face',i:'eye',x:'A facial-recognition error matches you to a wanted man. Three days in a holding cell before anyone checks.',fx:()=>({hp:-6,corp:-5,street:5})},
+ {t:'Pension Payout',i:'eddie',x:'The fund your mother paid into for thirty years finally releases. Her name is on the transfer.',fx:()=>({e:2500,hum:3})},
+ {t:'Gray Market Meds',i:'cross',x:'A dealer outside the clinic has military nanites. Probably not counterfeit.',choices:[{l:'Buy (€$600)',c:600,fx:()=>({e:-600,hp:30})},{l:'Pass',fx:()=>({})}]},
+ {t:'Ghost Signal',i:'term',x:'A voice in the static knows your name, and your mother’s, and the room you grew up in.',fx:()=>({net:8,hum:-4})},
+ {t:'The Kid with the Knife',i:'person',x:'Fourteen, maybe. Shaking. The blade is pointed at your stomach.',choices:[{l:'Give him your cash (€$800)',fx:()=>({e:-800,hum:8})},{l:'Disarm him',fx:()=>({street:5,hum:-3,hp:-4})},{l:'Turn your back',fx:()=>({hp:-14})}]},
+ {t:'Clinical Trial',i:'chip',x:'They pay well for the weekend use of a nervous system. You won’t remember the weekend.',choices:[{l:'Sign (+€$3,000)',fx:()=>({e:3000,hum:-8})},{l:'Refuse',fx:()=>({})}]},
+ {t:'Blackout',i:'bolt',x:'The grid goes dark for a night. The looters know which doors are cheap.',fx:()=>P.safe>=2?{note:'Your building has its own generator. You listen to the screams through good glass.',hum:-2}:{e:-900}},
+ {t:'Old Debt',i:'eddie',x:'A man you owed in the Stacks has found you. He brought friends.',fx:()=>P.rep.street>=40?{note:'He recognises the company you keep now and decides the debt is forgiven.',street:2}:{e:-1500}},
+ {t:'A Clean Week',i:'star',x:'Seven days with no violence. You had forgotten that was possible.',fx:()=>({hum:10,hp:10})},
+ {t:'Memory Leak',i:'chip',x:'A firmware update rewrote a childhood memory. You can’t tell which one.',fx:()=>P.implants.length?{hum:-7}:{hp:-3,note:'You have no chrome to corrupt. Just a headache from the broadcast.'}},
+ {t:'Forgotten Account',i:'eddie',x:'An account you opened as a teenager. Compound interest, of all things.',fx:()=>({e:4000})},
+ {t:'Stairwell Overdose',i:'person',x:'A girl on the landing, lips turning blue.',choices:[{l:'Buy her a stabilizer (€$400)',fx:()=>({e:-400,hum:7})},{l:'Step over her',fx:()=>({hum:-7})}]},
+ {t:'Tax Bots',i:'eddie',x:'An automated audit. No appeal process exists.',fx:()=>({e:-Math.round(P.e*.1),note:'You lose 10% of your eddies.'})},
+ {t:'Gang Tithe',i:'shield',x:'Collectors working your street, door to door.',choices:[{l:'Pay (€$1,000)',fx:()=>({e:-1000})},{l:'Refuse',fx:()=>P.rep.street>=30?{street:4,note:'They know your name. They move on.'}:{hp:-16,street:6}}]},
+ {t:'AV Crash',i:'bolt',x:'A cargo aerodyne comes down three blocks away. Debris for a kilometre.',fx:()=>({hp:-16,dodgeable:true})},
+ {t:'A Letter',i:'heart',x:'Handwritten. From someone who still thinks of you as the person you were.',fx:()=>({hum:6})},
+ {t:'Black Clinic Rumor',i:'chip',x:'There’s a ripperdoc doing chrome at cost — for one patient, once.',fx:()=>{P.flags.chromeHalf=1;return{note:'Your next implant costs 50% less.'}}},
+ {t:'Netstorm',i:'term',x:'The local net goes feral for an hour. Everyone jacked in screams at once.',fx:()=>mod('hackWin')>0?{hp:-12,hum:-4}:{note:'You were offline. For once, lucky.'}},
+ {t:'Tenement Fire',i:'bolt',x:'Smoke pouring from the floor above. Children’s voices.',choices:[{l:'Go in',fx:()=>({hp:-22,hum:12,street:6})},{l:'Wait for a fire service that isn’t coming',fx:()=>({hum:-6})}]},
+ {t:'Headhunter',i:'case',x:'A recruiter from Kessler-Yama buys you a drink and calls you by a name you never gave her.',fx:()=>({corp:8})},
+ {t:'Strikebreaker Pay',i:'eddie',x:'Hazard pay lands in your account for a dock job you don’t remember agreeing to.',choices:[{l:'Keep it (+€$2,200)',fx:()=>({e:2200,hum:-5,street:-5})},{l:'Give it to the strike fund',fx:()=>({hum:4,street:6})}]},
+ {t:'Rejection',i:'chip',x:'Your immune system has noticed the metal.',pre:()=>P.implants.length>0,choices:[{l:'Immunosuppressants (€$1,000)',c:1000,fx:()=>({e:-1000})},{l:'Tough it out',fx:()=>({hp:-12,hum:-6})}]},
+ {t:'Quiet Rooftop',i:'star',x:'An hour watching drones cross the smog. Nobody needs anything from you.',fx:()=>({hum:4,hp:6})}
+];
+const GIGS=[
+ {t:'Extraction',x:'Pull a defecting chemist out of a Kessler-Yama convoy before it reaches the arcology.',o:.55,pay:6000,rep:{corp:-10,street:5},fail:28},
+ {t:'Courier Run',x:'A sealed case across three gang lines. Don’t open it.',o:.75,pay:2200,fail:15},
+ {t:'Debt Collection',x:'Collect from a man with two children and no money.',o:.85,pay:2500,hum:-8,rep:{street:3},fail:10},
+ {t:'Close Protection',x:'Bodyguard a pop idol through a week of appearances. Someone wants her dead on camera.',o:.7,pay:3500,rep:{corp:3},fail:20},
+ {t:'Wipe a Record',x:'Erase a girl’s arrest from the city database before her deportation hearing.',o:.6,pay:2500,hum:4,rep:{net:5},fail:15,net:true},
+ {t:'Cold Chain',x:'Organs in a cooler, viable for forty minutes. You don’t ask whose.',o:.8,pay:2800,hum:-6,fail:10},
+ {t:'Insurance Fire',x:'Torch a clinic after hours. It’s empty, they swear.',o:.7,pay:4000,hum:-12,rep:{street:5},fail:20},
+ {t:'The Missing Girl',x:'A mother pays in old coins to find her daughter. You’re the third merc she’s asked.',o:.5,pay:1500,hum:10,rep:{street:5},fail:25},
+ {t:'Wetwork',x:'A mid-level executive. Wife, two kids, a lake house. The client wants it to look like a robbery.',o:.45,pay:9000,hum:-18,rep:{corp:-15,street:10},fail:40},
+ {t:'Convoy Escort',x:'Ride shotgun on water trucks through the dry districts.',o:.7,pay:3000,fail:25},
+ {t:'Prototype Theft',x:'A Halvorsen combat arm, still in its crate. Worth more than the building it’s in.',o:.55,pay:5200,rep:{corp:-8},fail:30},
+ {t:'Break the Strike',x:'Halvorsen pays to scatter the dockworkers’ picket. Bring a baton.',o:.85,pay:3500,hum:-14,rep:{corp:10,street:-10},fail:10},
+ {t:'Hold the Clinic',x:'A free clinic under gang pressure needs someone on the door for a week. It barely pays.',o:.6,pay:1000,hum:8,rep:{street:8},fail:25},
+ {t:'The Tunnel',x:'Smuggle a family of refugees past the corp border checkpoints.',o:.5,pay:1800,hum:12,rep:{corp:-5},fail:30},
+ {t:'Repossession',x:'Pull leased chrome out of a man who missed his payments. He’s awake for it.',o:.8,pay:3000,hum:-15,fail:10},
+ {t:'Archive Heist',x:'Crack a Kessler-Yama arcology archive and walk out with a decade of secrets.',o:.45,pay:8000,rep:{net:10,corp:-10},fail:35,net:true}
+];
+const REPS=[
+ {t:'Recruitment Drive',x:'The Hollow Kings are raiding a Halvorsen warehouse tonight and need bodies.',ch:[{l:'Ride with them',fx:{street:12,corp:-6,hum:-4}},{l:'Tip off Halvorsen security',fx:{corp:12,street:-10,hum:-3}},{l:'Stay home',fx:{}}]},
+ {t:'The Lattice Needs a Mule',x:'A runner collective needs a hot deck carried across the city.',ch:[{l:'Carry it',fx:{net:12,corp:-6}},{l:'Report it',fx:{corp:10,net:-10}},{l:'Look away',fx:{}}]},
+ {t:'Union Hall',x:'The dockworkers are voting to strike. Someone has to speak first.',ch:[{l:'Speak',fx:{street:10,corp:-10,hum:4}},{l:'Inform for Halvorsen (+€$1,500)',fx:{corp:12,hum:-8,e:1500}},{l:'Leave',fx:{}}]},
+ {t:'Charity Gala',x:'Kessler-Yama is raising money for the orphans its drones made.',ch:[{l:'Attend (€$800)',c:800,fx:{corp:10,e:-800}},{l:'Heckle from the street',fx:{street:8,corp:-8}},{l:'Ignore it',fx:{}}]},
+ {t:'Black ICE Bounty',x:'The Lattice pays in reputation for anyone who maps a new killer program.',ch:[{l:'Run it',fx:{net:12,hp:-12}},{l:'Sell the coordinates to a corp (+€$1,200)',fx:{corp:8,net:-10,e:1200}},{l:'Decline',fx:{}}]},
+ {t:'A Saint’s Funeral',x:'A Saints of Rust lieutenant is buried in the Zone. The whole street will notice who comes.',ch:[{l:'Pay your respects',fx:{street:8,hum:3}},{l:'Stay away',fx:{street:-3}}]},
+ {t:'The Leak',x:'You have proof of a Halvorsen poisoning cover-up. A runner can publish it in an hour.',ch:[{l:'Publish',fx:{net:8,street:6,corp:-15,hum:5}},{l:'Sell it back to Halvorsen (+€$3,000)',fx:{corp:12,hum:-8,e:3000}},{l:'Bury it',fx:{hum:-3}}]},
+ {t:'Checkpoint',x:'A corporate security checkpoint between you and home.',ch:[{l:'Bribe (€$500)',c:500,fx:{e:-500,corp:3}},{l:'Run it',fx:{street:6,hp:-8}}]}
+];
+const HAZ=[
+ {t:'Ambush',x:'Boosters with cheap chrome and nothing to lose.',d:[16,30],fight:true,loot:1200},
+ {t:'Drone Crossfire',x:'Two corp security swarms disagree about a contract, with you in between.',d:[12,24]},
+ {t:'Cyberpsycho',x:'A man in a ruined suit, both arms replaced with industrial cutters, walking down the middle of the street.',d:[20,34],fight:true,loot:800},
+ {t:'Organ Harvesters',x:'A van with no plates. A man with a cooler.',d:[16,26],fight:true,steal:1000},
+ {t:'Toxic Runoff',x:'The storm drains back up with something green.',d:[8,14],nododge:true},
+ {t:'Containment Sweep',x:'The Quiet Men are sweeping the district for cyberpsychos. They scan everyone.',special:'sweep'},
+ {t:'Collapse',x:'An overloaded walkway gives way under the crowd.',d:[12,22]}
+];
+const ARC=[
+ {t:'The First Night Home',x:h=>`${h.name} stands in your doorway like it might be a trap. Maybe it is. Maybe everything is.`,ch:()=>[{l:'Tell them the truth about what you do',fx:{hum:6},b:2},{l:'Keep the walls up',fx:{hum:-2},b:-1}]},
+ {t:'Their Trouble',x:h=>h.trouble,ch:()=>[{l:'Stand in front of it',fx:{hp:-20},b:3,risk:.6},{l:'Pay it away (€$2,500)',c:2500,fx:{e:-2500},b:1},{l:'Let them handle it alone',fx:{},b:-3,risk:1.8}]},
+ {t:'The Chrome Question',x:h=>P.implants.length>=3?`${h.name} traces the seams where your skin meets the metal. "How much more of you is going to go?"`:`${h.name} asks if you’d ever replace your hands. You realise they’re asking you to promise something.`,ch:()=>[{l:'Promise you’ll stop',fx:{hum:10},b:2,promise:1},{l:'"This is who I am now."',fx:{hum:-4},b:-2}]},
+ {t:'A Way Out',x:h=>`${h.name} has found a way out of the city: a forged transit pass, a quiet town somewhere north. Not now. Someday.`,ch:()=>[{l:'Make the promise',fx:{hum:5},b:2},{l:'Say "someday" and mean never',fx:{},b:-2}]}
+];
+const ENDINGS=[
+ {id:'together',t:'Leave Together',x:()=>`You and ${HEARTS[P.partner.id].name} take the forged pass north. The city doesn’t notice you’re gone. That was always the point.`,req:()=>P.partner&&P.partner.bound,need:'A partner bound to you',bonus:30000},
+ {id:'orbit',t:'The Orbital Ticket',x:()=>'A seat on the shuttle to the habitats, where the air is clean and nobody knows your name.',cost:60000,need:'€$60,000',bonus:25000},
+ {id:'upload',t:'Into the Net',x:()=>'You let the Lattice pour you into the wire. Your body stays behind in a chair, smiling.',req:()=>P.rep.net>=60,need:'Runner rep 60+',bonus:20000},
+ {id:'crown',t:'Crown of the Sprawl',x:()=>'You stay. The blocks you took answer to you now, and so does the rain.',req:()=>turfCount(P.id)>=15||Object.values(S.dominion).filter(x=>x===P.id).length>=2,need:'15+ turf, or Dominion over 2 districts',bonus:25000},
+ {id:'rain',t:'Walk Into the Rain',x:()=>'No ticket, no throne. You just live, quietly, while it lasts. In this city that is its own kind of victory.',need:'Nothing but a pulse',bonus:0}
+];
+const DECKS={fate:{n:'FATE',c:'#b967ff'},gig:{n:'GIG',c:'#ffb347'},chrome:{n:'CHROME',c:'#ff3b6b'},crew:{n:'CONTACT',c:'#ff6ec7'},heart:{n:'HEART',c:'#ff4d8d'},rep:{n:'FACTION',c:'#8f9bff'},haz:{n:'HAZARD',c:'#ff2a2a'},career:{n:'CAREER',c:'#e8f4ff'},path:{n:'PATH',c:'#00f0ff'},end:{n:'ENDING',c:'#ffe9a8'},rival:{n:'RIVAL',c:'#ff7a00'},turf:{n:'TURF',c:'#8a93ad'},safe:{n:'SAFEHOUSE',c:'#ffd166'},clinic:{n:'CLINIC',c:'#7ef9ff'},pay:{n:'PAYDAY',c:'#39ff88'},net:{n:'NETRUN',c:'#00f0ff'}};
+const DECK_SRC={fate:()=>FATE.map((_,i)=>i),gig:()=>GIGS.map((_,i)=>i),rep:()=>REPS.map((_,i)=>i),chrome:()=>Object.keys(CHROME),crew:()=>Object.keys(CREW),heart:()=>Object.keys(HEARTS)};
+const PILES=[['fate','Fate'],['gig','Gigs'],['rep','Faction'],['chrome','Chrome'],['crew','Contact'],['heart','Heart']];
+
+/* ===================== state ===================== */
+let S=null,P=null,busy=false,QUIET=false,spinRot=0,skipCpu=false;
+function cpuShow(r,html){if(AUTO())return;const el=$('#cpu'),d=RIVALS[r.id];el.style.setProperty('--rc',d.color);el.querySelector('.nm').textContent=d.name;el.querySelector('.ac').innerHTML=html;el.classList.add('on')}
+function cpuHide(){const el=$('#cpu');if(el)el.classList.remove('on')}
+const D=()=>DIFFS[S.diff];
+const isHuman=o=>/^h\d$/.test(o);
+const humans=()=>S.players;
+const activeHumans=()=>S.players.filter(p=>p.alive&&!p.finished);
+const hById=id=>S.players.find(p=>p.id===id);
+const ownerColor=o=>isHuman(o)?hById(o).color:RIVALS[o].color;
+const ownerName=o=>isHuman(o)?hById(o).name:RIVALS[o].name;
+function newPlayer(name,i){return{id:'h'+i,name,color:HCOL[i],cell:0,hp:100,maxHpAdj:0,hum:100,maxHum:100,e:D().start,career:null,path:null,rep:{corp:10,street:10,net:10},implants:[],crew:[],partner:null,exes:[],flings:0,safe:0,route:{},flags:{},alive:true,cause:'',lastHurt:'',finished:false,ending:null,kills:0,story:[],deathTurn:0,deathDist:''}}
+function newGame(names,nRivals,diff){
+ S={v:2,seed:(Math.random()*1e9)|0,diff,turn:1,cur:0,view:'stacks',follow:true,players:[],rivals:[],turf:{},decks:{},log:[],dominion:{}};
+ S.players=names.map((n,i)=>newPlayer(n,i));
+ S.rivals=shuffle(Object.keys(RIVALS)).slice(0,nRivals).map(id=>({id,cell:0,hp:100,hum:100,e:D().start,alive:true,cause:'',chrome:0,armor:0,safe:0,crew:0,partner:false,route:{},grudge:0,finished:false}));
+ buildBoard(S.seed);P=S.players[0];
+}
+const SAVE_KEY='neonlife_v2';
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}
+function loadSave(){try{const s=localStorage.getItem(SAVE_KEY);return s?JSON.parse(s):null}catch(e){return null}}
+function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+
+/* ===================== modifiers ===================== */
+function mod(k,p=P){let s=0;
+ for(const id of p.implants)s+=CHROME[id].mods[k]||0;
+ for(const c of p.crew)s+=CREW[c].mods[k]||0;
+ if(p.partner)s+=(HEARTS[p.partner.id].mods[k]||0)*(p.partner.bound?2:1);
+ if(p.career)s+=CAREERS[p.career].mods[k]||0;
+ const sf=SAFE[p.safe];if(sf.mods)s+=sf.mods[k]||0;
+ return s}
+const maxHp=(p=P)=>100+mod('maxHp',p)+p.maxHpAdj;
+const dmgRed=()=>clamp(mod('dmgRed'),0,.65);
+const humRed=()=>clamp(mod('humRed'),0,.6);
+const turfCount=o=>Object.values(S.turf).filter(x=>x===o).length;
+const turfValue=o=>Object.keys(S.turf).filter(k=>S.turf[k]===o).reduce((a,k)=>a+CELLS[k].price,0);
+function turfIncome(p=P){let s=0;for(const k in S.turf)if(S.turf[k]===p.id){const c=CELLS[k];s+=c.yld*(S.dominion[c.d]===p.id?2:1)}return Math.round(s*(1+mod('turfPct',p)))}
+function story(text,p=P){p.story.push({t:S.turn,d:DIST[CELLS[p.cell].d].name,x:text});log(text,'story',p)}
+function log(text,cls='',p=null){
+ const who=p&&S.players.length>1?`<b style="color:${p.color}">${esc(p.name)}:</b> `:'';
+ S.log.unshift({t:S.turn,x:who+text,c:cls});if(S.log.length>400)S.log.length=400;
+ const el=$('#log');if(el){const d=document.createElement('div');d.className=cls;d.innerHTML=`<span class="tn">T${S.turn}</span>${who}${text}`;el.prepend(d);while(el.children.length>150)el.lastChild.remove()}
+}
+function toast(html,cls=''){if(AUTO())return;const d=document.createElement('div');d.className='toast '+cls;d.innerHTML=html;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3500)}
+function flash(){if(AUTO())return;const s=$('#stage');s.classList.remove('hurt');void s.offsetWidth;s.classList.add('hurt')}
+
+/* ===================== effects ===================== */
+function applyFx(fx,src){
+ if(!fx)return'';const parts=[];
+ if(fx.e){let v=Math.round(fx.e);if(v<0)v=-Math.min(P.e,-v);P.e+=v;if(v){parts.push(`<span class="${v>0?'pos':'neg'}">${v>0?'+':'−'}${fmt(Math.abs(v))}</span>`);if(v>0)SFX.cash()}}
+ if(fx.hp){let v=fx.hp;if(v<0){if(fx.dodgeable&&rnd()<clamp(mod('dodge'),0,.7)){parts.push('<span class="pos">dodged</span>');v=0}else if(!fx.raw)v=v*D().dmg*(1-dmgRed())}
+  v=Math.round(v);if(v){P.hp=Math.min(maxHp(),P.hp+v);parts.push(`<span class="${v>0?'pos':'neg'}">${v>0?'+':'−'}${Math.abs(v)} HP</span>`);if(v<0){P.lastHurt=src||'the street';SFX.hurt();flash()}}}
+ if(fx.maxHp){P.maxHpAdj+=fx.maxHp;P.hp=Math.min(P.hp,maxHp());parts.push(`<span class="${fx.maxHp>0?'pos':'neg'}">${fx.maxHp>0?'+':'−'}${Math.abs(fx.maxHp)} max HP</span>`)}
+ if(fx.hum){let v=fx.hum;if(v<0&&!fx.raw)v=v*D().hum*(1-humRed());v=Math.round(v);if(v){P.hum=Math.min(P.maxHum,P.hum+v);parts.push(`<span class="hum ${v>0?'pos':'neg'}">${v>0?'+':'−'}${Math.abs(v)} Humanity</span>`)}}
+ for(const k of['corp','street','net'])if(fx[k]){const b=P.rep[k];P.rep[k]=clamp(b+fx[k],0,100);const dv=P.rep[k]-b;if(dv)parts.push(`${dv>0?'+':'−'}${Math.abs(dv)} ${REPN[k]}`)}
+ checkDeath();
+ return parts.join(' · ');
+}
+let pending=[];
+function checkDeath(p=P){
+ if(!p.alive)return;
+ if(p.hp<=0){const ix=p.implants.indexOf('engram');
+  if(ix>=0){p.implants.splice(ix,1);p.hp=30;p.hum=Math.max(1,p.hum-10);story('Flatlined — and came back on the Engram Backup. Something about you is different now.',p);pending.push({p,t:'ENGRAM RESTORE',x:'Your heart stopped. The chip in your skull counted to ten and started it again. You remember everything up to the moment you died, and nothing about what came after.'})}
+  else{p.alive=false;p.cause=p.lastHurt||'the street';p.deathTurn=S.turn;p.deathDist=DIST[CELLS[p.cell].d].name}}
+ if(p.alive&&p.hum<=0){p.alive=false;p.cause='psycho';p.deathTurn=S.turn;p.deathDist=DIST[CELLS[p.cell].d].name}
+}
+async function flushPending(){while(pending.length){const n=pending.shift();await notify({kicker:n.t,cards:[{html:card('chrome',{t:n.t,x:n.x,i:'chip'})}]})}}
+function loseCrew(k,why,p=P){const i=p.crew.indexOf(k);if(i<0)return;p.crew.splice(i,1);p.flags['dead_'+k]=1;story(`${CREW[k].name} (${CREW[k].role}) is dead — ${why}.`,p)}
+
+/* ===================== cards & modal ===================== */
+let artN=0;
+function cardArt(seed,c,ic){const r=mulberry32(hash(seed));const g='ga'+(artN++);
+ let s=`<svg class="art" viewBox="0 0 200 90" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".32"/><stop offset="1" stop-color="#05060b"/></linearGradient></defs><rect width="200" height="90" fill="url(#${g})"/>`;
+ s+=`<circle cx="${20+r()*160}" cy="${12+r()*22}" r="${9+r()*14}" fill="none" stroke="${c}" stroke-opacity=".5"/>`;
+ for(let i=0;i<6;i++)s+=`<line x1="0" x2="200" y1="${58+i*6}" y2="${58+i*6}" stroke="${c}" stroke-opacity="${.06+i*.02}"/>`;
+ let x=-4;while(x<204){const w=8+r()*22,h=18+r()*54;s+=`<rect x="${x.toFixed(1)}" y="${(90-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="#05060b" stroke="${c}" stroke-opacity=".35"/>`;
+  for(let k=0;k<4;k++)if(r()<.6)s+=`<rect x="${(x+2+r()*(w-5)).toFixed(1)}" y="${(92-h+r()*(h-8)).toFixed(1)}" width="2" height="3" fill="${c}" opacity="${(.3+r()*.5).toFixed(2)}"/>`;x+=w+1}
+ s+=`<g transform="translate(76,8) scale(2)" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px ${c})">${ICONS[ic]||ICONS.diamond}</g></svg>`;return s}
+function card(deck,{t,x,i,foot,sub}){const d=DECKS[deck];return `<div class="card" style="--c:${d.c}"><div class="card-h"><span>${d.n}</span><span>${sub?esc(sub):''}</span></div>${cardArt(t+deck,d.c,i)}<h3>${esc(t)}</h3><p>${x}</p>${foot?`<div class="card-f">${foot}</div>`:''}</div>`}
+function openModal(html,cls=''){const m=$('#modal');m.innerHTML=`<div class="panel ${cls}">${html}</div>`;m.classList.add('open');return m.firstChild}
+function closeModal(){const m=$('#modal');m.classList.remove('open');m.innerHTML=''}
+function choose(o){
+ const opts=o.options;
+ if(AUTO()){const en=opts.filter(x=>!x.disabled);return Promise.resolve((en.length?pick(en):opts[0]).value)}
+ return new Promise(res=>{
+  const cards=(o.cards||[]).map((c,i)=>`<div class="cardwrap" style="animation-delay:${i*.12}s" ${c.value!==undefined?`data-v="${i}"`:''}>${c.html}</div>`).join('');
+  const who=S&&S.players.length>1&&P?`<span style="color:${P.color}">${esc(P.name)}</span> · `:'';
+  const el=openModal(`${o.kicker?`<div class="kicker">${who}${o.kicker}</div>`:''}${o.title?`<h2>${o.title}</h2>`:''}${o.body?`<div class="body">${o.body}</div>`:''}${cards?`<div class="cards">${cards}</div>`:''}<div class="opts">${opts.map((op,i)=>`<button class="btn ${op.cls||''}" data-i="${i}" ${op.disabled?'disabled':''}>${op.label}${op.note?`<small>${op.note}</small>`:''}</button>`).join('')}</div>`,o.cls);
+  const done=v=>{SFX.click();closeModal();res(v)};
+  el.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>done(opts[+b.dataset.i].value));
+  el.querySelectorAll('.cardwrap[data-v]').forEach(w=>w.onclick=()=>{const c=o.cards[+w.dataset.v];const op=opts.find(x=>x.value===c.value);if(op&&!op.disabled)done(c.value)});
+  if(o.cards&&o.cards.length)SFX.card();
+ })}
+const notify=o=>choose({...o,options:[{label:o.ok||'Continue',value:1,cls:'pri'}]});
+
+/* ===================== drawing decks ===================== */
+function draw(name,filter=()=>true){
+ for(let pass=0;pass<2;pass++){let deck=S.decks[name];if(!deck||!deck.length)deck=S.decks[name]=shuffle(DECK_SRC[name]());
+  for(let i=deck.length-1;i>=0;i--)if(filter(deck[i]))return deck.splice(i,1)[0];
+  S.decks[name]=shuffle(DECK_SRC[name]())}
+ return null}
+function drawN(name,n,filter=()=>true){const out=[];for(let i=0;i<n;i++){const k=draw(name,x=>filter(x)&&!out.includes(x));if(k==null)break;out.push(k)}return out}
+
+/* ===================== sound ===================== */
+const SFX={ctx:null,on:true,
+ init(){if(!this.ctx){try{this.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()},
+ t(f,d=.1,type='square',v=.04,f2,delay=0){if(!this.on||!this.ctx||AUTO())return;const c=this.ctx,o=c.createOscillator(),g=c.createGain(),t0=c.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(c.destination);o.start(t0);o.stop(t0+d+.03)},
+ n(d=.2,v=.05,fq=1200,delay=0){if(!this.on||!this.ctx||AUTO())return;const c=this.ctx,b=c.createBuffer(1,Math.max(1,c.sampleRate*d|0),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t0=c.currentTime+delay;s.buffer=b;f.type='bandpass';f.frequency.value=fq;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(f).connect(g).connect(c.destination);s.start(t0)},
+ click(){this.t(900,.04,'square',.02)},tick(){this.t(1500,.018,'square',.018)},step(){this.t(420,.05,'triangle',.035,300)},
+ cash(){[660,880,1320].forEach((f,i)=>this.t(f,.12,'square',.025,null,i*.06))},
+ hurt(){this.t(180,.35,'sawtooth',.05,50);this.n(.25,.07,600)},card(){this.n(.28,.04,3200)},
+ lock(){this.t(1200,.08,'square',.035,2400)},ice(){this.t(90,.4,'sawtooth',.07,40);this.n(.3,.07,300)},
+ land(){this.t(520,.12,'triangle',.045,780)},death(){this.t(220,1.8,'sawtooth',.06,30);this.t(110,2,'sine',.08,20)},
+ good(){[523,659,784,1046].forEach((f,i)=>this.t(f,.22,'triangle',.04,null,i*.09))},
+ alarm(){[0,.18,.36].forEach(d=>this.t(880,.12,'square',.035,440,d))}};
+
+/* ===================== board rendering ===================== */
+const BL={cols:10,step:112,top:42,left:34,rowH:124,cs:88};
+function fitCols(d){const r=$('#board').getBoundingClientRect();const aw=r.width,ah=r.height;if(!aw||!ah)return 10;let best=10,bs=0;
+ for(let c=4;c<=14;c++){const rows=Math.ceil(d.len/c),W=BL.left*2+(c-1)*BL.step+BL.cs,H=BL.top+(rows-1)*BL.rowH+BL.cs+44;const sc=Math.min(aw/W,ah/H);if(sc>bs+.002){bs=sc;best=c}}return best}
+function cellPos(c){const row=Math.floor(c.i/BL.cols),k=c.i%BL.cols,col=row%2?BL.cols-1-k:k;return{x:BL.left+col*BL.step,y:BL.top+row*BL.rowH}}
+function renderBoard(){
+ const d=DIST[S.view];BL.cols=fitCols(d);const rows=Math.ceil(d.len/BL.cols),W=BL.left*2+(BL.cols-1)*BL.step+BL.cs,H=BL.top+(rows-1)*BL.rowH+BL.cs+44;
+ const r=mulberry32(hash(d.id));let sky='',x=-20;
+ while(x<W){const w=30+r()*70,h=90+r()*300;sky+=`<rect x="${x|0}" y="${(H-h)|0}" width="${w|0}" height="${h|0}" fill="#070a14" stroke="${d.color}" stroke-opacity=".1"/>`;for(let k=0;k<7;k++)if(r()<.55)sky+=`<rect x="${(x+4+r()*(w-8))|0}" y="${(H-h+8+r()*(h-16))|0}" width="3" height="5" fill="${d.color}" opacity="${(.12+r()*.3).toFixed(2)}"/>`;x+=w+4+r()*12}
+ const pts=d.cells.map(id=>{const p=cellPos(CELLS[id]);return`${p.x+BL.cs/2},${p.y+BL.cs/2}`}).join(' ');
+ const f=cellPos(CELLS[d.cells[0]]),l=cellPos(CELLS[d.cells[d.len-1]]);
+ const prev=DISTRICTS.filter(z=>z.next.includes(d.id)).map(z=>z.name).join(' / ');
+ const nxt=d.next.map(n=>DIST[n].name).join(' / ');
+ const svg=$('#board');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="bgg" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="${d.color}" stop-opacity=".16"/><stop offset="1" stop-color="#05060b" stop-opacity="0"/></radialGradient></defs>
+ <rect width="${W}" height="${H}" fill="url(#bgg)"/><g>${sky}</g>
+ <polyline points="${pts}" fill="none" stroke="${d.color}" stroke-opacity=".28" stroke-width="8" stroke-linejoin="round"/>
+ <polyline class="flow" points="${pts}" fill="none" stroke="${d.color}" stroke-opacity=".8" stroke-width="2" stroke-dasharray="3 9" stroke-linejoin="round"/>
+ <text class="gate" x="${f.x}" y="${f.y-12}" fill="${d.color}">${prev?'◂ FROM '+esc(prev.toUpperCase()):'◆ START'}</text>
+ ${nxt?`<text class="gate" x="${l.x+BL.cs/2<W/2?l.x:l.x+BL.cs}" y="${l.y+BL.cs+22}" text-anchor="${l.x+BL.cs/2<W/2?'start':'end'}" fill="${d.color}">TO ${esc(nxt.toUpperCase())} ▸</text>`:''}
+ ${d.cells.map(id=>cellSVG(CELLS[id])).join('')}<g id="tokens"></g>`;
+ renderTokens();renderDTitle();
+}
+function cellSVG(c){
+ const p=cellPos(c),T=CT[c.type],own=S.turf[c.id];let col=T.color,fill='#0a0d18';
+ if(c.type==='turf'&&own){col=ownerColor(own);fill=hexA(col,.2)}
+ const big=c.type==='stop'||c.type==='final';const lab=big?STOPN[c.stop]:T.name.toUpperCase();
+ return `<g class="cell" data-id="${c.id}" transform="translate(${p.x},${p.y})"><rect width="${BL.cs}" height="${BL.cs}" rx="12" fill="${fill}" stroke="${col}" stroke-width="${big?3:1.6}" ${big?'filter="url(#glow)"':''}/>
+ <g transform="translate(${BL.cs/2-15},${BL.cs/2-26}) scale(1.25)" fill="none" stroke="${col}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[T.icon]}</g>
+ <text x="${BL.cs/2}" y="${BL.cs-11}" text-anchor="middle" class="clab" fill="${col}" ${big?'font-size="9"':''}>${lab}</text>
+ <text x="7" y="15" class="cidx">${c.i+1}</text>${c.type==='turf'?`<text x="${BL.cs-7}" y="15" text-anchor="end" class="cidx" ${own?`fill="${col}"`:''}>${own?esc(ownerName(own).split(' ')[0].slice(0,7)):'€'+(c.price/1000).toFixed(1)+'k'}</text>`:''}</g>`}
+function ents(){return[...S.players.map(p=>({k:p.id,cell:p.cell,c:p.color,lab:(p.name[0]||'?').toUpperCase(),alive:p.alive,human:true,cur:p===P&&!S.anim})),...S.rivals.map(r=>({k:r.id,cell:r.cell,c:RIVALS[r.id].color,lab:RIVALS[r.id].name[0],alive:r.alive,human:false,cur:S.anim===r.id}))]}
+function renderTokens(){
+ const g=document.getElementById('tokens');if(!g)return;const by={};
+ ents().forEach(e=>{if(CELLS[e.cell].d!==S.view)return;(by[e.cell]=by[e.cell]||[]).push(e)});
+ let s='';const slots=[[44,40],[18,70],[70,70],[70,18],[18,18],[44,70],[44,14]];
+ for(const id in by){const p=cellPos(CELLS[id]);by[id].sort((a,b)=>(b.cur?1:0)-(a.cur?1:0)).forEach((e,j)=>{const[ox,oy]=slots[j%slots.length];const x=p.x+ox,y=p.y+oy,rad=e.cur?15:e.human?12:10;
+  if(!e.alive){s+=`<g transform="translate(${x-9},${y-9}) scale(.75)" fill="none" stroke="#666" stroke-width="2">${ICONS.skull}</g>`;return}
+  if(e.cur)s+=`<circle class="pring" cx="${x}" cy="${y}" r="${rad}" fill="none" stroke="${e.c}" stroke-width="2"/>`;
+  s+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="#05060b" stroke="${e.c}" stroke-width="${e.human?3:2}" filter="url(#glow)"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-family="Orbitron" font-size="${e.cur?13:10}" fill="${e.c}">${esc(e.lab)}</text>`})}
+ g.innerHTML=s}
+function districtTurf(d){const ids=d.cells.filter(id=>CELLS[id].type==='turf');const own={};ids.forEach(id=>{const o=S.turf[id];if(o)own[o]=(own[o]||0)+1});return{total:ids.length,own}}
+function renderDTitle(){
+ const d=DIST[S.view],t=districtTurf(d);const dom=S.dominion[d.id];
+ const parts=Object.entries(t.own).map(([o,n])=>`<span style="color:${ownerColor(o)}">${esc(ownerName(o))} ${n}</span>`);
+ const free=t.total-Object.values(t.own).reduce((a,b)=>a+b,0);
+ $('#dtitle').style.setProperty('--dc',d.color);
+ $('#dtitle').innerHTML=`<h2>${esc(d.name)}</h2><div class="s">${esc(d.sub)} · danger ${'▮'.repeat(Math.round(d.danger*3))}</div><div class="c">Turf: ${parts.join(' · ')||'none claimed'}${parts.length?' · ':' · '}<span style="color:#8a93ad">free ${free}/${t.total}</span>${dom?` · <b style="color:${ownerColor(dom)}">♛ ${esc(ownerName(dom))} holds this district</b>`:''}</div>`}
+function routeSet(){const set=new Set(['stacks','strip','docks','last']);if(!P)return set;if(P.path)set.add(P.path);for(const k in P.route)set.add(CELLS[P.route[k]].d);return set}
+function renderMap(){
+ const W=1290,BW=192,BH=196,bp=d=>({x:12+d.col*214,y:92+d.row*224});let s='';const rs=routeSet(),chosenCross=P&&Object.keys(P.route).some(k=>CELLS[k].stop==='cross');
+ s+=`<text x="12" y="34" font-family="Orbitron" font-size="24" fill="#fff">THE CITY</text><text x="12" y="58" font-family="Rajdhani" font-size="15" fill="#8a93b0">Your road runs left to right, from The Stacks to Last Light. It splits twice: at the Career Fork and at the Crossroads. Click any district to zoom in.</text>`;
+ for(const d of DISTRICTS)for(const n of d.next){const a=bp(d),b=bp(DIST[n]);const x1=a.x+BW,y1=a.y+BH/2,x2=b.x-6,y2=b.y+BH/2;
+  const fork=d.next.length>1,decided=fork&&((d.id==='stacks'&&P&&P.path)||(d.id==='strip'&&chosenCross));const on=rs.has(d.id)&&rs.has(n)&&(!fork||decided);const dim=decided&&!on;
+  s+=`<path d="M${x1},${y1} C${x1+34},${y1} ${x2-34},${y2} ${x2},${y2}" fill="none" stroke="${on?(P?P.color:'#fff'):d.color}" stroke-opacity="${dim?.12:on?.95:.5}" stroke-width="${on?4:2.5}" stroke-dasharray="${on?'none':'5 6'}" marker-end="url(#arr)"/>`}
+ const fl=(d,txt)=>{const p=bp(d);return `<text x="${p.x+BW+11}" y="${p.y+BH/2-14}" text-anchor="middle" font-family="Orbitron" font-size="10" fill="#fff" transform="rotate(-90 ${p.x+BW+11} ${p.y+BH/2-14})">${txt}</text>`};
+ const all=ents();
+ DISTRICTS.forEach((d,ix)=>{const p=bp(d),t=districtTurf(d),here=all.filter(e=>CELLS[e.cell].d===d.id),cur=P&&CELLS[P.cell].d===d.id,off=P&&!rs.has(d.id)&&((['corpo','combat','net'].includes(d.id)&&P.path)||(['sky','under'].includes(d.id)&&chosenCross));
+  let bx=p.x+14,bar='';const bw=BW-28;for(const[o,n]of Object.entries(t.own)){const w=bw*n/t.total;bar+=`<rect x="${bx}" y="${p.y+106}" width="${w}" height="10" fill="${ownerColor(o)}"/>`;bx+=w}
+  const mine=P?t.own[P.id]||0:0,dom=S.dominion[d.id];
+  s+=`<g class="mblock" data-d="${d.id}" opacity="${off?.45:1}"><rect class="mb" x="${p.x}" y="${p.y}" width="${BW}" height="${BH}" rx="12" fill="${hexA(d.color,cur?.14:.06)}" stroke="${d.color}" stroke-width="${cur?3.5:1.6}" ${cur?'filter="url(#mglow)"':''}/>
+  ${cur?`<rect x="${p.x+BW/2-56}" y="${p.y-13}" width="112" height="22" rx="11" fill="${P.color}"/><text x="${p.x+BW/2}" y="${p.y+3}" text-anchor="middle" font-family="Orbitron" font-size="11" fill="#05060b">YOU ARE HERE</text>`:''}
+  <text x="${p.x+14}" y="${p.y+32}" font-family="Orbitron" font-size="16" fill="#fff">${esc(d.name)}</text>
+  <text x="${p.x+14}" y="${p.y+52}" font-family="Rajdhani" font-size="14" fill="#9aa3bd">${esc(d.sub.split('·')[0].trim().slice(0,30))}</text>
+  ${d.next.length>1?`<text x="${p.x+14}" y="${p.y+BH-12}" font-family="Orbitron" font-size="10.5" fill="#fff">⑂ ENDS AT ${d.id==='stacks'?'THE CAREER FORK':'THE CROSSROADS'}</text>`:''}
+  <text x="${p.x+14}" y="${p.y+76}" font-family="Rajdhani" font-size="14" fill="${d.color}">${d.len} cells · danger ${'▮'.repeat(Math.round(d.danger*3))}</text>
+  <text x="${p.x+14}" y="${p.y+98}" font-family="Rajdhani" font-size="13" fill="#9aa3bd">TURF: you ${mine} · free ${t.total-Object.values(t.own).reduce((a,b)=>a+b,0)} of ${t.total}</text>
+  <rect x="${p.x+14}" y="${p.y+106}" width="${bw}" height="10" fill="#1a2033"/>${bar}
+  ${dom?`<g transform="translate(${p.x+BW-34},${p.y+12})" fill="none" stroke="${ownerColor(dom)}" stroke-width="2">${ICONS.crown}</g>`:''}
+  ${here.slice(0,d.next.length>1?3:4).map((e,j)=>`<g transform="translate(${p.x+22},${p.y+136+j*17})">${e.alive?`<circle r="5.5" fill="${e.c}"/>`:`<text x="-5" y="4" font-size="11" fill="#777">✝</text>`}<text x="12" y="4.5" font-family="Rajdhani" font-size="13.5" fill="${e.alive?e.c:'#777'}">${esc(e.k&&isHuman(e.k)?hById(e.k).name:RIVALS[e.k]?RIVALS[e.k].name:'')} · cell ${CELLS[e.cell].i+1}</text></g>`).join('')}
+  ${here.length>(d.next.length>1?3:4)?`<text x="${p.x+BW-14}" y="${p.y+BH-26}" text-anchor="end" font-family="Rajdhani" font-size="12" fill="#9aa3bd">+${here.length-(d.next.length>1?3:4)} more</text>`:''}</g>`});
+ s+=`<text x="12" y="752" font-family="Rajdhani" font-size="14" fill="#8a93b0">Coloured bar = who holds each district’s turf · ♛ crown = Dominion (more than half its turf, doubles income) · faded = roads you didn’t take</text>`;
+ $('#map').innerHTML=`<defs><filter id="mglow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cdd6ea"/></marker></defs>`+s}
+function setView(id,banner){if(S.view!==id){S.view=id;if(banner)showBanner(DIST[id])}$('#stage').classList.remove('mapmode');$('#btnMap').classList.remove('on');renderBoard();renderTop()}
+function showBanner(d){if(AUTO())return;const b=$('#banner');b.innerHTML=`<span style="text-shadow:0 0 20px ${d.color}">${esc(d.name.toUpperCase())}</span><small>${esc(d.sub)}</small>`;b.classList.remove('go');void b.offsetWidth;b.classList.add('go')}
+function toggleMap(){const st=$('#stage');const on=!st.classList.contains('mapmode');st.classList.toggle('mapmode',on);$('#btnMap').classList.toggle('on',on);if(on)renderMap();else renderBoard()}
+
+/* ===================== HUD ===================== */
+function bar(l,v,max,c,cap){const cp=cap!=null?(100-cap):0;return `<div class="bar"><div class="l"><span>${l}</span><b>${Math.max(0,Math.round(v))} / ${cap!=null?cap:max}</b></div><div class="t"><div class="f" style="width:${clamp(v/max*100,0,100)}%;background:${c};box-shadow:0 0 8px ${c}"></div>${cp>0?`<div class="cap" style="width:${cp}%"></div>`:''}</div></div>`}
+function repRow(n,v,c){return `<div class="rep"><span>${n}</span><div class="t"><div class="f" style="width:${v}%;background:${c}"></div></div><b>${v}</b></div>`}
+function renderHUD(){
+ if(!P)return;const h=$('#hud');h.style.setProperty('--pc',P.color);
+ const pt=P.partner?HEARTS[P.partner.id]:null;
+ h.innerHTML=`<div class="who" style="--pc:${P.color}"><div class="nm orb"><span class="tag"></span>${esc(P.name)}</div><div class="car">${P.career?esc(CAREERS[P.career].name):'Megablock kid · no career yet'}${P.alive?'':' · <b style="color:var(--red)">DEAD</b>'}</div></div>
+ ${bar('HEALTH',P.hp,maxHp(),'#ff3b5c')}${bar('HUMANITY',P.hum,100,'#00f0ff',P.maxHum)}
+ <div class="eddies mono">${fmt(P.e)}</div>
+ <div class="row"><span>Safehouse</span><b>${SAFE[P.safe].name}</b></div>
+ <div class="row"><span>Turf held</span><b>${turfCount(P.id)} · +${fmt(turfIncome())}/payday</b></div>
+ <div class="row"><span>Next payday</span><b>${fmt(paydayCalc(false).net)}</b></div>
+ <div class="sect">REPUTATION</div>${repRow('Corps',P.rep.corp,'#7dff5a')}${repRow('Street',P.rep.street,'#ff4040')}${repRow('Runners',P.rep.net,'#c77dff')}
+ <div class="sect">CHROME <span>${P.implants.length}</span></div><div class="chips">${P.implants.map(k=>`<span class="chip" title="${esc(CHROME[k].text)}">${icon('chip',12)}${esc(CHROME[k].name)}</span>`).join('')||'<span class="empty">All flesh.</span>'}</div>
+ <div class="sect">CREW <span>${P.crew.length}/4</span></div><div class="chips">${P.crew.map(k=>`<span class="chip crew" title="${esc(CREW[k].role+' — '+CREW[k].text+' Wage €$'+CREW[k].cut+'/payday')}">${icon('person',12)}${esc(CREW[k].name)}</span>`).join('')||'<span class="empty">Nobody has your back.</span>'}</div>
+ <div class="sect">HEART</div>${pt?`<div class="chip" style="color:#ff8fb3" title="${esc(pt.perk)}">${icon('heart',12)}${esc(pt.name)} · ${P.partner.bound?'bound':'bond '+P.partner.bond+'/10'} · chapter ${Math.min(P.partner.stage+1,4)}/4</div>`:`<span class="empty">${P.exes.length?'Alone again.':'Alone.'}</span>`}
+ <div class="sect">DECKS</div><div class="piles">${PILES.map(([k,n])=>`<div class="pile" style="--c:${DECKS[k].c}">${n}<b>${S.decks[k]?S.decks[k].length:DECK_SRC[k]().length}</b></div>`).join('')}</div>`}
+function renderSide(){
+ const others=S.players.filter(p=>p!==P);
+ const hum=others.map(p=>`<div class="rv ${p.alive?'':'dead'}" style="--rc:${p.color}"><div class="n"><span>${esc(p.name)}</span><small>${p.alive?(p.finished?'retired':'player'):'dead'}</small></div><div class="s"><span>HP <b>${Math.max(0,Math.round(p.hp))}</b></span><span>Hum <b>${Math.round(p.hum)}</b></span><span><b>${fmt(p.e)}</b></span><span>Turf <b>${turfCount(p.id)}</b></span></div><div class="s">${esc(DIST[CELLS[p.cell].d].name)} · cell ${CELLS[p.cell].i+1}</div></div>`).join('');
+ const rv=S.rivals.map(r=>{const d=RIVALS[r.id];return `<div class="rv ${r.alive?'':'dead'}" style="--rc:${d.color}" title="${esc(d.bio)}"><div class="n"><span>${esc(d.name)}</span><small>${esc(d.tag)}</small></div>${r.alive?`<div class="s"><span>HP <b>${Math.max(0,Math.round(r.hp))}</b></span><span>Hum <b>${Math.max(0,Math.round(r.hum))}</b></span><span><b>${fmt(r.e)}</b></span><span>Turf <b>${turfCount(r.id)}</b></span></div><div class="s">${r.finished?'Reached Last Light':esc(DIST[CELLS[r.cell].d].name)+' · cell '+(CELLS[r.cell].i+1)}</div>`:`<div class="s">${esc(r.cause)}</div>`}</div>`}).join('');
+ $('#side').innerHTML=`${others.length?`<div class="side-h">OTHER PLAYERS</div>${hum}`:''}${S.rivals.length?`<div class="side-h">AI RIVALS</div>${rv}`:''}<div class="side-h">EVENT LOG</div><div id="log">${S.log.slice(0,150).map(l=>`<div class="${l.c}"><span class="tn">T${l.t}</span>${l.x}</div>`).join('')}</div>`}
+function renderTop(){$('#hTurn').textContent=S.turn;$('#hDist').textContent=DIST[S.view].name;$('#hTurf').textContent=`${turfCount(P.id)} / ${TOTAL_TURF()}`;
+ $('#spinWho').innerHTML=P?`<span style="--pc:${P.color}"><b>${esc(P.name)}</b>${S.players.length>1?'’s turn':''}</span>`:'';
+ $('#btnFollow').classList.toggle('on',S.follow)}
+function renderAll(){renderHUD();renderSide();if($('#stage').classList.contains('mapmode'))renderMap();else renderBoard();renderTop()}
+
+/* ===================== spinner ===================== */
+function buildSpinner(){const cols=['#00f0ff','#ff2bd6','#39ff88','#ffb347','#b967ff','#ff3b6b','#7ef9ff','#ffd166','#8f9bff','#ff7a00'];let s='<g id="wheel">';
+ for(let i=0;i<10;i++){const a0=(i*36-90)*Math.PI/180,a1=((i+1)*36-90)*Math.PI/180,r=96;const am=((i+.5)*36-90)*Math.PI/180;
+  s+=`<path d="M0,0 L${(r*Math.cos(a0)).toFixed(2)},${(r*Math.sin(a0)).toFixed(2)} A${r},${r} 0 0 1 ${(r*Math.cos(a1)).toFixed(2)},${(r*Math.sin(a1)).toFixed(2)} Z" fill="${hexA(cols[i],.12)}" stroke="${cols[i]}" stroke-width="1.5"/>`;
+  s+=`<text x="${(66*Math.cos(am)).toFixed(1)}" y="${(66*Math.sin(am)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Orbitron" font-size="17" fill="${cols[i]}" transform="rotate(${(i+.5)*36} ${(66*Math.cos(am)).toFixed(1)} ${(66*Math.sin(am)).toFixed(1)})">${i+1}</text>`}
+ s+='<circle r="20" fill="#05060b" stroke="#fff" stroke-width="1.5"/><circle r="6" fill="#ff2bd6"/></g><path d="M0,-92 L-10,-110 L10,-110 Z" fill="#fff" style="filter:drop-shadow(0 0 6px #fff)"/>';
+ $('#wheelSvg').innerHTML=s}
+async function spin(v=R(1,10),dur=2.8){if(AUTO())return v;SFX.init();
+ const c=(v-1)*36+18;const want=((-c)%360+360)%360;let delta=want-((spinRot%360)+360)%360;if(delta<0)delta+=360;spinRot+=360*5+delta+(rnd()*20-10);
+ const w=$('#wheel');w.style.transitionDuration=dur+'s';w.style.transform=`rotate(${spinRot}deg)`;
+ const k=dur/2.8;let t=0;for(let i=0;i<34;i++){t+=(18+i*i*.12)*k;setTimeout(()=>SFX.tick(),t)}
+ await sleep(dur*1000+100);SFX.land();return v}
+
+/* ===================== movement ===================== */
+function nextOf(ent,cellId,isH){const c=CELLS[cellId];if(!c.next.length)return null;if(c.next.length===1)return c.next[0];
+ if(isH)return ent.route[cellId]!=null?ent.route[cellId]:c.next[0];
+ const def=RIVALS[ent.id];const want=c.stop==='career'?def.path:def.cross;return DIST[want]?DIST[want].cells[0]:c.next[0]}
+async function movePlayer(n){
+ for(let s=0;s<n;s++){const nx=nextOf(P,P.cell,true);if(nx==null)break;P.cell=nx;const c=CELLS[nx];
+  if(S.follow&&S.view!==c.d)setView(c.d,true);else renderTokens();SFX.step();await sleep(150);
+  if(c.type==='payday'&&s<n-1){await doPayday(false);if(!P.alive)return}
+  if(c.type==='stop'||c.type==='final')break}
+ renderTop();await sleep(200);await resolveCell(P.cell)}
+
+/* ===================== cell resolution ===================== */
+async function resolveCell(id){const c=CELLS[id],d=DIST[c.d];
+ switch(c.type){
+  case'payday':return doPayday(true);case'fate':return doFate();case'gig':return doGig(d);case'ripper':return doRipper(false);
+  case'clinic':return doClinic();case'bar':return doBar();case'heart':return doHeart();case'hack':return doHack(d);
+  case'turf':return doTurf(c);case'danger':return doHazard(d);case'realty':return doRealty();case'hit':return doHit(d);
+  case'rep':return doRep();case'stop':return doStop(c);case'final':return doFinal()}}
+function paydayCalc(landed){const car=CAREERS[P.career];let sal=car?car.salary:0;sal=sal*(1+mod('payPct'));if(landed&&car)sal+=500;
+ const flat=mod('payFlat'),turf=turfIncome(),cut=P.crew.reduce((a,k)=>a+CREW[k].cut,0);
+ return{sal:Math.round(sal),flat,turf,cut,net:Math.round(sal+flat+turf-cut),hum:mod('humPerPay'),heal:SAFE[P.safe].heal,rep:{corp:mod('corpPerPay'),street:mod('streetPerPay'),net:mod('netPerPay')}}}
+async function doPayday(landed){
+ const r=paydayCalc(landed);
+ P.e+=r.net;let walked='';
+ while(P.e<0&&P.crew.length){const k=P.crew.pop();walked+=`${CREW[k].name} walks — you couldn’t make wages. `;P.e+=CREW[k].cut;story(`${CREW[k].name} left the crew over unpaid wages.`)}
+ P.e=Math.max(0,P.e);
+ const s=applyFx({hum:r.hum,raw:true,hp:r.heal,...r.rep});SFX.cash();
+ const lines=`Salary <b>${fmt(r.sal)}</b>${r.flat?` · Extras <b>${fmt(r.flat)}</b>`:''}${r.turf?` · Turf <b>${fmt(r.turf)}</b>`:''}${r.cut?` · Crew wages <b>−${fmt(r.cut)}</b>`:''}<br>Net <b>${fmt(r.net)}</b>${s?' · '+s:''}`;
+ log(`Payday${landed?' (landed, +€$500 bonus)':''}: ${fmt(r.net)}. ${walked}`,'good',P);
+ if(landed)await notify({kicker:'PAYDAY',cards:[{html:card('pay',{t:landed?'Payday — Overtime':'Payday',x:(P.career?'The transfer clears at 03:00. It always feels smaller than you remember.':'No career yet. Just the hustle.')+(walked?' <em>'+walked+'</em>':''),i:'eddie',foot:lines})}]});
+ else toast(`PAYDAY · ${fmt(r.net)}`,'good')}
+function drawFate(excl){return FATE[draw('fate',i=>FATE[i]!==excl&&(!FATE[i].pre||FATE[i].pre()))]}
+async function doFate(){
+ let f=drawFate();
+ if(mod('fateLuck')>0){const g=drawFate(f);if(g)f=await choose({kicker:'FATE',title:'Two futures',body:'You can see two of them. Choose which one happens.',cards:[f,g].map(k=>({html:card('fate',{t:k.t,x:k.x,i:k.i}),value:k})),options:[f,g].map(k=>({label:k.t,value:k}))})}
+ if(f.choices){const ch=await choose({kicker:'FATE',cards:[{html:card('fate',{t:f.t,x:f.x,i:f.i})}],options:f.choices.map(c=>({label:c.l,value:c,disabled:c.c&&P.e<c.c}))});
+  const fx=ch.fx();const s=applyFx(fx,f.t.toLowerCase());log(`Fate — ${f.t}: ${ch.l}. ${s}`,'',P);toast(`${esc(f.t)} · ${s||'no change'}`)}
+ else{const fx=f.fx();const s=applyFx(fx,f.t.toLowerCase());log(`Fate — ${f.t}. ${s}`,'',P);
+  await notify({kicker:'FATE',cards:[{html:card('fate',{t:f.t,x:f.x+(fx.note?' <em>'+fx.note+'</em>':''),i:f.i,foot:s||'No effect.'})}]})}}
+function repStr(r){if(!r)return'';return Object.entries(r).map(([k,v])=>` · ${v>0?'+':''}${v} ${REPN[k]}`).join('')}
+async function doGig(d){
+ const g=GIGS[draw('gig')];
+ const odds=clamp(g.o+mod('gigOdds')+D().odds+(g.net?mod('hackWin')*1.5:0)+(P.rep.street-20)/400,.1,.95);
+ const pay=Math.round(g.pay*(1+mod('gigPay'))*(1+d.col*.1)/100)*100;
+ const v=await choose({kicker:'GIG · '+d.name,cards:[{html:card('gig',{t:g.t,x:g.x,i:g.net?'term':'case',foot:`Pay <b>${fmt(pay)}</b> · Odds <b>${pct(odds)}</b>${g.hum?` · ${g.hum>0?'+':''}${g.hum} Humanity`:''}${repStr(g.rep)}`})}],options:[{label:'Take the job',value:1,cls:'pri'},{label:'Walk away',value:0}]});
+ if(!v){log(`Turned down a gig: ${g.t}.`,'',P);return}
+ if(rnd()<odds){const s=applyFx({e:pay,hum:g.hum||0,...(g.rep||{})});log(`Gig done — ${g.t}. ${s}`,'good',P);
+  if(pay>=6000)story(`Pulled off "${g.t}" for ${fmt(pay)}.`);
+  await notify({kicker:'GIG COMPLETE',cards:[{html:card('gig',{t:g.t,x:'It went the way it was supposed to. That almost never happens.',i:'case',foot:s})}]})}
+ else{const s=applyFx({hp:-g.fail*d.danger,hum:g.hum<0?Math.round(g.hum/2):0},`a gig gone wrong — ${g.t.toLowerCase()}`);let extra='';
+  if(P.crew.length&&rnd()<.1){const k=pick(P.crew);extra=` ${CREW[k].name} didn’t make it out.`;loseCrew(k,`lost on the ${g.t} job`)}
+  log(`Gig blown — ${g.t}. ${s}${extra}`,'bad',P);
+  await notify({kicker:'GIG BLOWN',cards:[{html:card('gig',{t:g.t,x:'Someone talked, or someone was waiting. It doesn’t matter which.'+extra,i:'skull',foot:s})}]})}}
+const chromePrice=k=>Math.round(CHROME[k].cost*D().cost*(1-clamp(mod('chromeDisc'),0,.6))*(P.flags.chromeHalf?.5:1)/100)*100;
+const chromeHum=k=>Math.max(1,Math.round(CHROME[k].hum*D().hum*(1-clamp(mod('chromeHumRed'),0,.6))));
+function installChrome(k,price){const hc=chromeHum(k);P.e-=price;P.implants.push(k);P.maxHum=Math.max(1,P.maxHum-Math.ceil(hc/2));P.hum=Math.min(P.hum-hc,P.maxHum);if(price)P.flags.chromeHalf=0;
+ if(P.implants.length===1)story(`Let a ripperdoc open them up for the first time: ${CHROME[k].name}.`);
+ if(P.flags.promised&&P.partner){P.partner.bond=Math.max(0,P.partner.bond-3);log(`${HEARTS[P.partner.id].name} sees the new scar. You promised. Bond −3.`,'bad',P)}
+ log(`Installed ${CHROME[k].name}. −${hc} Humanity.`,'',P);checkDeath()}
+async function doRipper(free){
+ const offers=drawN('chrome',3,k=>!P.implants.includes(k)&&(!free||CHROME[k].cost<=3200));
+ if(!offers.length){await notify({kicker:'RIPPERDOC',title:'Nothing left to sell you',body:'The doc looks at you for a long moment. "You have everything I carry."'});return}
+ const opts=offers.map(k=>{const pr=free?0:chromePrice(k);return{label:`Install ${CHROME[k].name}`,note:`${free?'free':fmt(pr)} · −${chromeHum(k)} Humanity`,value:k,disabled:P.e<pr}});
+ opts.push(free?{label:'Stay flesh',note:'Sell the voucher (+€$1,000)',value:null}:{label:'Leave with your flesh',value:null});
+ const k=await choose({kicker:free?'TURNING POINT · RITE OF CHROME':'RIPPERDOC',title:free?'Your first chrome':'Back-room surgery',body:free?'Every kid in Megablock 9 gets a voucher on their eighteenth birthday. One implant, on the house. Most people take it. Humanity at 0 means cyberpsychosis.':`Humanity ${Math.round(P.hum)}/${P.maxHum}. Each implant also lowers your Humanity ceiling. At 0, you’re gone.`,cards:offers.map(k=>({html:card('chrome',{t:CHROME[k].name,x:CHROME[k].text,i:'chip',foot:`${free?'Free':fmt(chromePrice(k))} · −${chromeHum(k)} Humanity`}),value:k})),options:opts});
+ if(k){installChrome(k,free?0:chromePrice(k));SFX.lock();if(P.alive&&P.hum<25&&!P.flags.w25){P.flags.w25=1;await notify({kicker:'WARNING',title:'The edges are coming apart',body:'You catch yourself staring at your hands, waiting for them to do something. Humanity below 25. One more bad week and the Quiet Men will come for you.'})}}
+ else if(free){P.e+=1000;log('Refused the Rite of Chrome. Sold the voucher.','',P);story('Refused the chrome voucher at eighteen and sold it for rent.')}}
+async function doClinic(){
+ while(true){const per=22*D().cost*(1-clamp(mod('clinicDisc'),0,.8));const need=maxHp()-P.hp;const full=Math.round(need*per);const aff=Math.min(need,Math.floor(P.e/per));
+  const ther=Math.round(1400*D().cost*(1-clamp(mod('clinicDisc'),0,.8)));
+  const v=await choose({kicker:'CLINIC',title:'Saint Agnes Free Clinic',body:`It stopped being free in 2061. HP ${Math.round(P.hp)}/${maxHp()} · Humanity ${Math.round(P.hum)}/${P.maxHum}`,options:[
+   {label:full<=P.e?'Patch up to full':'Patch what you can afford',note:need<=0?'unhurt':full<=P.e?fmt(full):`+${aff} HP for ${fmt(aff*per)}`,value:'heal',disabled:need<=0||aff<=0},
+   {label:'Therapy session (+20 Humanity)',note:P.hum>=P.maxHum?'at your ceiling':fmt(ther),value:'ther',disabled:P.hum>=P.maxHum||P.e<ther},{label:'Leave',value:0}]});
+  if(!v)break;
+  if(v==='heal'){const n=full<=P.e?need:aff;P.e-=Math.round(n*per);P.hp+=n;toast(`+${n} HP`,'good');log(`Clinic: healed ${n} HP.`,'',P)}
+  else{P.e-=ther;const s=applyFx({hum:20});toast(s,'good');log(`Therapy: ${s}`,'',P)}
+  renderHUD()}}
+async function doBar(){
+ if(P.crew.length>=4){const s=applyFx({hum:4});await notify({kicker:'BAR',title:'Your crew drinks with you',body:`Nobody talks about the job. ${s}`});return}
+ const offers=drawN('crew',2,k=>!P.crew.includes(k)&&!P.flags['dead_'+k]);
+ const price=k=>Math.round(CREW[k].cost*D().cost*(1-clamp(mod('crewDisc'),0,.6))/100)*100;
+ if(!offers.length){await notify({kicker:'BAR',title:'An empty booth',body:'Everyone worth hiring is already working for you, or dead.'});return}
+ const v=await choose({kicker:'BAR · THE CONTACT DECK',title:'Faces in the smoke',body:`Crew take wages every payday. ${P.crew.length}/4 hired.`,cards:offers.map(k=>({html:card('crew',{t:CREW[k].name,sub:CREW[k].role,x:CREW[k].text,i:'person',foot:`Hire <b>${fmt(price(k))}</b> · wage <b>${fmt(CREW[k].cut)}</b>/payday`}),value:k})),
+  options:[...offers.map(k=>({label:`Recruit ${CREW[k].name}`,note:fmt(price(k)),value:k,disabled:P.e<price(k)})),{label:'Drink alone',note:'+3 Humanity · €$60',value:'drink'},{label:'Leave',value:0}]});
+ if(v==='drink'){P.e=Math.max(0,P.e-60);applyFx({hum:3});return}
+ if(v){P.e-=price(v);P.crew.push(v);story(`${CREW[v].name}, ${CREW[v].role.toLowerCase()}, joined the crew.`);SFX.good()}}
+async function doHeart(){
+ if(P.partner)return partnerArc();
+ const k=draw('heart',x=>!P.exes.includes(x)&&!S.players.some(o=>o!==P&&o.partner&&o.partner.id===x));
+ if(!k){const s=applyFx({hum:3});await notify({kicker:'ENCOUNTER',title:'Nobody tonight',body:`You walk home through the rain alone. It’s not the worst thing. ${s}`});return}
+ const h=HEARTS[k];
+ const v=await choose({kicker:'ENCOUNTER · THE HEART DECK',cards:[{html:card('heart',{t:h.name,sub:h.who,x:h.text,i:'heart',foot:`<b>Perk:</b> ${h.perk}<br><b>Risk:</b> ${RISKTXT[h.risk]}`})}],
+  options:[{label:'Commit — move in together',note:P.safe<1?'needs better than a coffin hotel':'starts a four-chapter story',value:'commit',disabled:P.safe<1,cls:'pri'},{label:'One night',note:'+6 Humanity',value:'fling'},{label:'Walk away',value:0}]});
+ if(v==='commit'){P.partner={id:k,stage:0,bond:5,bound:false};story(`Fell for ${h.name}, ${h.who}. They moved in.`);SFX.good()}
+ else if(v==='fling'){P.flings++;const s=applyFx({hum:6});log(`A night with ${h.name}. ${s}`,'',P)}}
+async function partnerArc(){
+ const pt=P.partner,h=HEARTS[pt.id];
+ if(pt.stage>=4){const s=applyFx({hum:6,hp:8});await notify({kicker:'ENCOUNTER · '+h.name,title:'A quiet night',body:`${h.name} falls asleep against your shoulder while the city burns somewhere far away. ${s}`});return}
+ const st=ARC[pt.stage];
+ const ch=await choose({kicker:`${h.name.toUpperCase()} · CHAPTER ${pt.stage+1} OF 4`,title:st.t,body:st.x(h)+`<br><small style="color:var(--dim)">Bond ${pt.bond}/10</small>`,cards:[{html:card('heart',{t:h.name,sub:h.who,x:h.text,i:'heart'})}],options:st.ch().map(c=>({label:c.l,value:c,disabled:c.c&&P.e<c.c}))});
+ const s=applyFx(ch.fx,`protecting ${h.name}`);if(!P.alive)return;
+ if(ch.promise)P.flags.promised=1;
+ pt.bond=clamp(pt.bond+ch.b,0,10);pt.stage++;log(`${h.name}, chapter ${pt.stage}: ${ch.l}. ${s} Bond ${pt.bond}/10.`,'',P);
+ const p=h.riskP*(pt.bond<=3?2.2:pt.bond>=8?.4:1)*(ch.risk||1);
+ if(rnd()<p)return partnerRisk();
+ if(pt.stage>=4&&pt.bond>=7){pt.bound=true;story(`Bound to ${h.name}. Whatever happens now, it happens to both of them.`);SFX.good();
+  await notify({kicker:'BOUND',cards:[{html:card('heart',{t:h.name,sub:'bound',x:'You made promises in a city that runs on broken ones, and you both kept them. Their perk is now doubled.',i:'heart'})}]})}
+ else if(pt.stage>=4){await notify({kicker:h.name.toUpperCase(),title:'Still here',body:`You made it through all of it, more or less. ${h.name} stays — but something between you never quite healed. (Needed bond 7+ to become bound.)`})}}
+async function partnerRisk(){
+ const pt=P.partner,h=HEARTS[pt.id];let fx,t,x;
+ if(h.risk==='betray'){const loss=Math.round(P.e*.35);fx={e:-loss,hum:-12};t='Betrayal';x=`${h.name} sold you out. The accounts are empty and the locks have been changed. You find out later what they were paid. It wasn’t much.`}
+ else if(h.risk==='leave'){fx={hum:-10};t='Gone';x=`${h.name} is gone. A note on the counter, written on the back of a takeout menu. It says enough.`}
+ else{fx={hum:-20};t='Funeral';x=`${h.name} is dead. ${h.trouble} You were three hours too late.`}
+ const s=applyFx(fx,'heartbreak');P.exes.push(pt.id);P.partner=null;P.flags.promised=0;story(`Lost ${h.name}: ${t.toLowerCase()}.`);SFX.death();
+ await notify({kicker:'HEART',cards:[{html:card('heart',{t,sub:h.name,x,i:h.risk==='die'?'skull':'heart',foot:s})}]})}
+const HACKT=['a Halvorsen payroll node','a Kessler-Yama medical archive','the city traffic grid','a black-market escrow vault','a gang bookie’s ledger','an aerodyne insurance server','a dead corp’s orphaned AI cage'];
+function hackGame(title,diffMul=1){
+ if(AUTO())return Promise.resolve(rnd()<.55);
+ return new Promise(res=>{
+  const win=clamp(.15+mod('hackWin')+P.rep.net/900,.07,.42);let layer=0,miss=0,pos=0,dir=1,zone=0,speed=0,raf=0,done=false,last=0;
+  const el=openModal(`<div class="hk"><div class="kicker">NETRUN · BREACH</div><h2>${esc(title)}</h2><div class="body">Three layers of ICE. Lock the cursor inside the window. Two misses and the ICE throws you out — every miss hurts.</div>${[0,1,2].map(i=>`<div class="hk-bar" id="hk${i}"><div class="hk-zone"></div><div class="hk-cur"></div><span>LAYER ${i+1}</span></div>`).join('')}<div class="hk-st" id="hkst">&gt; jacked in. window ${pct(win)}.</div><div class="opts"><button class="btn pri big" id="hkGo">LOCK [SPACE]</button></div></div>`);
+  const B=i=>el.querySelector('#hk'+i);
+  function setup(){zone=rnd()*(1-win);speed=(.55+layer*.3)*diffMul*D().hack;const b=B(layer);b.classList.add('active');const z=b.querySelector('.hk-zone');z.style.left=zone*100+'%';z.style.width=win*100+'%'}
+  function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;pos+=dir*speed*dt;if(pos>1){pos=1;dir=-1}if(pos<0){pos=0;dir=1}const cur=B(layer)&&B(layer).querySelector('.hk-cur');if(cur)cur.style.left=pos*100+'%';if(!done)raf=requestAnimationFrame(frame)}
+  function lock(){if(done)return;const b=B(layer);
+   if(pos>=zone&&pos<=zone+win){b.classList.remove('active');b.classList.add('ok');SFX.lock();layer++;el.querySelector('#hkst').innerHTML=`&gt; layer ${layer} cracked.`;if(layer>=3)return finish(true);pos=0;dir=1;setup()}
+   else{miss++;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),300);SFX.ice();applyFx({hp:-6},'black ICE');renderHUD();el.querySelector('#hkst').innerHTML=`&gt; <span style="color:var(--red)">ICE STRIKE.</span> ${2-miss} miss left.`;
+    if(miss>=2||!P.alive)return finish(false);zone=rnd()*(1-win);const z=b.querySelector('.hk-zone');z.style.left=zone*100+'%'}}
+  const key=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();lock()}};
+  function finish(ok){done=true;cancelAnimationFrame(raf);removeEventListener('keydown',key,true);el.querySelector('#hkst').innerHTML=ok?'&gt; <span style="color:var(--green)">BREACH COMPLETE.</span>':'&gt; <span style="color:var(--red)">CONNECTION SEVERED.</span>';setTimeout(()=>{closeModal();res(ok)},900)}
+  addEventListener('keydown',key,true);el.querySelector('#hkGo').onclick=lock;setup();raf=requestAnimationFrame(t=>{last=t;frame(t)})})}
+async function doHack(d){
+ const tgt=pick(HACKT);const pay=Math.round((1500+d.col*700)*(1+mod('hackPay'))/100)*100;
+ const v=await choose({kicker:'NETRUN · '+d.name,cards:[{html:card('net',{t:'Breach: '+tgt,x:'A public terminal with a cracked casing and a jack that still works. The ICE on the other side is waiting.',i:'term',foot:`Payout <b>${fmt(pay)}</b> · each miss −6 HP`})}],options:[{label:'Jack in',value:1,cls:'pri'},{label:'Walk away',value:0}]});
+ if(!v)return;
+ const ok=await hackGame(tgt,1+d.col*.06);if(!P.alive)return;
+ if(ok){const s=applyFx({e:pay,net:4});log(`Breached ${tgt}. ${s}`,'good',P);toast('BREACH · '+s,'good')}
+ else{const s=applyFx({hum:-3},'black ICE');log(`Thrown out of ${tgt}. ${s}`,'bad',P);toast('ICE threw you out · '+s,'bad')}}
+function checkDominionAll(){
+ for(const d of DISTRICTS){const t=districtTurf(d);if(!t.total)continue;let who=null;for(const[o,n]of Object.entries(t.own))if(n>t.total/2)who=o;
+  const was=S.dominion[d.id]||null;if(who!==was){S.dominion[d.id]=who;
+   if(who&&isHuman(who)){const p=hById(who);story(`Took Dominion over ${d.name}. Turf income there is doubled.`,p);toast(`♛ ${esc(p.name)} holds ${esc(d.name)}`,'good');SFX.good()}
+   else if(who)log(`<b style="color:${ownerColor(who)}">${esc(ownerName(who))}</b> now holds ${d.name}.`,'rv');
+   if(was&&isHuman(was))log(`${esc(hById(was).name)} lost Dominion over ${d.name}.`,'bad')}}}
+const fightOdds=()=>clamp(.42+mod('fight')+P.rep.street/400+D().odds,.1,.92);
+async function doTurf(c){
+ const own=S.turf[c.id],d=DIST[c.d];
+ if(!own){const price=Math.round(c.price*D().cost);
+  const v=await choose({kicker:'TURF · '+d.name,cards:[{html:card('turf',{t:`Block ${c.i+1}, ${d.name}`,x:'Nobody holds this corner. Yet. Pay the right people and it answers to you.',i:'flag',foot:`Claim <b>${fmt(price)}</b> · yields <b>${fmt(c.yld)}</b>/payday${S.dominion[d.id]===P.id?' (×2 Dominion)':''}`})}],options:[{label:'Claim it',note:fmt(price),value:1,disabled:P.e<price,cls:'pri'},{label:'Pass',value:0}]});
+  if(v){P.e-=price;S.turf[c.id]=P.id;SFX.good();if(turfCount(P.id)===1)story(`Claimed their first turf, in ${d.name}.`);log(`Claimed turf in ${d.name} for ${fmt(price)}.`,'good',P);checkDominionAll();renderBoard()}return}
+ if(own===P.id){const s=applyFx({e:Math.round(c.yld*1.5*(1+mod('turfPct')))});toast('Your people pay their dues · '+s,'good');log(`Collected tribute on your own turf. ${s}`,'good',P);return}
+ const oname=ownerName(own),toll=Math.round(c.yld*2*D().cost),odds=fightOdds();
+ const v=await choose({kicker:'TURF · '+d.name,cards:[{html:card('turf',{t:`${oname}’s turf`,x:`This block belongs to ${esc(oname)}. Their people are watching you walk in.`,i:'flag',foot:`Tribute <b>${fmt(toll)}</b> · take it by force <b>${pct(odds)}</b>`})}],options:[{label:'Pay tribute',note:fmt(Math.min(toll,P.e)),value:'pay'},{label:'Take it',note:`${pct(odds)} · lose and get hurt`,value:'fight',cls:'pri'}]});
+ const payTo=amt=>{const a=Math.min(amt,P.e);P.e-=a;if(isHuman(own))hById(own).e+=a;else{const r=S.rivals.find(x=>x.id===own);if(r)r.e+=a}return a};
+ if(v==='pay'){const a=payTo(toll);log(`Paid ${fmt(a)} tribute to ${oname}.`,'',P);return}
+ if(rnd()<odds){S.turf[c.id]=P.id;const s=applyFx({hum:-3});const r=S.rivals.find(x=>x.id===own);if(r)r.grudge++;log(`Took ${oname}’s turf in ${d.name} by force. ${s}`,'good',P);story(`Seized a block from ${oname} in ${d.name}.`);SFX.good();checkDominionAll();renderBoard();
+  await notify({kicker:'TURF TAKEN',title:'The block is yours',body:`${esc(oname)}’s people scatter. ${s}`})}
+ else{const s=applyFx({hp:-R(18,32)*d.danger},`a turf fight with ${oname}’s people`);const a=P.alive?payTo(toll):0;log(`Failed to take ${oname}’s turf. ${s}, paid ${fmt(a)}.`,'bad',P);
+  if(P.alive)await notify({kicker:'TURF',title:'Beaten back',body:`They were ready for you. ${s} · You still pay ${fmt(a)}.`})}}
+async function doHazard(d){
+ const h=pick(HAZ),src=`${h.t.toLowerCase()} in ${d.name}`;
+ if(h.special==='sweep'){let s='',x;if(P.hum<35){s=applyFx({hp:-30},'the Quiet Men');x='Your scan comes back wrong. They open fire before you finish explaining.'}else x='Your scan comes back human. Barely. They move on.';
+  log(`Containment sweep. ${s||'Passed.'}`,s?'bad':'',P);await notify({kicker:'HAZARD · '+d.name,cards:[{html:card('haz',{t:h.t,x:h.x+' <em>'+x+'</em>',i:'eye',foot:s||'Unharmed.'})}]});return}
+ const base=R(h.d[0],h.d[1])*d.danger;let fx,res;
+ if(h.fight){const odds=fightOdds(),run=clamp(.35+mod('dodge'),.1,.85);
+  const v=await choose({kicker:'HAZARD · '+d.name,cards:[{html:card('haz',{t:h.t,x:h.x,i:'bolt',foot:`Fight <b>${pct(odds)}</b> · Run <b>${pct(run)}</b>`})}],options:[{label:'Fight',note:pct(odds),value:'f',cls:'pri'},{label:'Run',note:pct(run),value:'r'}]});
+  if(v==='f'){if(rnd()<odds){fx={hp:-base*.3,e:h.loot||0,hum:-2,street:3};res='You win. Barely.'}else{fx={hp:-base,e:-(h.steal||0)};res='You lose.'}}
+  else{if(rnd()<run){fx={};res='You get away clean.'}else{fx={hp:-base*1.1,e:-(h.steal||0)};res='They catch you.'}}}
+ else{fx={hp:-base,dodgeable:!h.nododge};res=''}
+ const s=applyFx(fx,src);let extra='';
+ if(P.alive&&P.crew.length&&rnd()<.06*d.danger*D().dmg){const k=pick(P.crew);extra=` ${CREW[k].name} took the worst of it and didn’t get up.`;loseCrew(k,src)}
+ log(`${h.t}. ${res} ${s}${extra}`,'bad',P);
+ if(P.alive)await notify({kicker:'HAZARD · '+d.name,cards:[{html:card('haz',{t:h.t,x:h.x+(res?' <em>'+res+'</em>':'')+extra,i:'bolt',foot:s||'Unharmed.'})}]})}
+async function doRealty(){
+ const nx=SAFE[P.safe+1];
+ if(!nx){const s=applyFx({hp:10});await notify({kicker:'SAFEHOUSE',title:'Nothing finer for sale',body:`You already sleep above the rain. ${s}`});return}
+ const cost=Math.round(nx.cost*D().cost);
+ const v=await choose({kicker:'SAFEHOUSE',cards:[{html:card('safe',{t:nx.name,sub:'tier '+(P.safe+1),x:nx.text,i:'house',foot:`Cost <b>${fmt(cost)}</b> · now: ${SAFE[P.safe].name}`})}],options:[{label:'Move in',note:fmt(cost),value:1,disabled:P.e<cost,cls:'pri'},{label:'Not yet',value:0}]});
+ if(v){P.e-=cost;P.safe++;story(`Moved into a ${nx.name.toLowerCase()}.`);SFX.good()}}
+async function doRep(){
+ const r=REPS[draw('rep')];
+ const ch=await choose({kicker:'FACTION',cards:[{html:card('rep',{t:r.t,x:r.x,i:'shield'})}],options:r.ch.map(c=>({label:c.l,value:c,disabled:c.c&&P.e<c.c}))});
+ const s=applyFx(ch.fx,r.t.toLowerCase());log(`${r.t}: ${ch.l}. ${s}`,'',P);if(s)toast(s)}
+async function doHit(d){
+ const targets=[...S.rivals.filter(r=>r.alive&&!r.finished).map(r=>({kind:'ai',r,name:RIVALS[r.id].name,id:r.id,color:RIVALS[r.id].color})),...S.players.filter(p=>p!==P&&p.alive&&!p.finished).map(p=>({kind:'h',p,name:p.name,id:p.id,color:p.color}))];
+ if(!targets.length){const s=applyFx({hum:2});await notify({kicker:'CONTRACT',title:'An empty board',body:`The fixer’s contract board has nothing on it. Everyone worth moving against is already gone. ${s}`});return}
+ const t=await choose({kicker:'CONTRACT · '+d.name,title:'Move against someone',body:'A fixer can arrange it. It will cost you something either way.',cards:targets.map(x=>({html:card('rival',{t:x.name,sub:x.kind==='ai'?RIVALS[x.id].tag:'player',x:x.kind==='ai'?RIVALS[x.id].bio:'Another life in the same city, climbing the same road.',i:'target',foot:`HP ${Math.round(x.kind==='ai'?x.r.hp:x.p.hp)} · ${fmt(x.kind==='ai'?x.r.e:x.p.e)} · turf ${turfCount(x.id)}`}),value:x})),options:[...targets.map(x=>({label:`Target ${x.name}`,value:x})),{label:'Let it go',note:'+3 Humanity',value:null}]});
+ if(!t){applyFx({hum:3});return}
+ const gcost=Math.round(2000*D().cost),odds=fightOdds(),tturf=Object.keys(S.turf).filter(k=>S.turf[k]===t.id);
+ const m=await choose({kicker:'CONTRACT · '+t.name,title:'How?',options:[{label:'Data heist',note:'netrun · steal 20% of their eddies',value:'heist'},{label:'Hire gangers',note:`${fmt(gcost)} · hurt them badly · −5 Humanity`,value:'gang',disabled:P.e<gcost},{label:'Seize their turf',note:tturf.length?`${pct(odds)} fight`:'they hold none',value:'seize',disabled:!tturf.length},{label:'Back off',value:null}]});
+ if(!m)return;
+ const tE=()=>t.kind==='ai'?t.r.e:t.p.e;
+ if(m==='heist'){const ok=await hackGame(`${t.name}’s accounts`,1.15);if(!P.alive)return;
+  if(ok){const amt=Math.max(600,Math.round(tE()*.2));const a=Math.min(amt,tE());if(t.kind==='ai'){t.r.e-=a;t.r.grudge++}else t.p.e-=a;P.e+=a;SFX.cash();log(`Robbed ${t.name} of ${fmt(a)}.`,'good',P);await notify({kicker:'HEIST',title:'Clean extraction',body:`${fmt(a)} moved out of ${esc(t.name)}’s accounts before they noticed the missing second.`})}
+  else{if(t.kind==='ai')t.r.grudge++;log(`Heist against ${t.name} failed.`,'bad',P);toast('Heist failed. They know it was you.','bad')}}
+ if(m==='gang'){P.e-=gcost;applyFx({hum:-5});const dmg=R(22,40);
+  if(t.kind==='ai'){t.r.hp-=dmg*(1-t.r.armor);t.r.grudge+=2;t.r.cause=`killed by gangers ${P.name} hired`;log(`Your gangers hit ${t.name}.`,'',P);if(t.r.hp<=0){P.kills++;applyFx({hum:-8});story(`Had ${t.name} killed.`);await killRival(t.r,t.r.cause)}else toast(`${esc(t.name)} survived the attack.`)}
+  else{const me=P;P=t.p;const s=applyFx({hp:-dmg},`gangers hired by ${me.name}`);P=me;log(`Sent gangers after ${t.name}: ${s}.`,'',P);if(!t.p.alive){P.kills++;applyFx({hum:-8});story(`Had ${t.name} killed.`)}
+   await notify({kicker:'CONTRACT',title:'It’s done',body:`The crew you hired found ${esc(t.name)} on the street. ${s}${t.p.alive?'':' <b>They didn’t survive.</b>'}`})}}
+ if(m==='seize'){if(rnd()<odds){const k=pick(tturf);S.turf[k]=P.id;if(t.kind==='ai')t.r.grudge++;story(`Took a block from ${t.name} in ${DIST[CELLS[k].d].name}.`);checkDominionAll();SFX.good();await notify({kicker:'CONTRACT',title:'Hostile takeover',body:`A block in ${DIST[CELLS[k].d].name} that answered to ${esc(t.name)} answers to you now.`})}
+  else{const s=applyFx({hp:-20},`${t.name}’s turf guards`);if(P.alive)await notify({kicker:'CONTRACT',title:'Repelled',body:`Their people were waiting. ${s}`})}}}
+async function doStop(c){if(c.stop==='rite')return doRipper(true);if(c.stop==='career')return doCareer(c);if(c.stop==='cross')return doCross(c)}
+async function doCareer(c){
+ const paths=[{id:'corpo',t:'Corpo Plaza',x:'Sign the contract. Steady salary, a badge that opens doors, and a slow erosion of everything you were.',i:'house'},{id:'combat',t:'The Combat Zone',x:'Work for fixers, carry a gun, get paid in blood. Low salary, rich gigs, short life expectancy.',i:'bolt'},{id:'net',t:'The Glasshouse',x:'Jack in. The money is in other people’s secrets, and the ICE is real.',i:'term'}];
+ const p=await choose({kicker:'TURNING POINT · CAREER FORK',title:'Who do you become?',body:'Megablock 9 is behind you. Three roads lead out of the Stacks, and none of them lead back.',cards:paths.map(x=>({html:card('path',{t:x.t,x:x.x,i:x.i}),value:x.id})),options:paths.map(x=>({label:x.t,value:x.id}))});
+ P.route[c.id]=DIST[p].cells[0];P.path=p;applyFx({corp:p==='corpo'?10:0,street:p==='combat'?10:0,net:p==='net'?10:0});
+ const offers=shuffle(Object.keys(CAREERS).filter(k=>CAREERS[k].path===p)).slice(0,2);
+ const k=await choose({kicker:'CAREER',title:'Two offers',cards:offers.map(k=>({html:card('career',{t:CAREERS[k].name,x:CAREERS[k].text,i:'case',foot:`Salary <b>${fmt(CAREERS[k].salary)}</b> per payday`}),value:k})),options:offers.map(k=>({label:CAREERS[k].name,value:k}))});
+ P.career=k;story(`Left the Stacks for ${DIST[p].name} and became a ${CAREERS[k].name.toLowerCase()}.`)}
+async function doCross(c){
+ const v=await choose({kicker:'TURNING POINT · CROSSROADS',title:'Up, or down?',body:'The Strip ends at the old transit hub. One road climbs into the spires. The other goes down into the flooded metro.',
+  cards:[{html:card('path',{t:'Skyline Spires',x:'38 cells. The long way: safer, colder, everything costs more, and turf pays the best.',i:'house'}),value:'sky'},{html:card('path',{t:'The Undercity',x:'26 cells. The short way: fast and rich, and the most lethal ground in the city.',i:'skull'}),value:'under'}],
+  options:[{label:'Skyline Spires',value:'sky'},{label:'The Undercity',value:'under'}]});
+ P.route[c.id]=DIST[v].cells[0];story(`At the Crossroads, chose ${DIST[v].name}.`)}
+async function doFinal(){
+ const opts=ENDINGS.map(e=>{const cost=e.cost?Math.round(e.cost*D().cost):0;const ok=(!e.req||e.req())&&P.e>=cost;return{label:e.t,note:(e.cost?fmt(cost):e.need)+(e.bonus?` · +${(e.bonus/1000)}k score`:''),value:e,disabled:!ok}});
+ const e=await choose({kicker:'LAST LIGHT',title:'You made it',body:'The sea wall. The end of the road. Most people you started with never saw it. How does your story end?',cards:ENDINGS.map(e=>({html:card('end',{t:e.t,x:(e.req&&!e.req())?'<i>Requires: '+e.need+'</i>':e.x(),i:'star',foot:e.cost?`Costs ${fmt(Math.round(e.cost*D().cost))}`:'Requires: '+e.need}),value:e})),options:opts});
+ if(e.cost)P.e-=Math.round(e.cost*D().cost);P.ending=e.id;P.finished=true;story(`Reached Last Light. ${e.t}.`);SFX.good()}
+
+/* ===================== AI rivals ===================== */
+async function rivalAct(r){
+ const def=RIVALS[r.id],diff=D(),v=R(1,10);let cell=r.cell,act='';
+ const A=()=>!QUIET&&!AUTO()&&!skipCpu;const show=(c)=>{if(S.follow&&S.view!==c.d)setView(c.d,false);else renderTokens()};
+ if(A()){S.anim=r.id;cpuShow(r,'spinning…');show(CELLS[cell]);await spin(v,1);if(A())cpuShow(r,`spun <b>${v}</b>`)}
+ for(let s=0;s<v;s++){const nx=nextOf(r,cell,false);if(nx==null)break;cell=nx;const c=CELLS[cell];if(c.type==='payday'&&s<v-1)r.e+=def.salary;
+  if(A()){r.cell=cell;show(c);SFX.t(360,.04,'triangle',.025,260);await sleep(120)}
+  if(c.type==='stop'||c.type==='final')break}
+ r.cell=cell;const c=CELLS[cell],d=DIST[c.d],nm=`<b style="color:${def.color}">${def.name}</b>`;
+ r.hp=Math.min(100+r.chrome*6,r.hp+3);
+ const targets=activeHumans();
+ switch(c.type){
+  case'payday':r.e+=Math.round(def.salary*1.3);act=`collected payday <b>${fmt(def.salary*1.3)}</b>`;break;
+  case'turf':{const own=S.turf[c.id];
+   if(!own){const price=c.price*diff.cost;if(r.e>price*1.2&&rnd()<def.turf){r.e-=price;S.turf[c.id]=r.id;act=`claimed turf for <b>${fmt(price)}</b>`;log(`${nm} claimed turf in ${d.name}.`,'rv');checkDominionAll()}}
+   else if(isHuman(own)){const h=hById(own);if(h.alive&&!h.finished&&!QUIET&&rnd()<def.aggro*.3*diff.aggro&&!mod('turfGuard',h)){S.turf[c.id]=r.id;act=`seized <b>${esc(h.name)}</b>’s turf`;log(`${nm} seized ${esc(h.name)}’s turf in ${d.name}.`,'bad');toast(`${def.name} seized ${esc(h.name)}’s turf`,'bad');checkDominionAll()}
+    else{const pay=Math.min(r.e,Math.round(c.yld*2*diff.cost));r.e-=pay;h.e+=pay;act=`paid <b>${esc(h.name)}</b> ${fmt(pay)} tribute`;log(`${nm} paid ${esc(h.name)} ${fmt(pay)} tribute in ${d.name}.`,'good')}}
+   else if(own!==r.id){const o=S.rivals.find(x=>x.id===own);const pay=Math.min(r.e,c.yld*2);r.e-=pay;if(o)o.e+=pay;act=`paid tribute to ${o?RIVALS[o.id].name:'a rival'}`}break}
+  case'danger':{const dm=R(10,30)*d.danger*diff.dmg*(1-r.armor);r.hp-=dm;act=`hit a hazard <b>−${Math.round(dm)} HP</b>`}r.cause=`cut down in ${d.name}`;break;
+  case'ripper':if(rnd()<def.chrome&&r.e>3500){r.e-=3000;r.chrome++;r.armor=Math.min(.5,r.armor+.07);r.hum-=R(7,15)*diff.hum;act='installed new <b>chrome</b>';log(`${nm} installed new chrome.`,'rv')}else act='browsed the ripperdoc';break;
+  case'clinic':act='visited a clinic';if(r.hp<75&&r.e>1200){r.e-=1200;r.hp=Math.min(100+r.chrome*6,r.hp+35)}if(r.hum<45&&r.e>1800){r.e-=1800;r.hum=Math.min(100,r.hum+20)}break;
+  case'hack':if(rnd()<.45+def.hack){r.e+=2000+d.col*600;act=`breached ICE <b>+${fmt(2000+d.col*600)}</b>`}else{r.hp-=R(10,22)*diff.dmg;r.cause='fried by black ICE';act='got burned by <b>black ICE</b>'}break;
+  case'gig':if(rnd()<.55+def.risk*.1){r.e+=R(2500,5500);r.hum-=R(0,8);act='pulled off a <b>gig</b>'}else{act='blew a <b>gig</b>';r.hp-=R(15,30)*d.danger*diff.dmg*(1-r.armor);r.cause=`a gig gone wrong in ${d.name}`}break;
+  case'fate':act='drew a <b>Fate</b> card';r.e=Math.max(0,r.e+R(-1500,2500));r.hum=Math.min(100,r.hum+R(-6,5));break;
+  case'bar':if(r.crew<3&&r.e>3500&&rnd()<.5){r.crew++;r.e-=2500;act='recruited <b>crew</b>'}else act='had a drink';break;
+  case'heart':if(!r.partner&&rnd()<.35){r.partner=true;act='found <b>someone</b>';log(`${nm} has someone now.`,'rv')}else act='spent a night out alone';break;
+  case'realty':{const nx=SAFE[r.safe+1];if(nx&&r.e>nx.cost*1.15){r.e-=nx.cost;r.safe++;act=`moved into a <b>${nx.name}</b>`}break}
+  case'hit':if(targets.length&&!QUIET&&rnd()<.55+r.grudge*.1){const tg=pick(targets);if(A())cpuShow(r,`is moving against <b>${esc(tg.name)}</b>…`);await rivalStrike(r,tg);act=`moved against <b>${esc(tg.name)}</b>`}
+   else{const o=S.rivals.filter(x=>x!==r&&x.alive&&!x.finished);if(o.length){const t=pick(o);t.hp-=R(15,35)*(1-t.armor);t.cause=`killed on ${def.name}’s orders`;act=`moved against <b>${RIVALS[t.id].name}</b>`;log(`${nm} moved against ${RIVALS[t.id].name}.`,'rv')}}break;
+  case'final':r.finished=true;act='reached <b>Last Light</b>';log(`${nm} reached Last Light.`,'rv');break}
+ if(A()){renderSide();if(S.view===c.d)renderBoard();cpuShow(r,(act||`landed on ${c.stop?STOPN[c.stop]:CT[c.type].name}`)+` <span style="color:var(--dim)">· ${esc(d.name)}</span>`);await sleep(act?1100:600)}
+ if(targets.length&&!QUIET&&c.type!=='hit'&&rnd()<.045*def.aggro*diff.aggro*(1+r.grudge*.6))await rivalStrike(r,pick(targets));
+ for(const x of S.rivals)if(x.alive){if(x.hp<=0)await killRival(x,x.cause||'flatlined');else if(x.hum<=0)await killRival(x,'lost to cyberpsychosis and put down by the Quiet Men')}}
+async function killRival(r,cause){
+ if(!r.alive)return;r.alive=false;r.cause=cause;for(const k in S.turf)if(S.turf[k]===r.id)delete S.turf[k];checkDominionAll();
+ const def=RIVALS[r.id];log(`<b style="color:${def.color}">${def.name}</b> is dead — ${cause}.`,'bad');
+ if(!QUIET){SFX.alarm();await notify({kicker:'A RIVAL FALLS',cards:[{html:card('rival',{t:def.name,sub:def.tag,x:`${def.bio} <em>Dead in ${DIST[CELLS[r.cell].d].name}: ${esc(cause)}.</em> Their turf is up for grabs.`,i:'skull'})}]})}}
+async function rivalStrike(r,target){
+ const def=RIVALS[r.id];if(QUIET||!target||!target.alive||target.finished)return;
+ const prev=P;P=target;
+ try{
+  SFX.alarm();const res=clamp(mod('sabotageRes'),0,.8);
+  if(rnd()<res){log(`${def.name} moved against ${esc(P.name)}. Their defenses held.`,'good');toast(`${def.name} moved against ${esc(P.name)} — defenses held`,'good');return}
+  let method=def.method,title,text,fx={};
+  if(method==='crew'&&!P.crew.length)method='gangers';
+  if(method==='hack'&&rnd()<mod('hackBlock')){log(`${def.name} tried to hack ${esc(P.name)}. Juno caught it.`,'good');toast('Juno blocked an incoming hack','good');return}
+  if(method==='gangers'){title='Gangers at the door';text=`${def.name} sent a crew of boosters to your safehouse.`;fx={hp:-R(14,28)};if(P.crew.length&&rnd()<.15){const k=pick(P.crew);loseCrew(k,`killed by ${def.name}’s gangers`);text+=` ${CREW[k].name} didn’t make it.`}}
+  else if(method==='hack'){if(P.implants.length&&rnd()<.35){title='Fried chrome';text=`${def.name} pushed a worm through your implants. For an hour you couldn’t remember your own name.`;fx={hum:-9}}
+   else{const amt=Math.max(400,Math.round(P.e*(.12+rnd()*.08)));title='Accounts drained';text=`${def.name} was in your accounts before you noticed the missing second.`;fx={e:-amt};r.e+=Math.min(amt,P.e)}}
+  else if(method==='legal'){const mine=Object.keys(S.turf).filter(k=>S.turf[k]===P.id);
+   if(mine.length&&!mod('turfGuard')&&rnd()<.5){const k=pick(mine);S.turf[k]=r.id;title='Hostile acquisition';text=`${def.name}’s lawyers found a zoning flaw. Your turf in ${DIST[CELLS[k].d].name} belongs to her now.`;checkDominionAll()}
+   else{title='Litigation';text=`${def.name} filed suit over something you did years ago. Settling is cheaper than winning.`;fx={e:-Math.round(R(1500,3500)*D().cost)}}}
+  else{const k=pick(P.crew);loseCrew(k,`murdered by ${def.name}’s people`);title='A message';text=`${def.name} sent you ${CREW[k].name}’s chrome in a box. The rest of them was not included.`;fx={hum:-6}}
+  const s=applyFx(fx,`${def.name}’s people`);
+  log(`<b style="color:${def.color}">${def.name}</b> → ${esc(P.name)}: ${title}. ${s}`,'bad');
+  await notify({kicker:'INCOMING',cards:[{html:card('rival',{t:title,sub:def.name,x:text,i:'target',foot:s||'—'})}]});
+  if(!P.alive)await announceDeath(P);
+ }finally{P=prev}}
+
+/* ===================== turn flow ===================== */
+let autoSpin=false;try{autoSpin=localStorage.getItem('neonlife_auto')==='1'}catch(e){}
+function overlayOpen(){return['#modal','#setup','#handoff','#end'].some(q=>$(q).classList.contains('open'))}
+function maybeAuto(){if(!autoSpin||AUTO())return;setTimeout(()=>{if(autoSpin&&!busy&&S&&P&&P.alive&&!P.finished&&!overlayOpen())playerTurn()},800)}
+async function playerTurn(){
+ if(busy||!P||!P.alive||P.finished)return;busy=true;$('#spinBtn').disabled=true;SFX.init();
+ try{
+  if(S.follow&&S.view!==CELLS[P.cell].d)setView(CELLS[P.cell].d,false);
+  const v=await spin();let steps=v;
+  if(mod('spinAdj')>0){steps=await choose({kicker:'SYNAPTIC ACCELERATOR',title:`You spun ${v}`,body:'Time slows. You can take one step more, or one less.',options:[v-1,v,v+1].filter(n=>n>=1&&n<=11).map(n=>({label:`Move ${n}`,value:n,cls:n===v?'pri':''}))})}
+  log(`Spun ${v}${steps!==v?` → moved ${steps}`:''}.`,'',P);
+  await movePlayer(steps);await flushPending();
+  if(P.alive&&!P.finished){const rg=mod('regen');if(rg&&P.hp<maxHp())P.hp=Math.min(maxHp(),P.hp+rg)}
+  if(!P.alive)await announceDeath(P);
+  renderAll();
+  await advance();
+ }catch(err){console.error(err);toast('Error: '+esc(err.message),'bad')}
+ finally{busy=false;if(S&&P)$('#spinBtn').disabled=!(P.alive&&!P.finished);renderAll();maybeAuto()}}
+async function advance(){
+ const n=S.players.length;
+ for(let k=1;k<=n;k++){const j=S.cur+k;
+  if(j>=n){ // end of round: rivals act
+   skipCpu=false;for(const r of S.rivals){if(!r.alive||r.finished)continue;await rivalAct(r);renderSide()}
+   S.anim=null;cpuHide();renderTokens()
+   await flushPending();S.turn++;S.cur=-1;
+   const a=S.players.findIndex(p=>p.alive&&!p.finished);if(a<0)return finishGame();
+   S.cur=a;P=S.players[a];save();renderAll();return handoff()}
+  if(S.players[j].alive&&!S.players[j].finished){S.cur=j;P=S.players[j];save();renderAll();return handoff()}}
+ return finishGame()}
+async function handoff(){
+ if(!activeHumans().length)return finishGame();
+ if(S.players.length<2||AUTO()){if(S.follow)setView(CELLS[P.cell].d,false);return}
+ if(S.follow)setView(CELLS[P.cell].d,false);
+ const el=$('#handoff');el.innerHTML=`<div class="sp-panel" style="text-align:center;--pc:${P.color}"><div class="kicker">TURN ${S.turn} · PASS THE KEYBOARD</div><div class="hand-name">${esc(P.name)}</div><p style="color:var(--dim)">${esc(DIST[CELLS[P.cell].d].name)} · HP ${Math.round(P.hp)} · Humanity ${Math.round(P.hum)} · ${fmt(P.e)}</p><button class="btn pri big" id="hoGo" style="margin:10px auto 0">I’M READY</button></div>`;el.classList.add('open');
+ await new Promise(res=>{const go=()=>{el.classList.remove('open');removeEventListener('keydown',kh);res()};const kh=e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();go()}};$('#hoGo').onclick=go;setTimeout(()=>addEventListener('keydown',kh),300)})}
+async function announceDeath(p){
+ if(p.announced)return;p.announced=true;SFX.death();story(p.cause==='psycho'?'Lost to cyberpsychosis.':`Died: ${p.cause}.`,p);
+ if(S.players.length>1)await notify({kicker:'FLATLINE',title:`${esc(p.name)} is dead`,body:epitaph(p),ok:'Carry on without them'})}
+
+/* ===================== scoring & end ===================== */
+function scoreHuman(p){const e=ENDINGS.find(x=>x.id===p.ending);return Math.round(p.e+turfValue(p.id)+SAFE[p.safe].value+p.crew.length*2000+p.implants.length*800+(p.partner?(p.partner.bound?15000:6000):0)+(p.rep.corp+p.rep.street+p.rep.net)*50+Math.max(0,p.hum)*150+(e?e.bonus:0))}
+function scoreRival(r){return Math.round(r.e+turfValue(r.id)+SAFE[r.safe].value+r.crew*2000+r.chrome*800+(r.partner?6000:0)+Math.max(0,r.hum)*150)}
+function rankName(s){return s<40000?'Gutter Saint':s<80000?'Street Survivor':s<140000?'Edgerunner':s<220000?'Fixer’s Legend':'Myth of the Sprawl'}
+function epitaph(p){const L=[];
+ L.push(`${esc(p.name)} was born in Megablock 9, owing money to people they would never meet.`);
+ if(p.career)L.push(`They became a ${CAREERS[p.career].name.toLowerCase()} in ${DIST[p.path].name}.`);
+ L.push(p.implants.length?`They carried ${p.implants.length} piece${p.implants.length>1?'s':''} of chrome and ${p.hum>50?'kept most of themselves anyway':'lost more of themselves than they ever admitted'}.`:'They never let a ripperdoc touch them.');
+ if(p.partner)L.push(`${HEARTS[p.partner.id].name} was ${p.partner.bound?'with them at the end, bound by promises they both kept':'still beside them'}.`);
+ else if(p.exes.length)L.push(`They loved ${p.exes.map(k=>HEARTS[k].name).join(' and ')}, and lost ${p.exes.length>1?'them both':'them'}.`);
+ if(p.crew.length)L.push(`Their crew — ${p.crew.map(k=>CREW[k].name).join(', ')} — ${p.alive?'stood with them':'carried the body'}.`);
+ const dead=Object.keys(p.flags).filter(k=>k.startsWith('dead_')).length;if(dead)L.push(`${dead} of the people who worked for them died doing it.`);
+ if(p.kills)L.push(`They had ${p.kills} rival${p.kills>1?'s':''} killed.`);
+ const t=turfCount(p.id),dom=Object.entries(S.dominion).filter(([,o])=>o===p.id).map(([d])=>DIST[d].name);
+ if(t)L.push(`They held ${t} blocks of turf${dom.length?` and ruled ${dom.join(' and ')}`:''}.`);
+ if(!p.alive)L.push(p.cause==='psycho'?`On turn ${p.deathTurn}, in ${p.deathDist}, their humanity ran out. The Quiet Men found them three days later, talking to a wall.`:`They died on turn ${p.deathTurn} in ${p.deathDist}: ${esc(p.cause)}.`);
+ else if(p.ending){const e=ENDINGS.find(x=>x.id===p.ending);const prev=P;P=p;L.push(e.x());P=prev}
+ return L.join(' ')}
+async function finishGame(){
+ clearSave();QUIET=true;let guard=0;
+ while(S.rivals.some(r=>r.alive&&!r.finished)&&guard++<300)for(const r of S.rivals)if(r.alive&&!r.finished)await rivalAct(r);
+ QUIET=false;showEnd()}
+function showEnd(){
+ const anyAlive=S.players.some(p=>p.alive);
+ const rows=[...S.players.map(p=>({name:p.name,color:p.color,alive:p.alive,score:p.alive?scoreHuman(p):0,fate:p.alive?(ENDINGS.find(e=>e.id===p.ending)||{}).t||'Survived':(p.cause==='psycho'?'Cyberpsychosis':'Dead — '+p.cause),human:true})),
+  ...S.rivals.map(r=>({name:RIVALS[r.id].name,color:RIVALS[r.id].color,alive:r.alive,score:r.alive?scoreRival(r):0,fate:r.alive?'Reached Last Light':'Dead — '+r.cause,human:false}))].sort((a,b)=>b.score-a.score);
+ const best=rows.find(r=>r.alive);
+ const solo=S.players.length===1,p0=S.players[0];
+ let head,cls;
+ if(solo){head=p0.alive?'YOU SURVIVED':p0.cause==='psycho'?'CYBERPSYCHOSIS':'FLATLINED';cls=p0.alive?'alive':'dead'}
+ else{head=best?`${best.name.toUpperCase()} WINS`:'NO SURVIVORS';cls=best&&best.human?'alive':'dead'}
+ const sub=solo&&p0.alive?`${rankName(scoreHuman(p0))} · ${fmt(scoreHuman(p0))} · ${best===rows.find(r=>r.human)?'richest survivor in the sprawl':'outlived — but not out-earned'}`:`Turn ${S.turn} · ${DIFFS[S.diff].name}`;
+ const lives=S.players.map(p=>`<h3 style="color:${p.color};margin:18px 0 4px">${esc(p.name)}${p.alive?` · ${rankName(scoreHuman(p))}`:''}</h3><div class="epi">${epitaph(p)}</div><div class="storylist">${p.story.map(s=>`<div><span>T${s.t} · ${esc(s.d)}</span>${s.x}</div>`).join('')||'<div>Nothing anyone wrote down.</div>'}</div>`).join('');
+ const el=$('#end');el.innerHTML=`<div class="sp-panel"><div class="kicker">END OF THE ROAD</div><h1 class="end-h ${cls}">${esc(head)}</h1><div style="color:var(--dim);letter-spacing:.1em">${sub}</div>${lives}
+  <div class="lbl">FINAL STANDINGS · only the living score</div><table class="tbl"><tr><th>#</th><th>NAME</th><th>FATE</th><th>SCORE</th></tr>${rows.map((r,i)=>`<tr><td>${r.alive?i+1:'—'}</td><td style="color:${r.color}">${esc(r.name)}${r.human?'':' <small style="color:var(--dim)">AI</small>'}</td><td>${esc(r.fate)}</td><td class="mono">${r.alive?fmt(r.score):'—'}</td></tr>`).join('')}</table>
+  <div class="opts" style="margin-top:16px"><button class="btn pri big" id="endNew">NEW RUN</button><button class="btn" id="endLog">FULL LOG</button></div><div id="endLogBox" style="display:none" class="storylist">${S.log.map(l=>`<div><span>T${l.t}</span>${l.x}</div>`).join('')}</div></div>`;
+ el.classList.add('open');$('#endNew').onclick=()=>{el.classList.remove('open');showSetup()};$('#endLog').onclick=()=>{const b=$('#endLogBox');b.style.display=b.style.display==='none'?'block':'none'};
+ if(anyAlive)SFX.good();else SFX.death()}
+
+/* ===================== setup ===================== */
+let setupState={names:['Kade Ishikawa'],rivals:2,diff:'edge'};
+function showSetup(){
+ const sv=loadSave();const el=$('#setup');const st=setupState;
+ const minR=st.names.length===1?1:0;st.rivals=Math.max(st.rivals,minR);
+ el.innerHTML=`<div class="sp-panel"><div class="title-big">NEON<b>//</b>LIFE</div><div class="tagline">A LIFE IN THE SPRAWL · SURVIVE IT</div>
+ ${sv&&sv.players?`<div class="opts" style="justify-content:flex-start;margin-bottom:6px"><button class="btn pri" id="btnResume">RESUME RUN<small>${sv.players.map(p=>esc(p.name)).join(', ')} · turn ${sv.turn}</small></button></div>`:''}
+ <div class="lbl">PLAYERS · hot-seat on this computer</div><div id="plist">${st.names.map((n,i)=>`<div class="pl-row"><span class="sw" style="background:${HCOL[i]};box-shadow:0 0 8px ${HCOL[i]}"></span><input data-i="${i}" maxlength="18" value="${esc(n)}" placeholder="Player ${i+1}">${st.names.length>1?`<button data-rm="${i}" title="Remove">✕</button>`:''}</div>`).join('')}</div>
+ ${st.names.length<4?'<button class="btn" id="addP" style="margin-top:6px">+ Add a player</button>':''}
+ <div class="lbl">AI RIVALS</div><div class="seg" id="segR">${[0,1,2,3].map(n=>`<button data-v="${n}" class="${st.rivals===n?'on':''}" ${n<minR?'disabled style="opacity:.3"':''}>${n}<small>${n===0?'humans only':n===1?'a nemesis':n===2?'a rivalry':'a full table'}</small></button>`).join('')}</div>
+ <div class="lbl">DIFFICULTY</div><div class="seg" id="segD"><button data-v="edge" class="${st.diff==='edge'?'on':''}">Edgerunner<small>Tough but fair</small></button><button data-v="night" class="${st.diff==='night'?'on':''}">Nightmare<small>Most runs end in a body bag</small></button></div>
+ <div class="opts" style="margin-top:22px"><button class="btn pri big" id="btnStart">JACK IN</button></div>
+ ${sv?'<p style="color:var(--dim);font-size:12px;text-align:center">Starting a new run overwrites the saved one.</p>':''}
+ <details class="how"><summary>HOW TO PLAY</summary><ul>
+ <li><b>Spin</b> (button or Space) for 1–10 and move. The city is ${CELLS.length||316} cells across nine districts; the road forks at the Career Fork and the Crossroads.</li>
+ <li><b>Survive.</b> Health 0 = flatline. Humanity 0 = cyberpsychosis. Either ends your run.</li>
+ <li><b>Chrome</b> makes you stronger but lowers your Humanity and its ceiling. Clinics sell therapy.</li>
+ <li><b>Turf</b> cells can be claimed for income every payday. Hold more than half a district’s turf for <b>Dominion</b> (double income). Land on someone else’s turf to pay tribute or take it by force.</li>
+ <li><b>Decks:</b> Fate, Gigs, Faction, Chrome, Contacts (crew) and Heart (romance — commit to a partner for a four-chapter story).</li>
+ <li><b>Netrun</b> cells and data heists use a timing mini-game: hit Space when the cursor is inside the window.</li>
+ <li><b>Rivals</b> (AI and other players) race you, sabotage you on Contract cells, and can die. Reach <b>Last Light</b> alive; only the living score.</li>
+ <li><b>Map</b> (M) shows every district; click one to zoom in. Your run auto-saves every turn.</li></ul></details></div>`;
+ el.classList.add('open');
+ el.querySelectorAll('#plist input').forEach(inp=>inp.oninput=()=>{st.names[+inp.dataset.i]=inp.value});
+ el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{st.names.splice(+b.dataset.rm,1);showSetup()});
+ const ap=$('#addP');if(ap)ap.onclick=()=>{st.names.push(['Rhea Vance','Ozzie Lam','Nadia Kross'][st.names.length-1]||'Runner');if(st.rivals>2)st.rivals=2;showSetup()};
+ el.querySelectorAll('#segR button').forEach(b=>b.onclick=()=>{if(+b.dataset.v>=minR){st.rivals=+b.dataset.v;showSetup()}});
+ el.querySelectorAll('#segD button').forEach(b=>b.onclick=()=>{st.diff=b.dataset.v;showSetup()});
+ $('#btnStart').onclick=()=>{SFX.init();const names=st.names.map((n,i)=>n.trim()||`Player ${i+1}`);startGame(names,st.rivals,st.diff)};
+ const rb=$('#btnResume');if(rb)rb.onclick=()=>{SFX.init();resumeGame(sv)}}
+function startGame(names,nR,diff){newGame(names,nR,diff);log(`${names.join(', ')} ${names.length>1?'were':'was'} born in Megablock 9.`,'story');for(const p of S.players)p.story.push({t:1,d:'The Stacks',x:'Born in Megablock 9.'});$('#setup').classList.remove('open');enterGame()}
+function resumeGame(sv){S=sv;buildBoard(S.seed);P=S.players[S.cur]||S.players.find(p=>p.alive&&!p.finished);$('#setup').classList.remove('open');enterGame()}
+async function enterGame(){S.view=CELLS[P.cell].d;renderAll();showBanner(DIST[S.view]);$('#spinBtn').disabled=false;await handoff();renderAll();maybeAuto()}
+
+/* ===================== wiring ===================== */
+function initUI(){
+ buildSpinner();
+ $('#spinBtn').onclick=()=>playerTurn();
+ const as=$('#autoSpin');as.checked=autoSpin;as.onchange=()=>{autoSpin=as.checked;try{localStorage.setItem('neonlife_auto',autoSpin?'1':'0')}catch(e){};if(autoSpin)maybeAuto()};
+ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S&&!$('#stage').classList.contains('mapmode'))renderBoard()},150)});
+ $('#cpuSkip').onclick=()=>{skipCpu=true;cpuHide()};
+ $('#btnMap').onclick=()=>toggleMap();
+ $('#btnFollow').onclick=()=>{S.follow=!S.follow;if(S.follow)setView(CELLS[P.cell].d,false);renderTop()};
+ $('#btnSound').onclick=()=>{SFX.on=!SFX.on;$('#btnSound').textContent='SOUND: '+(SFX.on?'ON':'OFF');SFX.init()};
+ $('#btnMenu').onclick=async()=>{if(busy||!S)return;const v=await choose({kicker:'MENU',title:'Paused',body:'Your run saves automatically at the start of every turn.',options:[{label:'Resume',value:0,cls:'pri'},{label:'Save & quit to title',value:'quit'},{label:'Abandon this run',value:'abandon'}]});
+  if(v==='quit'){save();showSetup()}
+  if(v==='abandon'){const c=await choose({title:'Abandon the run?',body:'The save will be deleted. This can’t be undone.',options:[{label:'Keep playing',value:0},{label:'Abandon',value:1}]});if(c){clearSave();showSetup()}}};
+ $('#map').addEventListener('click',e=>{const g=e.target.closest('.mblock');if(g){S.follow=false;setView(g.dataset.d,true)}});
+ $('#board').addEventListener('click',e=>{const g=e.target.closest('.cell');const tip=$('#tip');if(!g){tip.style.display='none';return}
+  const c=CELLS[+g.dataset.id],T=CT[c.type],own=S.turf[c.id];const st=$('#stage').getBoundingClientRect();
+  tip.innerHTML=`<b>${c.stop?STOPN[c.stop]:T.name}</b> · cell ${c.i+1}<br>${T.desc}${c.type==='turf'?`<br><br>${own?`Held by <b style="color:${ownerColor(own)}">${esc(ownerName(own))}</b>`:'Unclaimed'} · price ${fmt(c.price*D().cost)} · yield ${fmt(c.yld)}`:''}`;
+  tip.style.left=Math.min(e.clientX-st.left+12,st.width-270)+'px';tip.style.top=Math.min(e.clientY-st.top+12,st.height-140)+'px';tip.style.display='block'});
+ addEventListener('keydown',e=>{if($('#modal').classList.contains('open')||$('#setup').classList.contains('open')||$('#handoff').classList.contains('open')||$('#end').classList.contains('open'))return;if(e.target.tagName==='INPUT')return;
+  if(e.code==='Space'){e.preventDefault();if($('#cpu').classList.contains('on')){skipCpu=true;cpuHide()}else playerTurn()}if(e.code==='KeyM')toggleMap();if(e.code==='KeyF')$('#btnFollow').click()});
+ startRain();buildBoard(1);showSetup()}
+function startRain(){const cv=$('#rain');const ctx=cv.getContext&&cv.getContext('2d');if(!ctx)return;let drops=[];
+ function rs(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;drops=Array.from({length:Math.floor(cv.width*cv.height/7000)},()=>({x:rnd()*cv.width,y:rnd()*cv.height,l:8+rnd()*18,v:7+rnd()*9}))}
+ rs();addEventListener('resize',rs);
+ (function f(){ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle='rgba(150,200,255,.16)';ctx.lineWidth=1;ctx.beginPath();for(const d of drops){ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-2,d.y+d.l);d.y+=d.v;d.x-=.5;if(d.y>cv.height){d.y=-20;d.x=rnd()*cv.width*1.1}}ctx.stroke();requestAnimationFrame(f)})()}
+if(!window.__NOINIT)initUI();
+</script>
+</body>
+</html>
