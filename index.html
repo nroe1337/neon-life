@@ -17,8 +17,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 button{font-family:inherit}
 .mono{font-family:'Share Tech Mono',ui-monospace,monospace}
 .orb,h1,h2,h3{font-family:Orbitron,Rajdhani,sans-serif;letter-spacing:.06em}
-#app{display:grid;grid-template-columns:290px 1fr 310px;grid-template-rows:54px 1fr;height:100vh}
-header{grid-column:1/4;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#060811,#0d0718 60%,#060811)}
+#app{display:grid;grid-template-columns:272px minmax(0,1fr) 300px;grid-template-rows:54px minmax(0,1fr);height:100vh}
+header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#060811,#0d0718 60%,#060811)}
 .logo{font-family:Orbitron;font-weight:700;font-size:19px;color:#fff;text-shadow:0 0 8px var(--mag),0 0 20px var(--mag);white-space:nowrap}
 .logo b{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
 .hstat{font-size:13px;color:var(--dim);white-space:nowrap}.hstat b{color:#fff;font-weight:700}
@@ -58,8 +58,8 @@ header{grid-column:1/4;display:flex;align-items:center;gap:14px;padding:0 14px;b
 #stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#1a0730 0%,#05060b 65%)}
 #stage.hurt::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px rgba(255,30,60,.7);animation:fade .7s forwards}
 @keyframes fade{to{opacity:0}}
-#board{position:absolute;top:128px;left:0;bottom:8px;right:190px;width:calc(100% - 190px);height:calc(100% - 136px)}
-#over{position:absolute;top:10px;left:12px;right:200px;height:30px;display:grid;gap:0 16px;z-index:3}
+#board{position:absolute;top:96px;left:0;bottom:6px;right:0;width:100%;height:calc(100% - 102px)}
+#over{position:absolute;top:10px;left:12px;right:12px;height:30px;display:grid;gap:0 16px;z-index:3}
 .og{display:flex;gap:2px;min-width:0;position:relative}.og:not(:last-child)::after{content:'›';position:absolute;right:-12px;top:5px;color:#4a5578;font-size:14px}
 #stage.mapmode #over{display:none}
 .oc{flex:1 1 0;position:relative;display:flex;align-items:center;gap:5px;padding:0 7px;border:1px solid #1e2640;border-left:3px solid var(--dc);background:rgba(10,13,24,.85);border-radius:4px;cursor:pointer;font-size:12px;font-weight:700;color:#cfd8ea;white-space:nowrap;overflow:hidden;min-width:0}
@@ -79,31 +79,33 @@ body.lowhum #dtitle h2,body.lowhum .who .nm{animation:jit 2.4s infinite}
 .repn{font-size:11.5px;color:var(--dim);margin:-1px 0 6px 66px;line-height:1.3}.repn b{color:#d8f5df;font-weight:600}.repn i{font-style:normal;color:#9aa3bd}
 .rep .t{position:relative}.rep .t s{position:absolute;top:-1px;bottom:-1px;width:1px;background:#3a4460}
 .dating{font-size:12.5px;color:#ff8fb3}
-#map{position:absolute;top:0;left:0;bottom:0;right:190px;width:calc(100% - 190px);height:100%}
+#map{position:absolute;top:0;left:0;bottom:0;right:0;width:100%;height:100%}
 #stage.mapmode #dtitle{display:none}
 .auto{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.1em;color:var(--txt);cursor:pointer;user-select:none}.auto input{width:16px;height:16px;accent-color:#ff2bd6;cursor:pointer}
 #map{display:none}#stage.mapmode #map{display:block}#stage.mapmode #board{display:none}
 #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#dtitle{position:absolute;left:18px;top:50px;pointer-events:none;max-width:70%}
-#dtitle h2{margin:0;font-size:22px;color:#fff;text-shadow:0 0 12px var(--dc)}
-#dtitle .s{color:var(--dim);font-size:14px}#dtitle .c{font-size:13px;margin-top:3px;color:var(--txt)}
+#dtitle{position:absolute;left:16px;right:16px;top:48px;pointer-events:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+#dtitle h2{margin:0;font-size:20px;color:#fff;text-shadow:0 0 12px var(--dc)}
+#dtitle .s{color:var(--dim);font-size:14px}#dtitle .c{font-size:14px;color:var(--txt)}
 #banner{position:absolute;left:0;right:0;top:40%;text-align:center;pointer-events:none;opacity:0;font-family:Orbitron;font-size:44px;color:#fff;letter-spacing:.2em}
 #banner.go{animation:ban 2.2s ease-out}#banner small{display:block;font-family:Rajdhani;font-size:18px;letter-spacing:.3em;color:var(--dim)}
 @keyframes ban{0%{opacity:0;transform:scale(1.3);filter:blur(8px)}15%{opacity:1;transform:scale(1);filter:none}75%{opacity:1}100%{opacity:0}}
 .cell{cursor:pointer}.cell:hover rect{stroke-width:3}
-.clab{font-family:Rajdhani;font-weight:700;font-size:11px;letter-spacing:.08em}
-.cidx{font-family:'Share Tech Mono';font-size:10px;fill:#5d6784}
+.clab{font-family:Rajdhani,sans-serif;font-weight:700;letter-spacing:.04em}
+.cidx{font-family:'Share Tech Mono',monospace;font-size:11px;fill:#7a84a3}
 .gate{font-family:Orbitron;font-size:13px;letter-spacing:.12em}
 .flow{animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}
 .pring{animation:pr 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pr{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.8)}}
 .mblock{cursor:pointer}.mblock:hover .mb{stroke-width:3}
-#dock{position:absolute;right:16px;bottom:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
-#wheelSvg{width:170px;height:170px;filter:drop-shadow(0 0 12px rgba(255,43,214,.35))}
+#dock{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;padding:2px 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#dockR{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:0}
+#btnSide{display:none}
+#wheelSvg{width:112px;height:112px;filter:drop-shadow(0 0 12px rgba(255,43,214,.35))}
 #wheel{transition:transform 2.8s cubic-bezier(.12,.7,.08,1)}
-#spinBtn{font-family:Orbitron;font-size:15px;letter-spacing:.2em;padding:10px 28px;background:linear-gradient(90deg,#ff2bd6,#7a2bff);border:0;color:#fff;border-radius:4px;cursor:pointer;box-shadow:0 0 18px rgba(255,43,214,.5)}
+#spinBtn{font-family:Orbitron;font-size:16px;letter-spacing:.2em;padding:12px 0;background:linear-gradient(90deg,#ff2bd6,#7a2bff);border:0;color:#fff;border-radius:4px;cursor:pointer;box-shadow:0 0 18px rgba(255,43,214,.5)}
 #spinBtn:disabled{filter:grayscale(1) brightness(.5);cursor:default;box-shadow:none}
 #spinWho{font-size:13px;color:var(--dim);letter-spacing:.1em}#spinWho b{color:var(--pc,#fff)}
-#cpu{position:absolute;bottom:18px;left:calc(50% - 95px);transform:translateX(-50%);display:none;align-items:center;gap:14px;background:rgba(8,11,21,.92);border:1px solid var(--line);border-left:4px solid var(--rc,#ff7a00);padding:9px 12px 9px 16px;border-radius:6px;z-index:4;box-shadow:0 8px 30px #000;font-size:15px;white-space:nowrap}
+#cpu{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:14px;background:rgba(8,11,21,.92);border:1px solid var(--line);border-left:4px solid var(--rc,#ff7a00);padding:9px 12px 9px 16px;border-radius:6px;z-index:4;box-shadow:0 8px 30px #000;font-size:15px;white-space:nowrap}
 #cpu.on{display:flex}#cpu .nm{font-family:Orbitron;color:var(--rc);text-shadow:0 0 8px var(--rc)}#cpu .ac{color:#fff}#cpu .ac b{color:var(--rc)}#cpu button{background:none;border:1px solid #2a3553;color:var(--dim);border-radius:4px;padding:5px 9px;cursor:pointer;font-weight:700;letter-spacing:.08em;font-size:11px}#cpu button:hover{color:#fff;border-color:var(--cyan)}
 #tip{position:absolute;z-index:5;max-width:260px;background:#0b0f1c;border:1px solid var(--line);padding:9px 11px;border-radius:5px;font-size:13px;display:none;pointer-events:none;box-shadow:0 6px 30px #000}
 #tip b{color:#fff}
@@ -168,10 +170,18 @@ body.lowhum #dtitle h2,body.lowhum .who .nm{animation:jit 2.4s infinite}
 .storylist{font-size:14px;color:#c8cfe2;max-height:220px;overflow-y:auto;border:1px solid #161c2c;padding:8px 12px;border-radius:5px}
 .storylist div{padding:3px 0}.storylist span{color:var(--dim);font-family:'Share Tech Mono';font-size:11px;margin-right:6px}
 .hand-name{font-family:Orbitron;font-size:40px;color:#fff;text-shadow:0 0 18px var(--pc)}
-@media (max-width:1050px){
- html,body{overflow:auto}#app{grid-template-columns:1fr;grid-template-rows:auto 62vh auto auto;height:auto}
- header{grid-column:1;flex-wrap:wrap;padding:8px}#hud,#side{border:0;border-top:1px solid var(--line)}#stage{order:1}#hud{order:2}#side{order:3}#log{max-height:300px}
- #wheelSvg{width:120px;height:120px}#over{right:12px}#board{right:0;width:100%;bottom:200px;height:calc(100% - 328px)}#map{right:0;width:100%;bottom:200px;height:calc(100% - 200px)}.title-big{font-size:36px}
+@media (max-width:1320px){
+ #app{grid-template-columns:262px minmax(0,1fr)}
+ #btnSide{display:inline-block}
+ #side{position:fixed;right:0;top:54px;bottom:0;width:min(340px,92vw);z-index:45;transform:translateX(102%);transition:transform .22s;box-shadow:-12px 0 40px #000;padding-bottom:10px}
+ body.sideopen #side{transform:none}
+}
+@media (max-width:840px){
+ html,body{overflow:auto}#app{grid-template-columns:1fr;grid-template-rows:auto calc(100vh - 20px) auto;height:auto}
+ header{flex-wrap:wrap;padding:8px;gap:8px}#stage{order:1}#hud{order:2;border-right:0;border-top:1px solid var(--line)}
+ #dock{position:fixed;right:8px;bottom:8px;z-index:30;background:rgba(8,11,21,.94);border:1px solid var(--line);border-radius:10px;padding:8px;margin:0;grid-template-columns:72px 120px}
+ #wheelSvg{width:72px;height:72px}#spinBtn{padding:8px 0;font-size:14px}#spinWho{font-size:11px}
+ #board{bottom:96px;height:calc(100% - 192px)}#cpu{bottom:100px;max-width:94vw}.title-big{font-size:36px}
 }
 </style>
 </head>
@@ -183,13 +193,18 @@ body.lowhum #dtitle h2,body.lowhum .who .nm{animation:jit 2.4s infinite}
   <div class="hstat">DISTRICT <b id="hDist">—</b></div>
   <div class="hstat">TURF <b id="hTurf">0</b></div>
   <div class="sp"></div>
+  <button class="hb" id="btnSide" title="Rivals and event log">RIVALS &amp; LOG</button>
   <button class="hb" id="btnMap" title="Toggle city map (M)">MAP</button>
   <button class="hb" id="btnFollow" title="Jump to the active player's district (F)">FOLLOW</button>
   <button class="hb" id="btnMusic" title="Synth background music">MUSIC: OFF</button>
   <button class="hb" id="btnSound" title="Sound effects on/off">SFX: ON</button>
   <button class="hb" id="btnMenu">MENU</button>
  </header>
- <aside id="hud"></aside>
+ <aside id="hud"><div id="dock">
+   <svg id="wheelSvg" viewBox="-104 -112 208 216"></svg>
+   <div id="dockR"><div id="spinWho"></div><button id="spinBtn">SPIN</button>
+   <label class="auto" title="Spin automatically at the start of each of your turns"><input type="checkbox" id="autoSpin"> AUTO-SPIN</label></div>
+  </div><div id="hudBody"></div></aside>
  <main id="stage">
   <svg id="board" preserveAspectRatio="xMidYMid meet"></svg>
   <svg id="map" viewBox="0 0 1290 760" preserveAspectRatio="xMidYMin meet"></svg>
@@ -199,12 +214,6 @@ body.lowhum #dtitle h2,body.lowhum .who .nm{animation:jit 2.4s infinite}
   <div id="banner"></div>
   <div id="tip"></div>
   <div id="cpu"><span class="tg">CPU</span><span class="nm"></span><span class="ac"></span><button id="cpuSkip" title="Skip CPU animations this round (Space)">SKIP ▸▸</button></div>
-  <div id="dock">
-   <svg id="wheelSvg" viewBox="-104 -112 208 216"></svg>
-   <div id="spinWho"></div>
-   <button id="spinBtn">SPIN</button>
-   <label class="auto" title="Spin automatically at the start of each of your turns"><input type="checkbox" id="autoSpin"> AUTO-SPIN</label>
-  </div>
  </main>
  <aside id="side"></aside>
 </div>
@@ -276,6 +285,7 @@ const CT={
  final:{name:'Last Light',icon:'star',color:'#ffe9a8',desc:'The end of the road, if you live to see it.'}
 };
 const STOPN={rite:'RITE OF CHROME',career:'CAREER FORK',home:'MOVE OUT',velvet:'VELVET HEART',cross:'CROSSROADS',cross2:'THE FLOODGATE',final:'LAST LIGHT'};
+const SHORT={stacks:'Stacks',corpo:'Corpo',combat:'Zone',net:'Glass',strip:'Strip',sky:'Spires',under:'Under',docks:'Docks',bazaar:'Bazaar',drowned:'Drowned',last:'Last Light'};
 const PASS_TYPES=new Set(['payday','realty']);
 const LENS={short:{n:'Short',mult:.62,extra:false,est:'~40 turns'},std:{n:'Standard',mult:1,extra:false,est:'~60 turns'},long:{n:'Long',mult:1.1,extra:true,est:'~75 turns'},epic:{n:'Epic',mult:1.45,extra:true,est:'~95 turns'}};
 /* Districts are laid out by life stage. fixed = guaranteed cells (scaled with length); w = weights for the rest.
@@ -660,9 +670,9 @@ const MUSIC={on:false,timer:null,step:0,next:0,out:null,
    this.next+=spb;this.step++}}};
 
 /* ===================== board rendering ===================== */
-const BL={cols:10,step:126,top:78,left:40,rowH:188,cs:88};
+const BL={cols:10,step:122,top:52,left:22,rowH:172,cs:88};
 function fitCols(d){const r=$('#board').getBoundingClientRect();const aw=r.width,ah=r.height;if(!aw||!ah)return 10;let best=10,bs=0;
- for(let c=4;c<=14;c++){const rows=Math.ceil(d.len/c),W=BL.left*2+(c-1)*BL.step+BL.cs,H=BL.top+(rows-1)*BL.rowH+BL.cs+70;const sc=Math.min(aw/W,ah/H);if(sc>bs+.002){bs=sc;best=c}}return best}
+ for(let c=4;c<=16;c++){const rows=Math.ceil(d.len/c),W=BL.left*2+(c-1)*BL.step+BL.cs,H=BL.top+(rows-1)*BL.rowH+BL.cs+56;const sc=Math.min(aw/W,ah/H);if(sc>bs+.002){bs=sc;best=c}}return best}
 function cellPos(c){const row=Math.floor(c.i/BL.cols),k=c.i%BL.cols,col=row%2?BL.cols-1-k:k;return{x:BL.left+col*BL.step,y:BL.top+row*BL.rowH}}
 const THEME={stacks:'block',corpo:'tower',combat:'ruin',net:'server',strip:'neon',sky:'spire',under:'flood',docks:'dock',bazaar:'market',drowned:'flood',last:'old'};
 const NEONS=['#ff2bd6','#00f0ff','#ff2bd6','#00f0ff','#b967ff'];const WIN='#ffcf8a';
@@ -691,7 +701,7 @@ function fillArea(x0,y0,x1,y1,th,c,r){let o='';if(x1-x0<20||y1-y0<20)return o;
   while(x<x1-14){const w=Math.min(28+r()*64,x1-x);if(w<14)break;o+=bldg(x,y,w,h-(r()<.3?r()*10:0),th,c,r);x+=w+5+r()*5}}
  return o}
 function renderBoard(){
- const d=DIST[S.view];BL.cols=fitCols(d);const rows=Math.ceil(d.len/BL.cols),W=BL.left*2+(BL.cols-1)*BL.step+BL.cs,H=BL.top+(rows-1)*BL.rowH+BL.cs+70;
+ const d=DIST[S.view];BL.cols=fitCols(d);const rows=Math.ceil(d.len/BL.cols),W=BL.left*2+(BL.cols-1)*BL.step+BL.cs,H=BL.top+(rows-1)*BL.rowH+BL.cs+56;
  const r=mulberry32(hash(d.id+S.seed)),th=THEME[d.id]||'block',cs=BL.cs,rw=46;
  const ctr=id=>{const p=cellPos(CELLS[id]);return[p.x+cs/2,p.y+cs/2]};
  const pts=d.cells.map(ctr);const ptsS=pts.map(p=>p.join(',')).join(' ');
@@ -717,7 +727,7 @@ function renderBoard(){
  <radialGradient id="bgg" cx="50%" cy="60%" r="75%"><stop offset="0" stop-color="${d.color}" stop-opacity=".10"/><stop offset="1" stop-color="#05060b" stop-opacity="0"/></radialGradient>
  <pattern id="alley" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0,14 L14,0" stroke="#0e1322" stroke-width="1"/></pattern></defs>
  <rect width="${W}" height="${H}" fill="#06080f"/><rect width="${W}" height="${H}" fill="url(#alley)"/><rect width="${W}" height="${H}" fill="url(#bgg)"/>
- <g>${city}</g>
+ <g opacity=".6">${city}</g>
  <polyline points="${ptsS}" fill="none" stroke="${d.color}" stroke-opacity=".45" stroke-width="${rw+14}" stroke-linejoin="round" stroke-linecap="round" filter="url(#curb)"/>
  <polyline points="${ptsS}" fill="none" stroke="${d.color}" stroke-opacity=".55" stroke-width="${rw+4}" stroke-linejoin="round" stroke-linecap="round"/>
  <polyline id="road" points="${ptsS}" fill="none" stroke="#0b0e17" stroke-width="${rw}" stroke-linejoin="round" stroke-linecap="round"/>
@@ -729,13 +739,13 @@ function renderBoard(){
  renderTokens();renderDTitle();
 }
 function cellSVG(c){
- const p=cellPos(c),T=CT[c.type],own=S.turf[c.id];let col=T.color,fill='#0a0d18';
+ const p=cellPos(c),T=CT[c.type],own=S.turf[c.id];let col=T.color,fill='#0c1020';
  if(c.type==='turf'&&own){col=ownerColor(own);fill=hexA(col,.2)}
  const big=c.type==='stop'||c.type==='final';const lab=big?STOPN[c.stop]:T.name.toUpperCase();
  const pass=PASS_TYPES.has(c.type);
- return `<g class="cell" data-id="${c.id}" transform="translate(${p.x},${p.y})"><rect x="3" y="5" width="${BL.cs}" height="${BL.cs}" rx="12" fill="#000" opacity=".55"/><rect width="${BL.cs}" height="${BL.cs}" rx="12" fill="${fill}" stroke="${col}" stroke-width="${big?3:1.6}" ${big?'filter="url(#glow)"':''}/>${pass?`<rect x="4" y="4" width="${BL.cs-8}" height="${BL.cs-8}" rx="9" fill="none" stroke="${col}" stroke-width="1" stroke-opacity=".7"/><text x="${BL.cs-8}" y="16" text-anchor="end" class="cidx" fill="${col}">PASS</text>`:''}
- <g transform="translate(${BL.cs/2-15},${BL.cs/2-26}) scale(1.25)" fill="none" stroke="${col}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[T.icon]}</g>
- <text x="${BL.cs/2}" y="${BL.cs-11}" text-anchor="middle" class="clab" fill="${col}" font-size="${lab.length>12?7:lab.length>9?8.5:11}">${lab}</text>
+ return `<g class="cell" data-id="${c.id}" transform="translate(${p.x},${p.y})"><rect x="3" y="5" width="${BL.cs}" height="${BL.cs}" rx="12" fill="#000" opacity=".55"/><rect width="${BL.cs}" height="${BL.cs}" rx="12" fill="${fill}" stroke="${col}" stroke-width="${big?3:2}" ${big?'filter="url(#glow)"':''}/>${pass?`<rect x="4" y="4" width="${BL.cs-8}" height="${BL.cs-8}" rx="9" fill="none" stroke="${col}" stroke-width="1" stroke-opacity=".7"/><text x="${BL.cs-8}" y="16" text-anchor="end" class="cidx" fill="${col}">PASS</text>`:''}
+ <g transform="translate(${BL.cs/2-18},${BL.cs/2-30}) scale(1.5)" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[T.icon]}</g>
+ <text x="${BL.cs/2}" y="${BL.cs-11}" text-anchor="middle" class="clab" fill="${col}" font-size="${lab.length>12?9:lab.length>9?10.5:13}">${lab}</text>
  <text x="7" y="15" class="cidx">${c.i+1}</text>${c.type==='turf'?`<text x="${BL.cs-7}" y="15" text-anchor="end" class="cidx" ${own?`fill="${col}"`:''}>${own?esc(ownerName(own).split(' ')[0].slice(0,7)):'€'+(c.price/1000).toFixed(1)+'k'}</text>`:''}</g>`}
 function ents(){return[...S.players.map(p=>({k:p.id,cell:p.cell,c:p.color,lab:(p.name[0]||'?').toUpperCase(),alive:p.alive,human:true,cur:p===P&&!S.anim})),...S.rivals.map(r=>({k:r.id,cell:r.cell,c:RIVALS[r.id].color,lab:RIVALS[r.id].name[0],alive:r.alive,human:false,cur:S.anim===r.id}))]}
 function renderTokens(){
@@ -761,7 +771,7 @@ function renderOver(){const el=$('#over');if(!el||!S||!DISTRICTS.length)return;c
  el.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
  const chip=d=>{const t=districtTurf(d),here=all.filter(e=>CELLS[e.cell].d===d.id&&e.alive);const pin=P&&CELLS[P.cell].d===d.id;
   const tb=Object.entries(t.own).map(([o,k])=>`<b style="width:${k/t.total*100}%;background:${ownerColor(o)}"></b>`).join('');
-  return `<div class="oc ${S.view===d.id?'view':''} ${pin?'here':''} ${isOff(d)?'off':''}" data-d="${d.id}" style="--dc:${d.color};--pc:${P?P.color:'#fff'}" title="${esc(d.name)} — ${d.len} cells · turf ${t.total}">${S.dominion[d.id]?`<span style="color:${ownerColor(S.dominion[d.id])}">♛</span>`:''}<span class="nm">${esc(d.name.replace(/^The /,''))}</span><span class="dots">${here.map(e=>`<i style="background:${e.c}"></i>`).join('')}</span><span class="tb">${tb}</span></div>`};
+  return `<div class="oc ${S.view===d.id?'view':''} ${pin?'here':''} ${isOff(d)?'off':''}" data-d="${d.id}" style="--dc:${d.color};--pc:${P?P.color:'#fff'}" title="${esc(d.name)} — ${d.len} cells · turf ${t.total}">${S.dominion[d.id]?`<span style="color:${ownerColor(S.dominion[d.id])}">♛</span>`:''}<span class="nm">${SHORT[d.id]||esc(d.name)}</span><span class="dots">${here.map(e=>`<i style="background:${e.c}"></i>`).join('')}</span><span class="tb">${tb}</span></div>`};
  let h='';for(let c=0;c<n;c++){const g=DISTRICTS.filter(d=>d.col===c).sort((a,b)=>a.row-b.row);h+=`<div class="og">${g.map(chip).join('')}</div>`}
  el.innerHTML=h}
 function renderMap(){
@@ -797,7 +807,7 @@ function bar(l,v,max,c,cap){const cp=cap!=null?(100-cap):0;return `<div class="b
 function repRow(f){const v=P.rep[f],F=REPF[f],have=REPT[f].filter(t=>v>=t[0]),nx=repNext(f,v);
  return `<div class="rep" title="${esc(F.n+': '+F.who+'. Perks at 25 / 50 / 75: '+REPT[f].map(t=>t[0]+' '+t[1]).join(' · '))}"><span>${F.n}</span><div class="t"><div class="f" style="width:${v}%;background:${F.c}"></div><s style="left:25%"></s><s style="left:50%"></s><s style="left:75%"></s></div><b>${v}</b></div><div class="repn">${have.map(t=>`<b>✓ ${t[1]}</b>`).join('<br>')}${have.length&&nx?'<br>':''}${nx?`<i>at ${nx[0]}: ${nx[1]}</i>`:''}</div>`}
 function renderHUD(){
- if(!P)return;const h=$('#hud');h.style.setProperty('--pc',P.color);
+ if(!P)return;$('#hud').style.setProperty('--pc',P.color);const h=$('#hudBody');
  const pt=P.partner?HEARTS[P.partner.id]:null;
  h.innerHTML=`<div class="who" style="--pc:${P.color}"><div class="nm orb"><span class="tag"></span>${esc(P.name)}</div><div class="car">${P.career?esc(CAREERS[P.career].name):'Megablock kid · no career yet'}${P.alive?'':' · <b style="color:var(--red)">DEAD</b>'}</div></div>
  ${bar('HEALTH',P.hp,maxHp(),'#ff3b5c')}${bar('HUMANITY',P.hum,100,'#00f0ff',P.maxHum)}
@@ -805,7 +815,7 @@ function renderHUD(){
  <div class="row"><span>Safehouse</span><b>${SAFE[P.safe].name}</b></div>
  <div class="row"><span>Turf held</span><b>${turfCount(P.id)} · +${fmt(turfIncome())}/payday</b></div>
  <div class="row"><span>Next payday</span><b>${fmt(paydayCalc(false).net)}</b></div>
- <div class="sect" title="Each faction unlocks a perk at 25, 50 and 75. Faction cells, gigs and some cards move your standing.">REPUTATION <span>perks at 25 · 50 · 75</span></div>${repRow('corp')}${repRow('street')}${repRow('net')}
+ <div class="sect" title="Each faction unlocks a perk at 25, 50 and 75. Faction cells, gigs and some cards move your standing.">REPUTATION <span>perks 25·50·75</span></div>${repRow('corp')}${repRow('street')}${repRow('net')}
  <div class="sect">CHROME <span>${P.implants.length}</span></div><div class="chips">${P.implants.map(k=>`<span class="chip" title="${esc(CHROME[k].text)}">${icon('chip',12)}${esc(CHROME[k].name)}</span>`).join('')||'<span class="empty">All flesh.</span>'}</div>
  <div class="sect">CREW <span>${P.crew.length}/4</span></div><div class="chips">${P.crew.map(k=>`<span class="chip crew" title="${esc(CREW[k].role+' — '+CREW[k].text+' Wage €$'+CREW[k].cut+'/payday')}">${icon('person',12)}${esc(CREW[k].name)}</span>`).join('')||'<span class="empty">Nobody has your back.</span>'}</div>
  <div class="sect">HEART</div>${pt?`<div class="chip" style="color:#ff8fb3" title="${esc(pt.perk)}">${icon('heart',12)}${esc(pt.name)} · ${P.partner.bound?'bound':'bond '+P.partner.bond+'/10'} · chapter ${Math.min(P.partner.stage+1,4)}/4</div>`:(P.dating?`<div class="dating">${icon('heart',12)} Seeing ${esc(HEARTS[P.dating].name)} — moves in once you have a home</div>`:`<span class="empty">${P.exes.length?'Alone again.':'Alone.'}</span>`)}
@@ -1287,6 +1297,7 @@ function initUI(){
  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S&&!$('#stage').classList.contains('mapmode'))renderBoard()},150)});
  $('#cpuSkip').onclick=()=>{skipCpu=true;cpuHide()};
  $('#btnMap').onclick=()=>toggleMap();
+ $('#btnSide').onclick=()=>{document.body.classList.toggle('sideopen');$('#btnSide').classList.toggle('on',document.body.classList.contains('sideopen'))};
  $('#btnFollow').onclick=()=>{S.follow=!S.follow;if(S.follow)setView(CELLS[P.cell].d,false);renderTop()};
  $('#btnSound').onclick=()=>{SFX.on=!SFX.on;$('#btnSound').textContent='SFX: '+(SFX.on?'ON':'OFF');SFX.init()};
  $('#btnMusic').onclick=()=>{SFX.init();MUSIC.toggle()};MUSIC.label();
