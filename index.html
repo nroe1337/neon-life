@@ -210,8 +210,12 @@ body.bigmode::after{content:'';position:fixed;inset:0;background:rgba(3,4,9,.6);
 .sel{flex:1;min-width:0;background:#0d1222;border:1px solid #2a3553;color:#fff;padding:10px 11px;border-radius:5px;font-size:15px;font-family:inherit}.sel:focus{outline:none;border-color:var(--cyan)}
 .seg button.on{border-color:var(--mag);box-shadow:0 0 12px rgba(255,43,214,.35)}
 .pl-row{display:flex;gap:8px;align-items:center;margin:6px 0}
-.avb{background:none;border:0;padding:0;cursor:pointer;border-radius:50%}.avb:hover svg{filter:drop-shadow(0 0 6px currentColor)}
-.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;width:min(620px,86vw)}
+.avb{background:none!important;border:0!important;padding:0!important;cursor:pointer;border-radius:50%;position:relative;flex:none}.avb:hover svg{filter:drop-shadow(0 0 6px currentColor)}
+.avedit{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);font:700 8px/1 Orbitron,sans-serif;letter-spacing:1px;background:#0d1222;border:1px solid #2a3553;border-radius:3px;padding:2px 4px;color:#cfd6ea}
+.avpop{position:absolute;left:0;top:calc(100% + 6px);z-index:30;background:#080b15;border:1px solid #33405f;border-radius:10px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.7),0 0 30px rgba(255,43,214,.12);width:min(600px,86vw)}
+.avpop-h{display:flex;align-items:center;gap:12px}.avpop-h>div{flex:1}
+.colrow{display:flex;flex-wrap:wrap;gap:8px}.colsw{width:30px;height:30px;border-radius:50%;background:var(--sw)!important;border:2px solid #05060b!important;box-shadow:0 0 0 1px #33405f;cursor:pointer;padding:0!important}.colsw.on{box-shadow:0 0 0 2px #fff,0 0 12px var(--sw)}.colsw:disabled{opacity:.18;cursor:not-allowed}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
 .avpick{background:#0d1222;border:1px solid #2a3553;border-radius:10px;padding:10px 6px;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px}.avpick:hover,.avpick.on{border-color:var(--pc);box-shadow:0 0 14px color-mix(in srgb,var(--pc) 40%,transparent)}
 .pl-row .sw{width:14px;height:14px;border-radius:50%;flex:none}
 .pl-row input{flex:1;background:#0d1222;border:1px solid #2a3553;color:#fff;padding:9px 11px;border-radius:5px;font-size:15px;font-family:inherit}
@@ -529,6 +533,7 @@ const RIVAV={vex:'solo',ines:'corpo',ghost:'ghost',marrow:'warlord'};
 function avatar(id,col,size=32,bg=true){const a=AVD[id]||AVD.runner;return `<svg viewBox="0 0 40 40" width="${size}" height="${size}" style="color:${col};flex:none">${bg?`<circle cx="20" cy="20" r="19.5" fill="#05060b" stroke="${col}" stroke-opacity=".6"/>`:''}<g fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${a[2]}</g></svg>`}
 function avatarG(id,col,x,y,r){const a=AVD[id]||AVD.runner,sc=r*1.9/40;return `<g transform="translate(${(x-r*.95).toFixed(1)},${(y-r*.95).toFixed(1)}) scale(${sc.toFixed(3)})" fill="none" stroke="${col}" stroke-width="${(1.4/sc).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" style="color:${col}">${a[2]}</g>`}
 const HCOL=['#00f0ff','#ff2bd6','#c6ff3d','#ffffff'];
+const PCOLS=['#00f0ff','#ff2bd6','#c6ff3d','#ffffff','#ffb020','#ff4d4d','#9d7bff','#39ff88','#4da3ff','#ff8ad8'];
 const DIFFS={edge:{name:'Edgerunner',dmg:1.25,cost:1,hum:1,aggro:1,start:4000,hack:1,odds:0},night:{name:'Nightmare',dmg:1.75,cost:1.25,hum:1.3,aggro:1.8,start:2500,hack:1.3,odds:-.08}};
 const REPN={corp:'Corp rep',street:'Street rep',net:'Runner rep'};
 const REPF={corp:{n:'Corps',c:'#7dff5a',who:'Kessler-Yama, Halvorsen and the arcologies'},street:{n:'Street',c:'#ff4040',who:'the gangs: Hollow Kings, Saints of Rust'},net:{n:'Runners',c:'#c77dff',who:'the Lattice and the netrunner underground'}};
@@ -674,10 +679,10 @@ const activeHumans=()=>S.players.filter(p=>p.alive&&!p.finished);
 const hById=id=>S.players.find(p=>p.id===id);
 const ownerColor=o=>isHuman(o)?hById(o).color:RIVALS[o].color;
 const ownerName=o=>isHuman(o)?hById(o).name:RN(o);
-function newPlayer(name,i,av){return{id:'h'+i,name,av:av||PLAYABLE[i],color:HCOL[i],cell:0,hp:100,maxHpAdj:0,hum:100,maxHum:100,e:D().start,career:null,path:null,rep:{corp:10,street:10,net:10},implants:[],crew:[],partner:null,exes:[],flings:0,safe:0,dating:null,route:{},flags:{},alive:true,cause:'',lastHurt:'',finished:false,ending:null,kills:0,story:[],deathTurn:0,deathDist:'',hist:[],hits:[],humLoss:{}}}
+function newPlayer(name,i,av,col){return{id:'h'+i,name,av:av||PLAYABLE[i],color:col||HCOL[i],cell:0,hp:100,maxHpAdj:0,hum:100,maxHum:100,e:D().start,career:null,path:null,rep:{corp:10,street:10,net:10},implants:[],crew:[],partner:null,exes:[],flings:0,safe:0,dating:null,route:{},flags:{},alive:true,cause:'',lastHurt:'',finished:false,ending:null,kills:0,story:[],deathTurn:0,deathDist:'',hist:[],hits:[],humLoss:{}}}
 function newGame(names,nRivals,diff,len='std'){
  S={v:3,seed:(Math.random()*1e9)|0,diff,len,turn:1,cur:0,view:'stacks',follow:true,players:[],rivals:[],turf:{},decks:{},log:[],dominion:{}};
- S.players=names.map((n,i)=>newPlayer(n,i,(setupState.avs||[])[i]));
+ S.players=names.map((n,i)=>newPlayer(n,i,(setupState.avs||[])[i],(setupState.cols||[])[i]));
  S.rivals=shuffle(Object.keys(RIVALS)).slice(0,nRivals).map(id=>({id,cell:0,hp:100,hum:100,e:D().start,alive:true,cause:'',chrome:0,armor:0,safe:0,crew:0,partner:false,route:{},grudge:0,finished:false,hist:[]}));
  {const used=new Set();for(const r of S.rivals){let n;do{n=rivalName(r.id)}while(used.has(n));used.add(n);r.name=n}}
  buildBoard(S.seed,len);P=S.players[0];
@@ -1676,13 +1681,13 @@ function breakdown(p){
  ${hl.length?`<div style="font-size:12px;color:var(--dim);margin-top:6px">${Math.round(hl.filter(([k])=>k.startsWith('chrome')).reduce((a,b)=>a+b[1],0)/totH*100)}% of it went to chrome.</div>`:''}</div></div>`}
 
 /* ===================== setup ===================== */
-let setupState={avs:[pick(PLAYABLE)],names:[rname()],rivals:2,diff:'edge',len:'std',chaos:false};
+let setupState={cols:[HCOL[0]],avs:[pick(PLAYABLE)],names:[rname()],rivals:2,diff:'edge',len:'std',chaos:false};
 function showSetup(){if(S&&S.chaos){try{setSkin(localStorage.getItem('neonlife_skin')||'wheel',false)}catch(e){}}
  const sv=loadSave();const el=$('#setup');const st=setupState;
  const minR=st.names.length===1?1:0;st.rivals=Math.max(st.rivals,minR);
  el.innerHTML=`<div class="sp-panel"><div class="title-big">NEON<b>//</b>LIFE</div><div class="tagline">A LIFE IN THE SPRAWL · SURVIVE IT</div>
  ${sv&&sv.players?`<div class="opts" style="justify-content:flex-start;margin-bottom:6px"><button class="btn pri" id="btnResume">RESUME RUN<small>${sv.players.map(p=>esc(p.name)).join(', ')} · turn ${sv.turn}</small></button></div>`:''}
- <div class="lbl">PLAYERS · hot-seat on this computer</div><div id="plist">${st.names.map((n,i)=>`<div class="pl-row"><button class="avb" data-av="${i}" title="Choose character">${avatar(st.avs[i]||PLAYABLE[i],HCOL[i],38)}</button><input data-i="${i}" maxlength="22" value="${esc(n)}" placeholder="random name"><button data-rr="${i}" title="Random name">🎲</button>${st.names.length>1?`<button data-rm="${i}" title="Remove">✕</button>`:''}</div>`).join('')}</div>
+ <div class="lbl">PLAYERS · hot-seat on this computer</div><div id="plist">${st.names.map((n,i)=>`<div class="pl-row" style="position:relative"><button class="avb" data-av="${i}" title="Choose character &amp; colour">${avatar(st.avs[i]||PLAYABLE[i],st.cols[i]||HCOL[i],44)}<span class="avedit">EDIT</span></button><input data-i="${i}" maxlength="22" value="${esc(n)}" placeholder="random name"><button data-rr="${i}" title="Random name">🎲</button>${st.names.length>1?`<button data-rm="${i}" title="Remove">✕</button>`:''}</div>`).join('')}</div>
  ${st.names.length<4?'<button class="btn" id="addP" style="margin-top:6px">+ Add a player</button>':''}
  <div class="lbl">AI RIVALS</div><div class="seg" id="segR">${[0,1,2,3].map(n=>`<button data-v="${n}" class="${st.rivals===n?'on':''}" ${n<minR?'disabled style="opacity:.3"':''}>${n}<small>${n===0?'humans only':n===1?'a nemesis':n===2?'a rivalry':'a full table'}</small></button>`).join('')}</div>
  <div class="lbl">GAME LENGTH</div><div class="seg" id="segL">${Object.entries(LENS).map(([k,L])=>`<button data-v="${k}" class="${st.len===k?'on':''}">${L.n}<small>${L.est}${L.extra?' · +2 districts':''}</small></button>`).join('')}</div>
@@ -1705,10 +1710,21 @@ function showSetup(){if(S&&S.chaos){try{setSkin(localStorage.getItem('neonlife_s
  <li><b>Map</b> (M) shows every district; click one to zoom in. Your run auto-saves every turn.</li></ul></details></div>`;
  el.classList.add('open');
  el.querySelectorAll('#plist input').forEach(inp=>inp.oninput=()=>{st.names[+inp.dataset.i]=inp.value});
- el.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{const i=+b.dataset.av;const m=openModal(`<div class="kicker">PLAYER ${i+1}</div><h2>Choose your character</h2><div class="avgrid">${PLAYABLE.map(k=>`<button class="avpick ${st.avs[i]===k?'on':''}" data-k="${k}" style="--pc:${HCOL[i]}">${avatar(k,HCOL[i],64)}<span>${AVD[k][1]}</span></button>`).join('')}</div>`);m.querySelectorAll('.avpick').forEach(x=>x.onclick=()=>{st.avs[i]=x.dataset.k;closeModal();showSetup()})});
+ el.querySelectorAll('[data-av]').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.av;const old=el.querySelector('.avpop');const was=old&&old.dataset.i==i;if(old)old.remove();if(was)return;
+  const row=b.closest('.pl-row');const pop=document.createElement('div');pop.className='avpop';pop.dataset.i=i;row.appendChild(pop);
+  const taken=j=>st.cols.filter((c,k)=>k!==i);
+  const draw=()=>{const col=st.cols[i]||HCOL[i];pop.innerHTML=`<div class="avpop-h">${avatar(st.avs[i],col,56)}<div><div class="orb" style="color:${col};font-size:15px">${esc(st.names[i]||'Player '+(i+1))}</div><div style="color:var(--dim);font-size:12px">${AVD[st.avs[i]][1]}</div></div><button class="btn" data-done>Done</button></div>
+   <div class="lbl" style="margin-top:6px">CHARACTER</div><div class="avgrid">${PLAYABLE.map(k=>`<button class="avpick ${st.avs[i]===k?'on':''}" data-k="${k}" style="--pc:${col}">${avatar(k,col,48)}<span>${AVD[k][1]}</span></button>`).join('')}</div>
+   <div class="lbl">COLOUR</div><div class="colrow">${PCOLS.map(c=>{const t=taken().includes(c);return `<button class="colsw ${col===c?'on':''}" data-c="${c}" ${t?'disabled title="Taken"':''} style="--sw:${c}"></button>`}).join('')}</div>`;
+   pop.querySelectorAll('.avpick').forEach(x=>x.onclick=ev=>{ev.stopPropagation();st.avs[i]=x.dataset.k;draw();refresh()});
+   pop.querySelectorAll('.colsw').forEach(x=>x.onclick=ev=>{ev.stopPropagation();st.cols[i]=x.dataset.c;draw();refresh()});
+   pop.querySelector('[data-done]').onclick=ev=>{ev.stopPropagation();pop.remove()};};
+  const refresh=()=>{b.innerHTML=avatar(st.avs[i],st.cols[i]||HCOL[i],44)+'<span class="avedit">EDIT</span>'};
+  pop.onclick=ev=>ev.stopPropagation();draw();});
+ el.onclick=()=>{const p=el.querySelector('.avpop');if(p)p.remove()};
  el.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>{st.names[+b.dataset.rr]=rname();showSetup()});
- el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{st.names.splice(+b.dataset.rm,1);st.avs.splice(+b.dataset.rm,1);showSetup()});
- const ap=$('#addP');if(ap)ap.onclick=()=>{st.names.push(rname());st.avs.push(pick(PLAYABLE.filter(k=>!st.avs.includes(k))));if(st.rivals>2)st.rivals=2;showSetup()};
+ el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{st.names.splice(+b.dataset.rm,1);st.avs.splice(+b.dataset.rm,1);st.cols.splice(+b.dataset.rm,1);showSetup()});
+ const ap=$('#addP');if(ap)ap.onclick=()=>{st.names.push(rname());st.avs.push(pick(PLAYABLE.filter(k=>!st.avs.includes(k))));st.cols.push(PCOLS.find(c=>!st.cols.includes(c)));if(st.rivals>2)st.rivals=2;showSetup()};
  el.querySelectorAll('#segR button').forEach(b=>b.onclick=()=>{if(+b.dataset.v>=minR){st.rivals=+b.dataset.v;showSetup()}});
  el.querySelectorAll('#segD button').forEach(b=>b.onclick=()=>{st.diff=b.dataset.v;showSetup()});
  el.querySelectorAll('#segL button').forEach(b=>b.onclick=()=>{st.len=b.dataset.v;showSetup()});
