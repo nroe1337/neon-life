@@ -997,7 +997,7 @@ function renderTop(){$('#hTurn').textContent=S.turn;$('#hDist').textContent=DIST
 function renderAll(){document.body.classList.toggle('lowhum',!!(P&&P.alive&&P.hum<25));renderHUD();renderSide();renderOver();if($('#stage').classList.contains('mapmode'))renderMap();else renderBoard();renderTop()}
 
 /* ===================== spinner ===================== */
-const SKIN_LIST=[['wheel','Neon Wheel','A carnival wheel on a chrome pole.'],['revolver','Revolver','Six chambers. One of them is yours.'],['terminal','Hacker Terminal','Hex scrolls until the digits lock.'],['dice','Dice Tower','The die drops from the rafters and clatters down.'],['drop','Data Drop','A packet bounces through a full pachinko board.'],['ticket','Take a Number','NOW SERVING: you.'],['ice','Black ICE Roulette','A firewall stack. One layer stays red.'],['tarot','Street Oracle','A hologram fortune-teller turns a card.'],['stock','Stock Ticker','The closing digit of a crashing corp stock.'],['eeg','EEG Spike','Six brainwave channels; the tallest spike wins.'],['slot','Pachinko Reel','Pull the lever. One reel, six faces.'],['coins','Binary Coins','Three holo-coins spell the number in binary.']];
+const SKIN_LIST=[['wheel','Neon Wheel','A carnival wheel on a chrome pole.'],['terminal','Hacker Terminal','Hex scrolls until the digits lock.'],['dice','Dice Tower','The die drops from the rafters and clatters down.'],['drop','Data Drop','A packet bounces through a full pachinko board.'],['ticket','Take a Number','NOW SERVING: you.'],['ice','Black ICE Roulette','A firewall stack. One layer stays red.'],['tarot','Street Oracle','A hologram fortune-teller turns a card.'],['stock','Stock Ticker','The closing digit of a crashing corp stock.'],['eeg','EEG Spike','Six brainwave channels; the tallest spike wins.'],['slot','Pachinko Reel','Pull the lever. One reel, six faces.'],['coins','Binary Coins','Three holo-coins spell the number in binary.']];
 let SKIN='wheel';try{SKIN=localStorage.getItem('neonlife_skin')||'wheel'}catch(e){}
 if(!SKIN_LIST.some(x=>x[0]===SKIN))SKIN='wheel';
 const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
@@ -1076,51 +1076,6 @@ const SKINS={
   async roll(v,dur){const ix=oddsOf('wheel').v.indexOf(v);const c=(ix<0?v-1:ix)*60+30;const want=((-c)%360+360)%360;let d=want-((wheelRot%360)+360)%360;if(d<0)d+=360;wheelRot+=360*5+d+(rnd()*24-12);
    const w=Q('#wh'),fl=Q('#flap');w.style.transitionDuration=dur+'s';w.style.transform=`rotate(${wheelRot}deg)`;w.style.filter='blur(1.6px)';setTimeout(()=>w.style.filter='blur(.7px)',dur*400);setTimeout(()=>w.style.filter='',dur*750);
    const n=34;let t=0;for(let i=0;i<n;i++){t+=(18+i*i*.12)*dur/2.8;setTimeout(()=>{SFX.tick();if(fl){fl.style.transform='rotate(-14deg)';setTimeout(()=>fl.style.transform='',50)}},t)}await sleep(dur*1000+120)}},
- /* ---------- revolver: side profile + cylinder close-up ---------- */
- revolver:{build(el){const cx=100,cy=276;let ch='';
-   for(let i=0;i<6;i++){const a=(i*60)*Math.PI/180,x=cx+34*Math.sin(a),y=cy-34*Math.cos(a),fa=a+Math.PI/6,fx=cx+47*Math.sin(fa),fy=cy-47*Math.cos(fa);
-    ch+=`<ellipse cx="${f1(fx)}" cy="${f1(fy)}" rx="4.5" ry="10" transform="rotate(${i*60+30} ${f1(fx)} ${f1(fy)})" fill="#05060b" opacity=".85"/>
-    <g class="chm" data-n="${i+1}"><circle cx="${f1(x)}" cy="${f1(y)}" r="14" fill="#030407" stroke="#3a4560" stroke-width="1.2"/><circle cx="${f1(x)}" cy="${f1(y)}" r="11" fill="url(#gBrass)"/><circle cx="${f1(x)}" cy="${f1(y)}" r="11" fill="none" stroke="#fff3c4" stroke-opacity=".35"/>
-    <circle class="pri" cx="${f1(x)}" cy="${f1(y)}" r="4" fill="url(#gSteel)" stroke="#5a3c0a" stroke-width=".7"/><text x="${f1(cx+52*Math.sin(a))}" y="${f1(cy-52*Math.cos(a)+3)}" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="8" fill="#7ef9ff">${i+1}</text></g>`}
-   el.innerHTML=SVG(`<linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8090b8"/><stop offset=".18" stop-color="#3a4868"/><stop offset=".55" stop-color="#151c30"/><stop offset=".85" stop-color="#0a0e1a"/><stop offset="1" stop-color="#2c3756"/></linearGradient>
-   <linearGradient id="gCylS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f1c"/><stop offset=".3" stop-color="#5a6890"/><stop offset=".5" stop-color="#9aa8cc"/><stop offset=".72" stop-color="#34405e"/><stop offset="1" stop-color="#070a14"/></linearGradient>
-   <linearGradient id="gGrip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1c2a"/><stop offset="1" stop-color="#0c080e"/></linearGradient>
-   <pattern id="pKnurl" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="4" fill="#000" opacity=".45"/></pattern>
-   <clipPath id="cylClip"><rect x="92" y="69" width="38" height="40" rx="5"/></clipPath>
-   <rect x="6" y="22" width="188" height="170" rx="12" fill="#070912" stroke="#1d2a45"/><text x="16" y="38" font-family="Orbitron" font-size="7" fill="#3d5878" letter-spacing="2">KY-6 "ROULETTE" · .357</text>
-   <ellipse cx="100" cy="182" rx="84" ry="5" fill="#000" opacity=".7" filter="url(#fSoft)"/>
-   <g id="gun" filter="url(#fShadow)">
-    <path d="M140,110 L158,104 Q170,104 176,116 L186,160 Q188,174 176,178 L160,180 Q150,180 148,170 L140,134 Z" fill="url(#gGrip)" stroke="#05060b"/>
-    <path d="M144,114 L158,110 Q166,110 170,120 L178,158 Q179,168 170,170 L162,171 Q156,171 154,164 L146,134 Z" fill="url(#pKnurl)"/><path d="M150,118 L166,168" stroke="#ff2bd6" stroke-width="1.6" filter="url(#fGlow)" class="flick"/><circle cx="160" cy="140" r="2.6" fill="url(#gSteel)"/>
-    <path d="M112,116 Q110,138 126,140 Q140,140 142,122" fill="none" stroke="url(#gBlue)" stroke-width="5" stroke-linecap="round"/>
-    <path id="trig" d="M126,114 Q131,124 126,134" fill="none" stroke="url(#gMetal)" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M84,66 L132,64 Q150,64 152,72 L152,108 Q152,118 140,118 L96,118 Q86,118 86,110 Z" fill="url(#gBlue)" stroke="#05060b" filter="url(#fSpec)"/>
-    <rect x="8" y="70" width="80" height="14" fill="url(#gBlue)" stroke="#05060b" filter="url(#fSpec)"/><rect x="8" y="66" width="80" height="5" rx="1" fill="url(#gBlue)" stroke="#05060b"/>
-    ${Array.from({length:7},(_,k)=>`<rect x="${14+k*10}" y="66.6" width="5" height="3" fill="#05070d"/>`).join('')}<path d="M10,66 l2,-7 h4 l1,7z" fill="url(#gBlue)" stroke="#05060b"/>
-    <path d="M40,84 H86 V93 H46 Q40,93 40,88.5 Z" fill="url(#gBlue)" stroke="#05060b"/><circle cx="43" cy="88.5" r="2.4" fill="url(#gSteel)"/>
-    <rect x="8" y="73" width="2" height="8" fill="#020205"/><rect x="10" y="71.5" width="78" height="1.6" fill="#00f0ff" opacity=".75" filter="url(#fGlow)" class="flick"/>
-    <g clip-path="url(#cylClip)"><rect x="92" y="69" width="38" height="40" fill="url(#gCylS)"/><g id="flutes">${[-26,-13,0,13,26,39].map(y=>`<rect x="96" y="${82+y}" width="30" height="5" rx="2.5" fill="#05070d" opacity=".75"/>`).join('')}</g><rect x="92" y="69" width="38" height="40" fill="url(#gShade)"/></g>
-    <rect x="92" y="69" width="38" height="40" rx="5" fill="none" stroke="#05060b"/><path d="M130,94 h6 v6 h-6z" fill="url(#gSteel)"/>
-    <path d="M128,66 h18 Q150,66 150,70 V76 H128 Z" fill="url(#gBlue)" stroke="#05060b"/><path d="M144,64 v4" stroke="#05070d" stroke-width="2"/>
-    <g id="ham" style="transform-box:view-box;transform-origin:148px 80px"><path d="M144,82 L146,70 Q150,58 162,52 L166,56 Q156,64 154,74 L152,84 Z" fill="url(#gBlue)" stroke="#05060b"/><path d="M158,55 l4,3 M156,58 l4,3 M154,61 l4,3" stroke="#7f8fb8" stroke-width=".8"/></g>
-    <circle cx="100" cy="112" r="1.8" fill="url(#gSteel)"/><circle cx="140" cy="112" r="1.8" fill="url(#gSteel)"/><path d="M98,114 H138" stroke="#7f8fb8" stroke-opacity=".3"/>
-   </g>
-   <g id="flash" opacity="0"><polygon points="4,77 -14,64 -6,74 -22,77 -6,80 -14,90" fill="#ffd23d" filter="url(#fGlow2)"/><circle cx="3" cy="77" r="5" fill="#fff"/></g>
-   <rect x="6" y="200" width="188" height="152" rx="12" fill="#070912" stroke="#1d2a45"/><text x="16" y="216" font-family="Orbitron" font-size="7" fill="#3d5878" letter-spacing="2">CYLINDER</text>
-   <circle cx="${cx}" cy="${cy+5}" r="64" fill="#000" opacity=".6" filter="url(#fSoft)"/>
-   <g id="cyl" style="transform-box:view-box;transform-origin:${cx}px ${cy}px;transform:rotate(${rvRot}deg)"><circle cx="${cx}" cy="${cy}" r="62" fill="url(#gSteel)" stroke="#05060b" stroke-width="2" filter="url(#fSpec)"/>${ch}<circle cx="${cx}" cy="${cy}" r="9" fill="url(#gSteel)" stroke="#05060b"/></g>
-   <ellipse cx="${cx-18}" cy="${cy-28}" rx="30" ry="12" fill="url(#gGlass)" transform="rotate(-30 ${cx-18} ${cy-28})"/>
-   <path d="M${cx-6},${cy-74} h12 l-6,8z" fill="#ff2050" filter="url(#fGlow)"/><text x="${cx+12}" y="${cy-67}" font-family="Share Tech Mono" font-size="7" fill="#ff6b84">FIRE</text>
-   <text id="rvt" x="182" y="216" text-anchor="end" font-family="Orbitron" font-weight="700" font-size="9" fill="#7ef9ff" filter="url(#fGlow)" opacity="0">CHAMBER -</text>`)},
-  async roll(v,dur){const cyl=Q('#cyl'),ham=Q('#ham'),fl=Q('#flutes'),t=Q('#rvt'),trig=Q('#trig');t.setAttribute('opacity',0);QA('.pri').forEach(p=>{p.setAttribute('fill','url(#gSteel)');p.removeAttribute('filter')});
-   await tween(180,u=>ham.style.transform=`rotate(${f1(-32*EZ.o(u))}deg)`);SFX.t(1600,.03,'square',.04);
-   const want=((-(v-1)*60)%360+360)%360;let d=want-((rvRot%360)+360)%360;if(d<0)d+=360;const from=rvRot;rvRot+=360*3+d;let lastC=Math.floor(from/60);
-   await tween(dur*750,u=>{const r=from+(rvRot-from)*EZ.o(u);cyl.style.transform=`rotate(${r}deg)`;cyl.style.filter=u<.7?`blur(${f1(2*(1-u/.7))}px)`:'';fl.setAttribute('transform',`translate(0,${f1(((r/60)*13)%13)})`);const c=Math.floor(r/60);if(c!==lastC){lastC=c;SFX.t(2400,.012,'square',.03)}});
-   fl.removeAttribute('transform');await sleep(160);trig.setAttribute('transform','translate(2,0)');await tween(60,u=>ham.style.transform=`rotate(${f1(-32+32*u)}deg)`);
-   const f=Q('#flash');f.setAttribute('opacity',1);puff(2,74,8);sparks(4,77,'#ffd23d',10);SFX.n(.3,.15,800);SFX.t(80,.3,'sawtooth',.07,30);
-   const gun=Q('#gun');await tween(140,u=>gun.setAttribute('transform',`rotate(${f1(-4*Math.sin(u*Math.PI))} 150 120) translate(${f1(3*Math.sin(u*Math.PI))},0)`));gun.removeAttribute('transform');trig.removeAttribute('transform');
-   await tween(260,u=>f.setAttribute('opacity',1-u));const pr=Q(`.chm[data-n="${v}"] .pri`);if(pr){pr.setAttribute('fill','url(#gRed)');pr.setAttribute('filter','url(#fGlow)')}
-   t.textContent='CHAMBER '+v;t.setAttribute('opacity',1)}},
  /* ---------- CRT terminal + keyboard + EXEC ---------- */
  terminal:{build(el){let keys='';for(let r=0;r<3;r++)for(let c=0;c<10;c++)keys+=`<rect x="${18+c*12.5+(r%2)*4}" y="${252+r*13}" width="10" height="10" rx="2" fill="url(#gMetalV)" stroke="#05060b"/>`;
    el.innerHTML=SVG(`<rect x="6" y="8" width="188" height="206" rx="16" fill="url(#gPanel)" stroke="#2a3553" stroke-width="2" filter="url(#fShadow)"/><rect x="6" y="8" width="188" height="206" rx="16" filter="url(#fGrain)" opacity=".12"/>
@@ -1262,7 +1217,7 @@ function buildRoller(){const el=$('#roller');if(el)(SKINS[SKIN]||SKINS.wheel).bu
 function setSkin(k,persist=true){SKIN=k;if(persist)try{localStorage.setItem('neonlife_skin',k)}catch(e){}buildRoller()}
 function chaosSkin(announce){const opts=SKIN_LIST.map(x=>x[0]).filter(k=>k!==SKIN);const k=pick(opts);S.skin=k;setSkin(k,false);if(announce){const e=SKIN_LIST.find(x=>x[0]===k);resultBanner({k:`ROUND ${S.turn} · ROLLER ROULETTE`,t:e[1],x:e[2],sum:oddsOf(k).t,tone:'#ffd23d',ms:2600});log(`Roller Roulette: this round uses the ${e[1]} (${oddsOf(k).t}).`,'story')}}
 
-const ODDS={wheel:{v:[1,2,3,4,5,6],t:'1–6 · fair'},revolver:{v:[1,2,3,4,5,6],t:'1–6 · fair'},dice:{v:[1,2,3,4,5,6],t:'1–6 · fair'},ice:{v:[1,2,3,4,5,6],t:'1–6 · fair'},
+const ODDS={wheel:{v:[1,2,3,4,5,6],t:'1–6 · fair'},dice:{v:[1,2,3,4,5,6],t:'1–6 · fair'},ice:{v:[1,2,3,4,5,6],t:'1–6 · fair'},
  drop:{v:[1,2,3,4,5,6],w:[1,3,6,6,3,1],t:'1–6 · middle numbers likelier (3–4 are 60%)'},terminal:{v:[2,3,4,5,6,7],t:'2–7 · fair (overclocked)'},ticket:{v:[1,2,3,4],t:'1–4 · fair (short queue, slow)'},
  tarot:{v:[1,2,3,4,6,8],t:'1, 2, 3, 4, 6 or 8 · fair'},stock:{v:[2,3,4,5,6,7,8],t:'2–8 · fair'},eeg:{v:[1,2,3,4,5,6],w:[1,1,2,2,3,3],t:'1–6 · skews high (5–6 are 50%)'},
  slot:{v:[1,2,3,4,5,9],w:[3,3,3,3,3,1],t:'1–5 · rare 9 jackpot (6%)'},coins:{v:[1,2,3,4,5,6,7],t:'1–7 · fair'}};
