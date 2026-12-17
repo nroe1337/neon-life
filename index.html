@@ -17,7 +17,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family
 button{font-family:inherit}
 .mono{font-family:'Share Tech Mono',ui-monospace,monospace}
 .orb,h1,h2,h3{font-family:Orbitron,Rajdhani,sans-serif;letter-spacing:.06em}
-#app{display:grid;grid-template-columns:272px minmax(0,1fr) 300px;grid-template-rows:54px minmax(0,1fr);height:100vh}
+#app{display:grid;grid-template-columns:262px minmax(0,1fr) clamp(232px,16vw,300px) 290px;grid-template-rows:54px minmax(0,1fr);height:100vh}
 header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#060811,#0d0718 60%,#060811)}
 .logo{font-family:Orbitron;font-weight:700;font-size:19px;color:#fff;text-shadow:0 0 8px var(--mag),0 0 20px var(--mag);white-space:nowrap}
 .logo b{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
@@ -97,15 +97,17 @@ body.lowhum #dtitle h2,body.lowhum .who .nm{animation:jit 2.4s infinite}
 .flow{animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}
 .pring{animation:pr 1.4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pr{from{opacity:.9;transform:scale(.8)}to{opacity:0;transform:scale(1.8)}}
 .mblock{cursor:pointer}.mblock:hover .mb{stroke-width:3}
-#dock{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:center;padding:2px 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
-#dockR{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:0}
+#rollcol{background:linear-gradient(180deg,#0a0d18,#07080f);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:16px 14px;min-width:0}
+#dock{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+#dock .rk{font-size:10.5px;letter-spacing:.18em;color:var(--mag);text-align:center;line-height:1.4}
+#dockR{display:flex;flex-direction:column;gap:10px;align-items:stretch;width:100%}#spinWho{text-align:center}
 #btnSide{display:none}
-#roller{width:132px;height:132px;position:relative}
-body.bigmode #roller{position:fixed;left:50%;top:50%;width:336px;height:336px;margin:-168px 0 0 -168px;z-index:56;animation:bigin .25s ease-out}
-body.bigmode #roller .sk{transform:scale(3)}
+#roller{width:100%;flex:1;min-height:260px;max-height:680px;position:relative}
+#dock{height:100%}
+body.bigmode #roller{position:fixed;left:50%;top:50%;height:84vh;width:calc(84vh*.5556);max-height:none;transform:translate(-50%,-50%);z-index:56;animation:bigin .25s ease-out}
 body.bigmode::after{content:'';position:fixed;inset:0;background:rgba(3,4,9,.6);z-index:55;backdrop-filter:blur(2px)}
-@keyframes bigin{from{opacity:0;transform:scale(.5)}}
-.sk{width:112px;height:112px;transform-origin:0 0;position:relative;transform:scale(1.1786)}
+@keyframes bigin{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}}
+.sk{width:100%;height:100%;display:block}
 #wheelSvg{filter:drop-shadow(0 0 12px rgba(255,43,214,.35))}
 #cyl{transition:transform 2s cubic-bezier(.15,.75,.15,1)}
 .chamber.fire circle{fill:#ffd23d;filter:url(#rvglow)}.flash{opacity:0}.flash.go{animation:mflash .45s ease-out}@keyframes mflash{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
@@ -133,6 +135,16 @@ body.bigmode::after{content:'';position:fixed;inset:0;background:rgba(3,4,9,.6);
 #tip{position:absolute;z-index:5;max-width:260px;background:#0b0f1c;border:1px solid var(--line);padding:9px 11px;border-radius:5px;font-size:13px;display:none;pointer-events:none;box-shadow:0 6px 30px #000}
 #tip b{color:#fff}
 #toasts{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+ #result{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:58;min-width:min(520px,92vw);max-width:92vw;background:linear-gradient(180deg,#0f1426,#080b15);border:1px solid var(--rc,#00f0ff);border-radius:12px;padding:14px 20px 12px;box-shadow:0 0 40px color-mix(in srgb,var(--rc,#00f0ff) 35%,transparent),0 20px 50px #000;display:none;cursor:pointer;text-align:center}
+#result.on{display:block;animation:resin .35s cubic-bezier(.2,1.4,.4,1)}#result.off{animation:resout .3s ease-in forwards}
+@keyframes resin{from{opacity:0;transform:translate(-50%,-14px) scale(.92)}}@keyframes resout{to{opacity:0;transform:translate(-50%,-10px)}}
+#result .rk{font-size:11px;letter-spacing:.3em;color:var(--rc)}#result h3{margin:4px 0 6px;font-family:Orbitron,sans-serif;font-size:20px;color:#fff;text-shadow:0 0 12px var(--rc)}
+#result p{margin:0 0 8px;color:#cdd6ea;font-size:15px;line-height:1.4}#result .rc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#result .rc span{font-size:15px;font-weight:700;padding:4px 11px;border-radius:999px;background:#121828;border:1px solid #2a3553}
+.delta{position:absolute;right:0;top:-4px;font-weight:700;font-size:15px;pointer-events:none;animation:dfloat 1.8s ease-out forwards;text-shadow:0 0 8px currentColor}
+@keyframes dfloat{0%{opacity:0;transform:translateY(8px)}15%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+.hflash{animation:hfl 1s ease-out}@keyframes hfl{0%{background:rgba(255,255,255,.12)}100%{background:transparent}}
+[data-k]{position:relative}
 .toast{background:#0b0f1c;border:1px solid var(--line);border-left:3px solid var(--cyan);padding:8px 14px;border-radius:4px;font-size:14px;animation:tin .25s ease-out,tout .4s ease-in 3s forwards;box-shadow:0 6px 30px #000}
 .toast.bad{border-left-color:var(--red)}.toast.good{border-left-color:var(--green)}
 @keyframes tin{from{opacity:0;transform:translateY(-8px)}}@keyframes tout{to{opacity:0}}
@@ -195,7 +207,7 @@ body.bigmode::after{content:'';position:fixed;inset:0;background:rgba(3,4,9,.6);
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{flex:1;min-width:70px;background:#0d1222;border:1px solid #2a3553;color:#fff;padding:9px;border-radius:5px;cursor:pointer;font-weight:700;display:flex;flex-direction:column;align-items:center}
 .seg button small{color:var(--dim);font-weight:500;font-size:11.5px}
-.seg#segK{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.sel{flex:1;min-width:0;background:#0d1222;border:1px solid #2a3553;color:#fff;padding:10px 11px;border-radius:5px;font-size:15px;font-family:inherit}.sel:focus{outline:none;border-color:var(--cyan)}
 .seg button.on{border-color:var(--mag);box-shadow:0 0 12px rgba(255,43,214,.35)}
 .pl-row{display:flex;gap:8px;align-items:center;margin:6px 0}
 .pl-row .sw{width:14px;height:14px;border-radius:50%;flex:none}
@@ -212,7 +224,7 @@ body.bigmode::after{content:'';position:fixed;inset:0;background:rgba(3,4,9,.6);
 .storylist div{padding:3px 0}.storylist span{color:var(--dim);font-family:'Share Tech Mono';font-size:11px;margin-right:6px}
 .hand-name{font-family:Orbitron;font-size:40px;color:#fff;text-shadow:0 0 18px var(--pc)}
 @media (max-width:1320px){
- #app{grid-template-columns:262px minmax(0,1fr)}
+ #app{grid-template-columns:250px minmax(0,1fr) 210px}
  #btnSide{display:inline-block}
  #side{position:fixed;right:0;top:54px;bottom:0;width:min(340px,92vw);z-index:45;transform:translateX(102%);transition:transform .22s;box-shadow:-12px 0 40px #000;padding-bottom:10px}
  body.sideopen #side{transform:none}
@@ -220,8 +232,8 @@ body.bigmode::after{content:'';position:fixed;inset:0;background:rgba(3,4,9,.6);
 @media (max-width:840px){
  html,body{overflow:auto}#app{grid-template-columns:1fr;grid-template-rows:auto calc(100vh - 20px) auto;height:auto}
  header{flex-wrap:wrap;padding:8px;gap:8px}#stage{order:1}#hud{order:2;border-right:0;border-top:1px solid var(--line)}
- #dock{position:fixed;right:8px;bottom:8px;z-index:30;background:rgba(8,11,21,.94);border:1px solid var(--line);border-radius:10px;padding:8px;margin:0;grid-template-columns:72px 120px}
- #roller{width:72px;height:72px}.sk{transform:scale(.643)}#spinBtn{padding:8px 0;font-size:14px}#spinWho{font-size:11px}
+ #rollcol{order:3;padding:0;border:0;height:0;overflow:visible}#dock{height:auto;position:fixed;right:8px;bottom:8px;z-index:30;background:rgba(8,11,21,.94);border:1px solid var(--line);border-radius:10px;padding:8px;flex-direction:row;width:auto;gap:8px}#dock .rk{display:none}#dockR{width:120px}
+ #roller{width:64px;height:116px;min-height:0;flex:none}#spinBtn{padding:8px 0;font-size:14px}#spinWho{font-size:11px}
  #board{bottom:96px;height:calc(100% - 192px)}#cpu{bottom:100px;max-width:94vw}.title-big{font-size:36px}
 }
 </style>
@@ -241,11 +253,7 @@ body.bigmode::after{content:'';position:fixed;inset:0;background:rgba(3,4,9,.6);
   <button class="hb" id="btnSound" title="Sound effects on/off">SFX: ON</button>
   <button class="hb" id="btnMenu">MENU</button>
  </header>
- <aside id="hud"><div id="dock">
-   <div id="roller"></div>
-   <div id="dockR"><div id="spinWho"></div><button id="spinBtn">SPIN</button>
-   <label class="auto" title="Spin automatically at the start of each of your turns"><input type="checkbox" id="autoSpin"> AUTO-SPIN</label></div>
-  </div><div id="hudBody"></div></aside>
+ <aside id="hud"><div id="hudBody"></div></aside>
  <main id="stage">
   <svg id="board" preserveAspectRatio="xMidYMid meet"></svg>
   <svg id="map" viewBox="0 0 1290 760" preserveAspectRatio="xMidYMin meet"></svg>
@@ -256,9 +264,16 @@ body.bigmode::after{content:'';position:fixed;inset:0;background:rgba(3,4,9,.6);
   <div id="tip"></div>
   <div id="cpu"><span class="tg">CPU</span><span class="nm"></span><span class="ac"></span><button id="cpuSkip" title="Skip CPU animations this round (Space)">SKIP ▸▸</button></div>
  </main>
+ <aside id="rollcol"><div id="dock">
+   <div class="rk" id="rollOdds">ROLL</div>
+   <div id="roller"></div>
+   <div id="dockR"><div id="spinWho"></div><button id="spinBtn">SPIN</button>
+   <label class="auto" title="Spin automatically at the start of each of your turns"><input type="checkbox" id="autoSpin"> AUTO-SPIN</label></div>
+  </div></aside>
  <aside id="side"></aside>
 </div>
 <div id="toasts"></div>
+<div id="result"></div>
 <div id="modal" class="overlay"></div>
 <div id="setup" class="overlay open"></div>
 <div id="handoff" class="overlay"></div>
@@ -479,6 +494,17 @@ const RIVALS={
  ghost:{name:'Ghost',tag:'Netrunner',color:'#c77dff',path:'net',cross:'under',third:'drowned',aggro:.55,chrome:.5,turf:.3,salary:1900,hack:.25,risk:.5,method:'hack',bio:'No face on file. Their signature is a missing second in your logs.'},
  marrow:{name:'Marrow',tag:'Warlord of the Zone',color:'#ff4040',path:'combat',cross:'under',third:'bazaar',aggro:.75,chrome:.5,turf:.9,salary:1700,hack:0,risk:.7,method:'crew',bio:'Ran the Saints of Rust until there were no other Saints left to run.'}
 };
+const FIRSTN='Kade Rhea Ozzie Nadia Juno Sable Rook Vix Dax Mira Teo Ines Cass Ren Kai Zora Lex Nico Yuki Ash Bex Cyrus Dara Eko Fen Gia Hiro Ivo Jax Kenji Lior Mako Nyx Oren Pax Quinn Rafa Suki Tamsin Ula Vesna Wynn Xan Yara Zeke Amara Bastian Corin Delphine Emre Farah Gael Hana Ilya Jae Kofi Luz Mateo Noor Odile Priya Rui Selin Tobi Vera Aiko Bram Calla Dmitri Esme Ferro Greer Hollis Ikaika Jinx Kestrel Lumi Marek Nova Orrin Petra Riku Saoirse Tavi Uriel Valka Wren Yusuf Zinnia'.split(' ');
+const LASTN='Ishikawa Vance Lam Kross Okafor Moreau Lindqvist Reye Quell Tanaka Novak Okonkwo Sato Kowalski Mbeki Ferreira Volkov Nakamura Adeyemi Castellanos Rhee Petrov Haddad Kaur Ortega Nguyen Abara Sorensen Takahashi Mendez Rourke Szabo Achebe Ito Lund Marlowe Crane Vos Sterling Blackwood Steele Kurosawa Duarte Faraday Oyelaran Varga Kim Dragunov Salazar Moon Hale Ferro Navarro Ivanova Sokolov Mwangi Bianchi Kovac Iwata Ruiz Thorne Locke Pike Ashby Grimm Holloway Raines Strand Winter'.split(' ');
+const RNAMES={
+ vex:{a:'Chromehound Sawtooth Ironjaw Gearteeth Static Overdrive Ratchet Torque Grinder Scrapjack Hexbolt Piston Rivet Spline Blowtorch Coilgun Servo Shrapnel Tungsten Wirejaw'.split(' ')},
+ ines:{},
+ ghost:{s:'Ghost Null Whisper Cipher Mote Lacuna Echo Vanta Hush Glitch Specter Daemon Rootkit Lattice Sigil Wraith Phantom Zero Static Murmur Nullbyte Shade Fade Blank Hollow'.split(' ')},
+ marrow:{s:'Marrow Gristle Rust Mother Kingpin Oba The Butcher Old Sorrow Saint Iron Grave Hound Tallow Splinter Mother Cinder Black Tom The Deacon Knuckles Vay Brick Sullen Kade Lady Hook The Ferryman Bonesaw Mags Graveltooth Rook Severin'.split(/ (?=[A-Z])/)}};
+const rname=()=>pick(FIRSTN)+' '+pick(LASTN);
+function rivalName(id){const P2=RNAMES[id]||{};if(id==='vex')return `${pick(FIRSTN)} “${pick(P2.a)}”`;if(id==='ghost'||id==='marrow')return pick(P2.s);return rname()}
+const RN=id=>{const r=S&&S.rivals.find(x=>x.id===id);return (r&&r.name)||RIVALS[id].name};
+function rdef(r){return {...RIVALS[r.id],name:r.name||RN(r.id)}}
 const HCOL=['#00f0ff','#ff2bd6','#c6ff3d','#ffffff'];
 const DIFFS={edge:{name:'Edgerunner',dmg:1.25,cost:1,hum:1,aggro:1,start:4000,hack:1,odds:0},night:{name:'Nightmare',dmg:1.75,cost:1.25,hum:1.3,aggro:1.8,start:2500,hack:1.3,odds:-.08}};
 const REPN={corp:'Corp rep',street:'Street rep',net:'Runner rep'};
@@ -598,10 +624,10 @@ const HAZ=[
  {t:'Riot',x:'A food riot boils over into the street you’re standing on.',d:[18,30],fight:true,steal:600}
 ];
 const ARC=[
- {t:'The First Night Home',x:h=>`${h.name} stands in your doorway like it might be a trap. Maybe it is. Maybe everything is.`,ch:()=>[{l:'Tell them the truth about what you do',fx:{hum:6},b:2},{l:'Keep the walls up',fx:{hum:-2},b:-1}]},
- {t:'Their Trouble',x:h=>h.trouble,ch:()=>[{l:'Stand in front of it',fx:{hp:-20},b:3,risk:.6},{l:'Pay it away (€$2,500)',c:2500,fx:{e:-2500},b:1},{l:'Let them handle it alone',fx:{},b:-3,risk:1.8}]},
- {t:'The Chrome Question',x:h=>P.implants.length>=3?`${h.name} traces the seams where your skin meets the metal. "How much more of you is going to go?"`:`${h.name} asks if you’d ever replace your hands. You realise they’re asking you to promise something.`,ch:()=>[{l:'Promise you’ll stop',fx:{hum:10},b:2,promise:1},{l:'"This is who I am now."',fx:{hum:-4},b:-2}]},
- {t:'A Way Out',x:h=>`${h.name} has found a way out of the city: a forged transit pass, a quiet town somewhere north. Not now. Someday.`,ch:()=>[{l:'Make the promise',fx:{hum:5},b:2},{l:'Say "someday" and mean never',fx:{},b:-2}]}
+ {t:'The First Night Home',x:h=>`${h.name} stands in your doorway like it might be a trap. Maybe it is. Maybe everything is.`,ch:()=>[{l:'Tell them the truth about what you do',fx:{hum:6},b:2,r:h=>`${h.name} listens to all of it. Then they stay anyway.`},{l:'Keep the walls up',fx:{hum:-2},b:-1,r:h=>`${h.name} sleeps facing the wall. You both pretend not to notice.`}]},
+ {t:'Their Trouble',x:h=>h.trouble,ch:()=>[{l:'Stand in front of it',fx:{hp:-20},b:3,risk:.6,r:h=>`You take the hit meant for ${h.name}. They patch you up without a word, hands shaking.`},{l:'Pay it away (€$2,500)',c:2500,fx:{e:-2500},b:1,r:h=>`The problem goes away. ${h.name} is grateful, and a little uneasy about how easy it was.`},{l:'Let them handle it alone',fx:{},b:-3,risk:1.8,r:h=>`${h.name} handles it. They don’t forget that you didn’t.`}]},
+ {t:'The Chrome Question',x:h=>P.implants.length>=3?`${h.name} traces the seams where your skin meets the metal. "How much more of you is going to go?"`:`${h.name} asks if you’d ever replace your hands. You realise they’re asking you to promise something.`,ch:()=>[{l:'Promise you’ll stop',fx:{hum:10},b:2,promise:1,r:h=>`${h.name} holds you to it. Every new scar will be a broken promise now.`},{l:'"This is who I am now."',fx:{hum:-4},b:-2,r:h=>`${h.name} nods slowly, like someone memorising a face before it changes.`}]},
+ {t:'A Way Out',x:h=>`${h.name} has found a way out of the city: a forged transit pass, a quiet town somewhere north. Not now. Someday.`,ch:()=>[{l:'Make the promise',fx:{hum:5},b:2,r:h=>`${h.name} tapes the transit pass inside your door. Someday has a shape now.`},{l:'Say "someday" and mean never',fx:{},b:-2,r:h=>`${h.name} hears the never in it. The pass goes back in a drawer.`}]}
 ];
 const ENDINGS=[
  {id:'together',t:'Leave Together',x:()=>`You and ${HEARTS[P.partner.id].name} take the forged pass north. The city doesn’t notice you’re gone. That was always the point.`,req:()=>P.partner&&P.partner.bound,need:'A partner bound to you',bonus:30000},
@@ -624,12 +650,13 @@ const humans=()=>S.players;
 const activeHumans=()=>S.players.filter(p=>p.alive&&!p.finished);
 const hById=id=>S.players.find(p=>p.id===id);
 const ownerColor=o=>isHuman(o)?hById(o).color:RIVALS[o].color;
-const ownerName=o=>isHuman(o)?hById(o).name:RIVALS[o].name;
+const ownerName=o=>isHuman(o)?hById(o).name:RN(o);
 function newPlayer(name,i){return{id:'h'+i,name,color:HCOL[i],cell:0,hp:100,maxHpAdj:0,hum:100,maxHum:100,e:D().start,career:null,path:null,rep:{corp:10,street:10,net:10},implants:[],crew:[],partner:null,exes:[],flings:0,safe:0,dating:null,route:{},flags:{},alive:true,cause:'',lastHurt:'',finished:false,ending:null,kills:0,story:[],deathTurn:0,deathDist:'',hist:[],hits:[],humLoss:{}}}
 function newGame(names,nRivals,diff,len='std'){
  S={v:3,seed:(Math.random()*1e9)|0,diff,len,turn:1,cur:0,view:'stacks',follow:true,players:[],rivals:[],turf:{},decks:{},log:[],dominion:{}};
  S.players=names.map((n,i)=>newPlayer(n,i));
  S.rivals=shuffle(Object.keys(RIVALS)).slice(0,nRivals).map(id=>({id,cell:0,hp:100,hum:100,e:D().start,alive:true,cause:'',chrome:0,armor:0,safe:0,crew:0,partner:false,route:{},grudge:0,finished:false,hist:[]}));
+ {const used=new Set();for(const r of S.rivals){let n;do{n=rivalName(r.id)}while(used.has(n));used.add(n);r.name=n}}
  buildBoard(S.seed,len);P=S.players[0];
 }
 const SAVE_KEY='neonlife_v3';
@@ -658,6 +685,13 @@ function log(text,cls='',p=null){
  S.log.unshift({t:S.turn,x:who+text,c:cls});if(S.log.length>400)S.log.length=400;
  const el=$('#log');if(el){const d=document.createElement('div');d.className=cls;d.innerHTML=`<span class="tn">T${S.turn}</span>${who}${text}`;el.prepend(d);while(el.children.length>150)el.lastChild.remove()}
 }
+let resTimer=0;
+function resultBanner(o){if(AUTO())return;const el=$('#result');const tone=o.tone||'#00f0ff';el.style.setProperty('--rc',tone);
+ const chips=(o.sum||'').split(' · ').filter(Boolean).map(z=>`<span>${z}</span>`).join('');
+ el.innerHTML=`${o.k?`<div class="rk">${o.k}</div>`:''}<h3>${o.t}</h3>${o.x?`<p>${o.x}</p>`:''}${chips?`<div class="rc">${chips}</div>`:''}`;
+ el.classList.remove('off');el.classList.add('on');clearTimeout(resTimer);const hide=()=>{el.classList.add('off');setTimeout(()=>el.classList.remove('on','off'),300)};resTimer=setTimeout(hide,o.ms||3400);el.onclick=hide;
+ if(o.good===true)SFX.good();else if(o.good===false)SFX.t(220,.25,'triangle',.05,140)}
+const HUDPREV={};
 function toast(html,cls=''){if(AUTO())return;const d=document.createElement('div');d.className='toast '+cls;d.innerHTML=html;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3500)}
 function flash(){if(AUTO())return;const s=$('#stage');s.classList.remove('hurt','glitch');void s.offsetWidth;s.classList.add('hurt','glitch')}
 
@@ -678,7 +712,7 @@ function applyFx(fx,src){
  if(fx.loseTurf){const mine=Object.keys(S.turf).filter(k=>S.turf[k]===P.id);if(mine.length){delete S.turf[pick(mine)];checkDominionAll();parts.push('−1 turf block')}}
  if(fx.crewLeave&&P.crew.length){const k=P.crew.pop();story(`${CREW[k].name} walked out of the crew.`);parts.push(`${CREW[k].name} leaves`)}
  if(fx.freeChrome){const k=pick(Object.keys(CHROME).filter(k=>!P.implants.includes(k)&&CHROME[k].cost<=4000));if(k){installChrome(k,0);parts.push(`installed ${CHROME[k].name}`)}}
- if(fx.rivalDeal||fx.rivalHit){const rs=S.rivals.filter(r=>r.alive&&!r.finished);if(rs.length){const r=pick(rs);if(fx.rivalDeal){r.grudge=0;parts.push(`${RIVALS[r.id].name} owes you`)}else{const a=Math.min(r.e,fx.rivalHit);r.e-=a;r.grudge++;parts.push(`${RIVALS[r.id].name} −${fmt(a)}`)}}}
+ if(fx.rivalDeal||fx.rivalHit){const rs=S.rivals.filter(r=>r.alive&&!r.finished);if(rs.length){const r=pick(rs);if(fx.rivalDeal){r.grudge=0;parts.push(`${RN(r.id)} owes you`)}else{const a=Math.min(r.e,fx.rivalHit);r.e-=a;r.grudge++;parts.push(`${RN(r.id)} −${fmt(a)}`)}}}
  checkDeath();
  return parts.join(' · ');
 }
@@ -850,7 +884,7 @@ function renderBoard(){
  const nxt=d.next.map(n=>DIST[n].name).join(' / ');
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let cars='';if(!reduce&&!AUTO())for(let k=0;k<5;k++){const dur=(28+r()*30).toFixed(1),beg=(-r()*60).toFixed(1),back=k%2;
-  cars+=`<g><rect x="-6" y="-3" width="12" height="6" rx="2" fill="#0d1120" stroke="${back?'#ff3b5c':'#fff'}" stroke-width="1"/><circle cx="${back?-6:6}" cy="0" r="2.2" fill="${back?'#ff3b5c':'#fff'}" filter="url(#glow)"/><animateMotion dur="${dur}s" begin="${beg}s" repeatCount="indefinite" rotate="auto" ${back?'keyPoints="1;0" keyTimes="0;1" calcMode="linear"':''}><mpath href="#road"/></animateMotion></g>`}
+  cars+=`<g opacity="0"><animate attributeName="opacity" values="1;1" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/><rect x="-6" y="-3" width="12" height="6" rx="2" fill="#0d1120" stroke="${back?'#ff3b5c':'#fff'}" stroke-width="1"/><circle cx="${back?-6:6}" cy="0" r="2.2" fill="${back?'#ff3b5c':'#fff'}" filter="url(#glow)"/><animateMotion dur="${dur}s" begin="${beg}s" repeatCount="indefinite" rotate="auto" ${back?'keyPoints="1;0" keyTimes="0;1" calcMode="linear"':''}><mpath href="#road"/></animateMotion></g>`}
  const svg=$('#board');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  svg.innerHTML=`<defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="curb"><feGaussianBlur stdDeviation="5"/></filter>
  <radialGradient id="bgg" cx="50%" cy="60%" r="75%"><stop offset="0" stop-color="${d.color}" stop-opacity=".10"/><stop offset="1" stop-color="#05060b" stop-opacity="0"/></radialGradient>
@@ -859,7 +893,7 @@ function renderBoard(){
  <g opacity=".6">${city}</g>
  <polyline points="${ptsS}" fill="none" stroke="${d.color}" stroke-opacity=".45" stroke-width="${rw+14}" stroke-linejoin="round" stroke-linecap="round" filter="url(#curb)"/>
  <polyline points="${ptsS}" fill="none" stroke="${d.color}" stroke-opacity=".55" stroke-width="${rw+4}" stroke-linejoin="round" stroke-linecap="round"/>
- <polyline id="road" points="${ptsS}" fill="none" stroke="#0b0e17" stroke-width="${rw}" stroke-linejoin="round" stroke-linecap="round"/>
+ <path id="road" d="M${pts.map(p=>p.join(',')).join(' L')}" fill="none" stroke="#0b0e17" stroke-width="${rw}" stroke-linejoin="round" stroke-linecap="round"/>
  <polyline class="flow" points="${ptsS}" fill="none" stroke="#ffd166" stroke-opacity=".38" stroke-width="2" stroke-dasharray="12 12" stroke-linejoin="round"/>
  ${cars}
  <text class="gate" x="${f0.x}" y="${f0.y-14}" fill="${d.color}" paint-order="stroke" stroke="#05060b" stroke-width="5">${prev?'◂ FROM '+esc(prev.toUpperCase()):'◆ START'}</text>
@@ -876,7 +910,7 @@ function cellSVG(c){
  <g transform="translate(${BL.cs/2-18},${BL.cs/2-30}) scale(1.5)" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[T.icon]}</g>
  <text x="${BL.cs/2}" y="${BL.cs-11}" text-anchor="middle" class="clab" fill="${col}" font-size="${lab.length>12?9:lab.length>9?10.5:13}">${lab}</text>
  <text x="7" y="15" class="cidx">${c.i+1}</text>${c.type==='turf'?`<text x="${BL.cs-7}" y="15" text-anchor="end" class="cidx" ${own?`fill="${col}"`:''}>${own?esc(ownerName(own).split(' ')[0].slice(0,7)):'€'+(c.price/1000).toFixed(1)+'k'}</text>`:''}</g>`}
-function ents(){return[...S.players.map(p=>({k:p.id,cell:p.cell,c:p.color,lab:(p.name[0]||'?').toUpperCase(),alive:p.alive,human:true,cur:p===P&&!S.anim})),...S.rivals.map(r=>({k:r.id,cell:r.cell,c:RIVALS[r.id].color,lab:RIVALS[r.id].name[0],alive:r.alive,human:false,cur:S.anim===r.id}))]}
+function ents(){return[...S.players.map(p=>({k:p.id,cell:p.cell,c:p.color,lab:(p.name[0]||'?').toUpperCase(),alive:p.alive,human:true,cur:p===P&&!S.anim})),...S.rivals.map(r=>({k:r.id,cell:r.cell,c:RIVALS[r.id].color,lab:RN(r.id)[0],alive:r.alive,human:false,cur:S.anim===r.id}))]}
 function renderTokens(){
  const g=document.getElementById('tokens');if(!g)return;const by={};
  ents().forEach(e=>{if(CELLS[e.cell].d!==S.view)return;(by[e.cell]=by[e.cell]||[]).push(e)});
@@ -923,7 +957,7 @@ function renderMap(){
   <text x="${p.x+14}" y="${p.y+98}" font-family="Rajdhani" font-size="13" fill="#9aa3bd">TURF: you ${mine} · free ${t.total-Object.values(t.own).reduce((a,b)=>a+b,0)} of ${t.total}</text>
   <rect x="${p.x+14}" y="${p.y+106}" width="${bw}" height="10" fill="#1a2033"/>${bar}
   ${dom?`<g transform="translate(${p.x+BW-34},${p.y+12})" fill="none" stroke="${ownerColor(dom)}" stroke-width="2">${ICONS.crown}</g>`:''}
-  ${here.slice(0,d.next.length>1?3:4).map((e,j)=>`<g transform="translate(${p.x+22},${p.y+136+j*17})">${e.alive?`<circle r="5.5" fill="${e.c}"/>`:`<text x="-5" y="4" font-size="11" fill="#777">✝</text>`}<text x="12" y="4.5" font-family="Rajdhani" font-size="13.5" fill="${e.alive?e.c:'#777'}">${esc(e.k&&isHuman(e.k)?hById(e.k).name:RIVALS[e.k]?RIVALS[e.k].name:'')} · cell ${CELLS[e.cell].i+1}</text></g>`).join('')}
+  ${here.slice(0,d.next.length>1?3:4).map((e,j)=>`<g transform="translate(${p.x+22},${p.y+136+j*17})">${e.alive?`<circle r="5.5" fill="${e.c}"/>`:`<text x="-5" y="4" font-size="11" fill="#777">✝</text>`}<text x="12" y="4.5" font-family="Rajdhani" font-size="13.5" fill="${e.alive?e.c:'#777'}">${esc(e.k&&isHuman(e.k)?hById(e.k).name:RIVALS[e.k]?RN(e.k):'')} · cell ${CELLS[e.cell].i+1}</text></g>`).join('')}
   ${here.length>(d.next.length>1?3:4)?`<text x="${p.x+BW-14}" y="${p.y+BH-26}" text-anchor="end" font-family="Rajdhani" font-size="12" fill="#9aa3bd">+${here.length-(d.next.length>1?3:4)} more</text>`:''}</g>`});
  s+=`<text x="12" y="752" font-family="Rajdhani" font-size="14" fill="#8a93b0">Coloured bar = who holds each district’s turf · ♛ crown = Dominion (more than half its turf, doubles income) · faded = roads you didn’t take</text>`;
  $('#map').innerHTML=`<defs><filter id="mglow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#cdd6ea"/></marker></defs>`+s}
@@ -932,23 +966,26 @@ function showBanner(d){if(AUTO())return;const b=$('#banner');b.innerHTML=`<span 
 function toggleMap(){const st=$('#stage');const on=!st.classList.contains('mapmode');st.classList.toggle('mapmode',on);$('#btnMap').classList.toggle('on',on);if(on)renderMap();else renderBoard()}
 
 /* ===================== HUD ===================== */
-function bar(l,v,max,c,cap){const cp=cap!=null?(100-cap):0;return `<div class="bar"><div class="l"><span>${l}</span><b>${Math.max(0,Math.round(v))} / ${cap!=null?cap:max}</b></div><div class="t"><div class="f" style="width:${clamp(v/max*100,0,100)}%;background:${c};box-shadow:0 0 8px ${c}"></div>${cp>0?`<div class="cap" style="width:${cp}%"></div>`:''}</div></div>`}
+function bar(l,v,max,c,cap,k){const cp=cap!=null?(100-cap):0;return `<div class="bar" data-k="${k||''}"><div class="l"><span>${l}</span><b>${Math.max(0,Math.round(v))} / ${cap!=null?cap:max}</b></div><div class="t"><div class="f" style="width:${clamp(v/max*100,0,100)}%;background:${c};box-shadow:0 0 8px ${c}"></div>${cp>0?`<div class="cap" style="width:${cp}%"></div>`:''}</div></div>`}
 function repRow(f){const v=P.rep[f],F=REPF[f],have=REPT[f].filter(t=>v>=t[0]),nx=repNext(f,v);
- return `<div class="rep" title="${esc(F.n+': '+F.who+'. Perks at 25 / 50 / 75: '+REPT[f].map(t=>t[0]+' '+t[1]).join(' · '))}"><span>${F.n}</span><div class="t"><div class="f" style="width:${v}%;background:${F.c}"></div><s style="left:25%"></s><s style="left:50%"></s><s style="left:75%"></s></div><b>${v}</b></div><div class="repn">${have.map(t=>`<b>✓ ${t[1]}</b>`).join('<br>')}${have.length&&nx?'<br>':''}${nx?`<i>at ${nx[0]}: ${nx[1]}</i>`:''}</div>`}
+ return `<div class="rep" data-k="${f}" title="${esc(F.n+': '+F.who+'. Perks at 25 / 50 / 75: '+REPT[f].map(t=>t[0]+' '+t[1]).join(' · '))}"><span>${F.n}</span><div class="t"><div class="f" style="width:${v}%;background:${F.c}"></div><s style="left:25%"></s><s style="left:50%"></s><s style="left:75%"></s></div><b>${v}</b></div><div class="repn">${have.map(t=>`<b>✓ ${t[1]}</b>`).join('<br>')}${have.length&&nx?'<br>':''}${nx?`<i>at ${nx[0]}: ${nx[1]}</i>`:''}</div>`}
 function renderHUD(){
  if(!P)return;$('#hud').style.setProperty('--pc',P.color);const h=$('#hudBody');
  const pt=P.partner?HEARTS[P.partner.id]:null;
  h.innerHTML=`<div class="who" style="--pc:${P.color}"><div class="nm orb"><span class="tag"></span>${esc(P.name)}</div><div class="car">${P.career?esc(CAREERS[P.career].name):'Megablock kid · no career yet'}${P.alive?'':' · <b style="color:var(--red)">DEAD</b>'}</div></div>
- ${bar('HEALTH',P.hp,maxHp(),'#ff3b5c')}${bar('HUMANITY',P.hum,100,'#00f0ff',P.maxHum)}
- <div class="eddies mono">${fmt(P.e)}</div>
+ ${bar('HEALTH',P.hp,maxHp(),'#ff3b5c',null,'hp')}${bar('HUMANITY',P.hum,100,'#00f0ff',P.maxHum,'hum')}
+ <div class="eddies mono" data-k="e">${fmt(P.e)}</div>
  <div class="row"><span>Safehouse</span><b>${SAFE[P.safe].name}</b></div>
  <div class="row"><span>Turf held</span><b>${turfCount(P.id)} · +${fmt(turfIncome())}/payday</b></div>
  <div class="row"><span>Next payday</span><b>${fmt(paydayCalc(false).net)}</b></div>
  <div class="sect" title="Each faction unlocks a perk at 25, 50 and 75. Faction cells, gigs and some cards move your standing.">REPUTATION <span>perks 25·50·75</span></div>${repRow('corp')}${repRow('street')}${repRow('net')}
  <div class="sect">CHROME <span>${P.implants.length}</span></div><div class="chips">${P.implants.map(k=>`<span class="chip" title="${esc(CHROME[k].text)}">${icon('chip',12)}${esc(CHROME[k].name)}</span>`).join('')||'<span class="empty">All flesh.</span>'}</div>
  <div class="sect">CREW <span>${P.crew.length}/4</span></div><div class="chips">${P.crew.map(k=>`<span class="chip crew" title="${esc(CREW[k].role+' — '+CREW[k].text+' Wage €$'+CREW[k].cut+'/payday')}">${icon('person',12)}${esc(CREW[k].name)}</span>`).join('')||'<span class="empty">Nobody has your back.</span>'}</div>
- <div class="sect">HEART</div>${pt?`<div class="chip" style="color:#ff8fb3" title="${esc(pt.perk)}">${icon('heart',12)}${esc(pt.name)} · ${P.partner.bound?'bound':'bond '+P.partner.bond+'/10'} · chapter ${Math.min(P.partner.stage+1,4)}/4</div>`:(P.dating?`<div class="dating">${icon('heart',12)} Seeing ${esc(HEARTS[P.dating].name)} — moves in once you have a home</div>`:`<span class="empty">${P.exes.length?'Alone again.':'Alone.'}</span>`)}
- <div class="sect">DECKS</div><div class="piles">${PILES.map(([k,n])=>`<div class="pile" style="--c:${DECKS[k].c}">${n}<b>${S.decks[k]?S.decks[k].length:DECK_SRC[k]().length}</b></div>`).join('')}</div>`}
+ <div class="sect">HEART</div>${pt?`<div class="chip" data-k="bond" style="color:#ff8fb3" title="${esc(pt.perk)}">${icon('heart',12)}${esc(pt.name)} · ${P.partner.bound?'bound':'bond '+P.partner.bond+'/10'} · chapter ${Math.min(P.partner.stage+1,4)}/4</div>`:(P.dating?`<div class="dating">${icon('heart',12)} Seeing ${esc(HEARTS[P.dating].name)} — moves in once you have a home</div>`:`<span class="empty">${P.exes.length?'Alone again.':'Alone.'}</span>`)}
+ <div class="sect">DECKS</div><div class="piles">${PILES.map(([k,n])=>`<div class="pile" style="--c:${DECKS[k].c}">${n}<b>${S.decks[k]?S.decks[k].length:DECK_SRC[k]().length}</b></div>`).join('')}</div>`;
+ hudDeltas()}
+function hudDeltas(){if(AUTO()||!P)return;const cur={hp:Math.round(P.hp),hum:Math.round(P.hum),e:Math.round(P.e),corp:P.rep.corp,street:P.rep.street,net:P.rep.net,bond:P.partner?P.partner.bond:null};const pv=HUDPREV[P.id];HUDPREV[P.id]=cur;if(!pv)return;
+ for(const k in cur){if(cur[k]==null||pv[k]==null||cur[k]===pv[k])continue;const el=$('#hudBody [data-k="'+k+'"]');if(!el)continue;const d=cur[k]-pv[k];const sp=document.createElement('span');sp.className='delta';sp.style.color=d>0?(k==='hum'?'#7ef9ff':'#39ff88'):'#ff5a7a';sp.textContent=(d>0?'+':'−')+(k==='e'?fmt(Math.abs(d)):Math.abs(d));el.appendChild(sp);el.classList.remove('hflash');void el.offsetWidth;el.classList.add('hflash');setTimeout(()=>sp.remove(),1900)}}
 function renderSide(){
  const others=S.players.filter(p=>p!==P);
  const hum=others.map(p=>`<div class="rv ${p.alive?'':'dead'}" style="--rc:${p.color}"><div class="n"><span>${esc(p.name)}</span><small>${p.alive?(p.finished?'retired':'player'):'dead'}</small></div><div class="s"><span>HP <b>${Math.max(0,Math.round(p.hp))}</b></span><span>Hum <b>${Math.round(p.hum)}</b></span><span><b>${fmt(p.e)}</b></span><span>Turf <b>${turfCount(p.id)}</b></span></div><div class="s">${esc(DIST[CELLS[p.cell].d].name)} · cell ${CELLS[p.cell].i+1}</div></div>`).join('');
@@ -967,88 +1004,240 @@ function buildSpinner(){const cols=['#00f0ff','#ff2bd6','#39ff88','#ffb347','#b9
   s+=`<text x="${(66*Math.cos(am)).toFixed(1)}" y="${(66*Math.sin(am)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Orbitron" font-size="26" fill="${cols[i]}" transform="rotate(${(i+.5)*SEG} ${(66*Math.cos(am)).toFixed(1)} ${(66*Math.sin(am)).toFixed(1)})">${i+1}</text>`}
  s+='<circle r="20" fill="#05060b" stroke="#fff" stroke-width="1.5"/><circle r="6" fill="#ff2bd6"/></g><path d="M0,-92 L-10,-110 L10,-110 Z" fill="#fff" style="filter:drop-shadow(0 0 6px #fff)"/>';
  $('#wheelSvg').innerHTML=s}
-const SKIN_LIST=[['wheel','Neon Wheel','The classic, in neon.'],['revolver','Revolver','Six chambers. One of them is yours.'],['terminal','Hacker Terminal','Hex scrolls until the digits lock.'],['dice','Dice Tower','A chrome tower and a neon die.'],['drop','Data Drop','A packet bounces through the pegs.'],['ticket','Take a Number','NOW SERVING: you.'],['ice','Black ICE Roulette','Six firewall nodes. One stays red.'],['tarot','Street Oracle','A hologram fortune-teller turns a card.'],['stock','Stock Ticker','The last digit of a crashing corp stock.'],['eeg','EEG Spike','Your brainwaves pick the number.'],['drone','Drone Drop','A courier drone picks a landing pad.'],['slot','Pachinko Reel','One reel, six pip faces.'],['coins','Binary Coins','Three holo-coins spell the number in binary.']];
+const SKIN_LIST=[['wheel','Neon Wheel','A carnival wheel on a chrome pole.'],['revolver','Revolver','Six chambers. One of them is yours.'],['terminal','Hacker Terminal','Hex scrolls until the digits lock.'],['dice','Dice Tower','The die drops from the rafters and clatters down.'],['drop','Data Drop','A packet bounces through a full pachinko board.'],['ticket','Take a Number','NOW SERVING: you.'],['ice','Black ICE Roulette','A firewall stack. One layer stays red.'],['tarot','Street Oracle','A hologram fortune-teller turns a card.'],['stock','Stock Ticker','The closing digit of a crashing corp stock.'],['eeg','EEG Spike','Six brainwave channels; the tallest spike wins.'],['drone','Drone Drop','A courier drone picks a landing pad.'],['slot','Pachinko Reel','Pull the lever. One reel, six faces.'],['coins','Binary Coins','Three holo-coins spell the number in binary.']];
 let SKIN='wheel';try{SKIN=localStorage.getItem('neonlife_skin')||'wheel'}catch(e){}
+if(!SKIN_LIST.some(x=>x[0]===SKIN))SKIN='wheel';
 const PIPS={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
-const DICEROT={1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[-90,0],5:[90,0]};
-let rvRot=0,dieRX=0,dieRY=0;
-const SKINS={
- wheel:{build(el){el.innerHTML='<svg class="sk" id="wheelSvg" viewBox="-104 -112 208 216"></svg>';buildSpinner()},
-  async roll(v,dur){const c=(v-1)*SEG+SEG/2;const want=((-c)%360+360)%360;let delta=want-((spinRot%360)+360)%360;if(delta<0)delta+=360;spinRot+=360*5+delta+(rnd()*20-10);
-   const w=$('#wheel');w.style.transitionDuration=dur+'s';w.style.transform=`rotate(${spinRot}deg)`;
-   const k=dur/2.8;let t=0;for(let i=0;i<34;i++){t+=(18+i*i*.12)*k;setTimeout(()=>SFX.tick(),t)}await sleep(dur*1000+100)}},
- revolver:{build(el){let ch='';for(let i=0;i<6;i++){const a=i*60*Math.PI/180,x=(31*Math.sin(a)).toFixed(1),y=(-31*Math.cos(a)).toFixed(1),fx=(31*Math.sin(a+Math.PI/6)*1.25).toFixed(1),fy=(-31*Math.cos(a+Math.PI/6)*1.25).toFixed(1);
-   ch+=`<g class="chamber" data-n="${i+1}"><circle cx="${x}" cy="${y}" r="11" fill="#05060b" stroke="#aab3cc" stroke-width="1.5"/><text x="${x}" y="${(+y+4).toFixed(1)}" text-anchor="middle" font-family="Orbitron" font-size="11" fill="#ff2bd6">${i+1}</text></g><ellipse cx="${fx}" cy="${fy}" rx="3" ry="7" transform="rotate(${i*60+30} ${fx} ${fy})" fill="#0b0d14"/>`}
-   el.innerHTML=`<svg class="sk" viewBox="-60 -62 120 120"><defs><filter id="rvglow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="rvg" cx="40%" cy="35%"><stop offset="0" stop-color="#5a6380"/><stop offset="1" stop-color="#1a1e2c"/></radialGradient></defs>
-   <circle r="49" fill="url(#rvg)" stroke="#00f0ff" stroke-opacity=".5" stroke-width="1.5"/><g id="cyl" style="transform:rotate(${rvRot}deg)">${ch}<circle r="7" fill="#2a3048" stroke="#aab3cc"/></g>
-   <path d="M-7,-61 L7,-61 L3,-48 L-3,-48Z" fill="#ffd23d" filter="url(#rvglow)"/><circle class="flash" cx="0" cy="-31" r="16" fill="#ffd23d" style="transform-box:fill-box;transform-origin:center"/></svg>`},
-  async roll(v,dur){const el=$('#roller');el.querySelectorAll('.chamber').forEach(c=>c.classList.remove('fire'));
-   const want=((-(v-1)*60)%360+360)%360;let delta=want-((rvRot%360)+360)%360;if(delta<0)delta+=360;rvRot+=360*3+delta;
-   const cyl=$('#cyl');cyl.style.transitionDuration=(dur*.8)+'s';cyl.style.transform=`rotate(${rvRot}deg)`;
-   const n=18+Math.round(delta/60);let t=0;for(let i=0;i<n;i++){t+=(dur*800/n)*(.3+1.4*i/n);setTimeout(()=>SFX.t(2200,.015,'square',.03),t)}
-   await sleep(dur*800+120);SFX.t(140,.05,'square',.06);await sleep(140);
-   const c=el.querySelector(`.chamber[data-n="${v}"]`);if(c)c.classList.add('fire');const f=el.querySelector('.flash');f.classList.remove('go');void f.getBBox();f.classList.add('go');SFX.n(.25,.12,900);SFX.t(90,.25,'sawtooth',.06,40);await sleep(220)}},
- terminal:{build(el){el.innerHTML=`<div class="sk term"><div class="ln">&gt; rng.exe --d6</div><div class="ln" id="tmj">&gt; seeding entropy</div><div class="big" id="tmb">0x0-</div><div class="rb"></div></div>`},
-  async roll(v,dur){const b=$('#tmb'),j=$('#tmj');b.classList.remove('lock');const end=performance.now()+dur*1000;let gap=40;
-   while(performance.now()<end){b.textContent='0x0'+R(1,6);j.textContent='> '+Array.from({length:4},()=>Math.floor(rnd()*65536).toString(16).padStart(4,'0')).join(' ');SFX.t(1800+rnd()*900,.012,'square',.018);await sleep(gap);gap=Math.min(240,gap*1.09)}
-   b.textContent='0x0'+v;b.classList.add('lock');j.textContent='> LOCKED · move '+v;SFX.t(880,.08,'square',.04);SFX.t(1320,.12,'square',.04,null,.08)}},
- dice:{build(el){const face=n=>`<div class="f f${n}">${Array.from({length:9},(_,k)=>PIPS[n].includes(k+1)?'<i></i>':'<span></span>').join('')}</div>`;
-   el.innerHTML=`<div class="sk dice"><svg viewBox="0 0 112 112"><path d="M26,4 h60 l-6,30 h-48z" fill="#141826" stroke="#00f0ff" stroke-opacity=".6"/><path d="M30,34 L18,104 h76 l-12,-70" fill="none" stroke="#00f0ff" stroke-opacity=".25" stroke-dasharray="3 4"/><rect x="12" y="102" width="88" height="6" rx="3" fill="#00f0ff" opacity=".5"/></svg><div class="cube" id="cube" style="transform:rotateX(${dieRX}deg) rotateY(${dieRY}deg)">${[1,2,3,4,5,6].map(face).join('')}</div></div>`},
-  async roll(v,dur){const cb=$('#cube');const[fx,fy]=DICEROT[v];dieRX=fx+720*(1+Math.floor(rnd()*2));dieRY=fy+360*(1+Math.floor(rnd()*2));
-   cb.style.transition='none';cb.style.transform=`translateY(-56px) rotateX(${R(0,360)}deg) rotateY(${R(0,360)}deg)`;void cb.offsetWidth;
-   cb.style.transition=`transform ${dur}s cubic-bezier(.35,1.25,.5,1)`;cb.style.transform=`translateY(0) rotateX(${dieRX}deg) rotateY(${dieRY}deg)`;
-   for(let k=0;k<5;k++)setTimeout(()=>SFX.t(300+rnd()*200,.04,'triangle',.05),dur*1000*(.35+k*.13));await sleep(dur*1000+80)}},
- drop:{build(el){let pg='';for(let r=0;r<6;r++)for(let c=0;c<7;c++){const x=10+c*16+(r%2?8:0);if(x>106)continue;pg+=`<circle cx="${x}" cy="${18+r*12}" r="2" fill="#7ef9ff" opacity=".7"/>`}
-   let sl='';for(let k=0;k<6;k++)sl+=`<rect class="sl" data-n="${k+1}" x="${2+k*18.3}" y="92" width="16.3" height="18" rx="2" fill="#0b0f1c" stroke="#ff2bd6" stroke-opacity=".6"/><text x="${10+k*18.3}" y="105" text-anchor="middle" font-family="Orbitron" font-size="9" fill="#ff2bd6">${k+1}</text>`;
-   el.innerHTML=`<svg class="sk" viewBox="0 0 112 112"><rect width="112" height="112" rx="8" fill="#070a14" stroke="#00f0ff" stroke-opacity=".35"/>${pg}${sl}<circle id="ball" cx="56" cy="6" r="4.2" fill="#39ff88" style="filter:drop-shadow(0 0 4px #39ff88)"/></svg>`},
-  async roll(v,dur){const el=$('#roller');el.querySelectorAll('.sl').forEach(r=>r.setAttribute('fill','#0b0f1c'));const ball=$('#ball');const tx=10+(v-1)*18.3;
-   const pts=[[56,6]];for(let r=0;r<6;r++){const x=clamp(56+(tx-56)*(r+1)/6+(rnd()*14-7)*(1-(r+1)/7),5,107);pts.push([x,14+r*12])}pts.push([tx,98]);
-   const seg=dur*1000/(pts.length-1);for(let k=1;k<pts.length;k++){const[a,b]=[pts[k-1],pts[k]];const t0=performance.now();
-    await new Promise(res=>{const st=()=>{const u=Math.min(1,(performance.now()-t0)/seg);const x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u-Math.sin(u*Math.PI)*4;ball.setAttribute('cx',x.toFixed(1));ball.setAttribute('cy',y.toFixed(1));u<1?requestAnimationFrame(st):res()};st()});
-    SFX.t(1200+k*90,.02,'triangle',.03)}
-   const sl=el.querySelector(`.sl[data-n="${v}"]`);if(sl)sl.setAttribute('fill','#ff2bd6');SFX.t(660,.1,'square',.04)}},
- ticket:{build(el){el.innerHTML=`<div class="sk tkt"><div class="lbl">NOW SERVING</div><div class="led" id="tkl">--</div><div class="slot"></div><div class="paper" id="tkp"><span>SAINT AGNES · QUEUE</span><b>No. --</b></div></div>`},
-  async roll(v,dur){const l=$('#tkl'),p=$('#tkp');p.classList.remove('out');const end=performance.now()+dur*750;let gap=50;
-   while(performance.now()<end){l.textContent=String(R(1,6)).padStart(2,'0');SFX.t(500,.02,'square',.025);await sleep(gap);gap=Math.min(220,gap*1.12)}
-   l.textContent=String(v).padStart(2,'0');SFX.t(1046,.15,'sine',.05);SFX.t(784,.2,'sine',.05,null,.15);
-   p.innerHTML=`<span>SAINT AGNES · QUEUE</span><b>No. 0${v}</b><span>MOVE ${v}</span>`;await sleep(60);p.classList.add('out');SFX.n(.3,.04,2500);await sleep(dur*250+200)}}
-};
+const EZ={o:u=>1-Math.pow(1-u,3),i:u=>u*u,io:u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,back:u=>{const c=1.7;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)}};
+function tween(ms,fn){return new Promise(res=>{const t0=performance.now();const st=()=>{const u=Math.min(1,(performance.now()-t0)/ms);fn(u);u<1?requestAnimationFrame(st):res()};st()})}
 async function cycleSteps(dur,step){const end=performance.now()+dur*1000;let gap=45,i=0;while(performance.now()<end){step(i++);await sleep(gap);gap=Math.min(260,gap*1.1)}}
-const SV=(inner,bg=true)=>`<svg class="sk" viewBox="0 0 112 112">${bg?'<rect width="112" height="112" rx="8" fill="#070a14" stroke="#00f0ff" stroke-opacity=".3"/>':''}${inner}</svg>`;
-Object.assign(SKINS,{
- ice:{build(el){let g='';for(let k=0;k<6;k++){const a=(k*60-90)*Math.PI/180,x=56+36*Math.cos(a),y=56+36*Math.sin(a);g+=`<line x1="56" y1="56" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1d2a45"/><g class="nd" data-n="${k+1}"><polygon points="${[0,1,2,3,4,5].map(q=>{const b=(q*60)*Math.PI/180;return (x+12*Math.cos(b)).toFixed(1)+','+(y+12*Math.sin(b)).toFixed(1)}).join(' ')}" fill="#0b1426" stroke="#00f0ff" stroke-width="1.5"/><text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="middle" font-family="Orbitron" font-size="10" fill="#7ef9ff">${k+1}</text></g>`}
-   el.innerHTML=SV(g+'<circle cx="56" cy="56" r="9" fill="#14182a" stroke="#ff2bd6"/><text x="56" y="60" text-anchor="middle" font-size="10" fill="#ff2bd6" font-family="Orbitron">⌁</text>')},
-  async roll(v,dur){const nd=[...$('#roller').querySelectorAll('.nd polygon')];const paint=(n,c,f)=>nd.forEach((p,k)=>{p.setAttribute('stroke',k+1===n?c:'#00f0ff');p.setAttribute('fill',k+1===n?f:'#0b1426')});
-   await cycleSteps(dur,i=>{paint(i%6+1,'#ffd23d','#3a3010');SFX.t(900+(i%6)*80,.02,'square',.02)});paint(v,'#ff2050','#4a0814');SFX.t(110,.3,'sawtooth',.06,60)}},
- tarot:{build(el){let g='';for(let k=0;k<6;k++){const x=8+(k%3)*33,y=10+Math.floor(k/3)*48;g+=`<g class="tc" data-k="${k}"><rect x="${x}" y="${y}" width="29" height="42" rx="4" fill="#160a24" stroke="#b967ff" stroke-width="1.4"/><path d="M${x+14.5},${y+12} l6,9 -6,9 -6,-9z" fill="none" stroke="#b967ff" stroke-opacity=".7"/><text class="tn" x="${x+14.5}" y="${y+27}" text-anchor="middle" font-family="Orbitron" font-size="15" fill="#ffe9a8" opacity="0"></text></g>`}el.innerHTML=SV(g)},
-  async roll(v,dur){const cs=[...$('#roller').querySelectorAll('.tc')];cs.forEach(c=>{c.querySelector('rect').setAttribute('fill','#160a24');c.querySelector('path').setAttribute('opacity',1);c.querySelector('.tn').setAttribute('opacity',0)});
-   let last=0;await cycleSteps(dur,()=>{last=R(0,5);cs.forEach((c,k)=>c.querySelector('rect').setAttribute('stroke',k===last?'#ffe9a8':'#b967ff'));SFX.t(700,.02,'triangle',.025)});
-   const c=cs[last];c.querySelector('rect').setAttribute('fill','#2a1640');c.querySelector('path').setAttribute('opacity',0);const t=c.querySelector('.tn');t.textContent=v;t.setAttribute('opacity',1);SFX.n(.3,.05,4000);SFX.t(1318,.25,'sine',.04)}},
- stock:{build(el){el.innerHTML=SV(`<text x="8" y="16" font-family="Orbitron" font-size="9" fill="#ff7a8a">KYS ▼</text><text id="stp" x="104" y="16" text-anchor="end" font-family="Share Tech Mono" font-size="12" fill="#fff">48.30</text><polyline id="stl" points="" fill="none" stroke="#ff3050" stroke-width="1.6"/><text id="std" x="56" y="104" text-anchor="middle" font-family="Share Tech Mono" font-size="10" fill="#6b7592">last digit = roll</text>`)},
-  async roll(v,dur){const pl=$('#stl'),tp=$('#stp');let y=40,pts=[];await cycleSteps(dur,i=>{y=clamp(y+R(-6,8),24,90);pts.push([4+(pts.length%26)*4,y]);if(pts.length>26)pts=pts.slice(-26).map((p,k)=>[4+k*4,p[1]]);pl.setAttribute('points',pts.map(p=>p.join(',')).join(' '));tp.textContent=`${R(30,49)}.${R(10,99)}`;SFX.t(500+rnd()*300,.015,'square',.015)});
-   tp.innerHTML=`${R(30,49)}.${R(1,9)}<tspan fill="#39ff88" font-size="15">${v}</tspan>`;$('#std').textContent=`closing digit: ${v}`;SFX.t(880,.1,'square',.04)}},
- eeg:{build(el){let g='';for(let k=0;k<6;k++)g+=`<rect class="eb" data-n="${k+1}" x="${10+k*16}" y="80" width="12" height="10" rx="2" fill="#00f0ff"/><text x="${16+k*16}" y="104" text-anchor="middle" font-family="Orbitron" font-size="9" fill="#7ef9ff">${k+1}</text>`;el.innerHTML=SV('<text x="8" y="16" font-family="Orbitron" font-size="8" fill="#7ef9ff">EEG · α/β</text><line x1="6" y1="90" x2="106" y2="90" stroke="#1d2a45"/>'+g)},
-  async roll(v,dur){const bs=[...$('#roller').querySelectorAll('.eb')];const set=(hs,hi)=>bs.forEach((b,k)=>{const h=hs[k];b.setAttribute('y',90-h);b.setAttribute('height',h);b.setAttribute('fill',k+1===hi?'#ff2bd6':'#00f0ff')});
-   await cycleSteps(dur,()=>{set(bs.map(()=>R(6,64)),0);SFX.t(200+rnd()*600,.02,'sine',.03)});const hs=bs.map((_,k)=>k+1===v?72:R(10,48));set(hs,v);SFX.t(1046,.18,'sine',.05)}},
- drone:{build(el){let g='';for(let k=0;k<6;k++){const x=10+(k%3)*33,y=34+Math.floor(k/3)*36;g+=`<rect class="pd" data-n="${k+1}" x="${x}" y="${y}" width="27" height="30" rx="4" fill="#0b0f1c" stroke="#39ff88" stroke-opacity=".6"/><text x="${x+13.5}" y="${y+19}" text-anchor="middle" font-family="Orbitron" font-size="11" fill="#39ff88" opacity=".7">${k+1}</text>`}
-   el.innerHTML=SV(g+`<g id="drn" style="transition:transform .16s ease-out;transform:translate(56px,16px)"><line x1="-9" y1="0" x2="9" y2="0" stroke="#fff"/><circle cx="-9" cy="0" r="3.5" fill="none" stroke="#7ef9ff"/><circle cx="9" cy="0" r="3.5" fill="none" stroke="#7ef9ff"/><rect x="-4" y="-2.5" width="8" height="5" fill="#ff2bd6"/><rect id="crate" x="-3.5" y="3" width="7" height="6" fill="#ffd23d"/></g>`)},
-  async roll(v,dur){const d=$('#drn'),cr=$('#crate');const pc=n=>[23.5+((n-1)%3)*33,49+Math.floor((n-1)/3)*36];$('#roller').querySelectorAll('.pd').forEach(p=>p.setAttribute('fill','#0b0f1c'));cr.setAttribute('y',3);
-   await cycleSteps(dur,()=>{const[x,y]=pc(R(1,6));d.style.transform=`translate(${x}px,${y-14}px)`;SFX.t(180+rnd()*60,.05,'sawtooth',.015)});const[x,y]=pc(v);d.style.transform=`translate(${x}px,${y-14}px)`;await sleep(180);cr.setAttribute('y',11);
-   const p=$('#roller').querySelector(`.pd[data-n="${v}"]`);if(p)p.setAttribute('fill','#0f3a22');SFX.t(140,.12,'square',.05)}},
- slot:{build(el){const face=n=>`<div style="height:70px;display:grid;place-items:center"><div style="width:52px;height:52px;border-radius:8px;background:#0b0f1c;border:2px solid #ffd23d;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5px;box-sizing:border-box">${Array.from({length:9},(_,k)=>PIPS[n].includes(k+1)?'<i style="width:8px;height:8px;border-radius:50%;background:#ffd23d;place-self:center;box-shadow:0 0 6px #ffd23d"></i>':'<span></span>').join('')}</div></div>`;
-   let strip='';for(let r=0;r<6;r++)for(let n=1;n<=6;n++)strip+=face(n);
-   el.innerHTML=`<div class="sk" style="background:#0b0d14;border:2px solid #ffd23d;border-radius:10px;overflow:hidden;box-shadow:0 0 14px rgba(255,210,61,.3)"><div style="position:absolute;left:0;right:0;top:20px;height:70px;overflow:hidden;background:#05060b"><div id="reel" style="transition:transform 2s cubic-bezier(.15,.8,.25,1)">${strip}</div></div><div style="position:absolute;left:0;right:0;top:20px;height:70px;box-shadow:inset 0 14px 14px -8px #000,inset 0 -14px 14px -8px #000;pointer-events:none"></div><div style="position:absolute;top:4px;width:100%;text-align:center;font:8px Orbitron;letter-spacing:.2em;color:#ffd23d">PACHINKO</div></div>`},
-  async roll(v,dur){const rl=$('#reel');rl.style.transition='none';rl.style.transform='translateY(0)';void rl.offsetWidth;rl.style.transition=`transform ${dur}s cubic-bezier(.15,.8,.25,1)`;rl.style.transform=`translateY(-${(4*6+v-1)*70}px)`;
-   const n=22;let t=0;for(let i=0;i<n;i++){t+=dur*1000/n*(.3+1.4*i/n);setTimeout(()=>SFX.t(1500,.015,'square',.02),t)}await sleep(dur*1000+80);SFX.cash()}},
- coins:{build(el){el.innerHTML=`<div class="sk" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;perspective:300px">${[0,1,2].map(k=>`<div style="display:none"></div>`).join('')}<div style="display:flex;gap:6px">${[0,1,2].map(k=>`<div class="coin" id="cn${k}" style="width:30px;height:30px;border-radius:50%;border:2px solid #ffd23d;display:grid;place-items:center;font:bold 14px 'Share Tech Mono';color:#ffd23d;background:radial-gradient(circle at 35% 30%,#3a3010,#0b0d14);box-shadow:0 0 10px rgba(255,210,61,.4);transition:transform .6s">?</div>`).join('')}</div><div id="cnr" style="font:12px 'Share Tech Mono';color:#7ef9ff">--- = ?</div></div>`},
-  async roll(v,dur){const bits=v.toString(2).padStart(3,'0');const cs=[0,1,2].map(k=>$('#cn'+k));$('#cnr').textContent='flipping…';
-   for(let k=0;k<3;k++){const c=cs[k];const st=performance.now(),len=dur*1000/3;await new Promise(res=>{const f=()=>{const u=(performance.now()-st)/len;c.style.transform=`rotateY(${u*1080}deg) translateY(${-Math.sin(Math.min(1,u)*Math.PI)*10}px)`;c.textContent=Math.floor(u*12)%2?'1':'0';u<1?requestAnimationFrame(f):res()};f()});c.style.transform='none';c.textContent=bits[k];SFX.t(1200,.05,'triangle',.04)}
-   $('#cnr').innerHTML=`${bits} = <b style="color:#fff">${v}</b>`}}
-});
-function buildRoller(){const el=$('#roller');if(el)(SKINS[SKIN]||SKINS.wheel).build(el)}
+const Q=q=>$('#roller').querySelector(q),QA=q=>[...$('#roller').querySelectorAll(q)];
+const DEFS=`<defs>
+<linearGradient id="gMetal" x1="0" x2="1"><stop offset="0" stop-color="#151926"/><stop offset=".3" stop-color="#5d6682"/><stop offset=".5" stop-color="#b4bdd6"/><stop offset=".7" stop-color="#4e5672"/><stop offset="1" stop-color="#11141f"/></linearGradient>
+<linearGradient id="gMetalV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3bd"/><stop offset=".25" stop-color="#3e4660"/><stop offset=".7" stop-color="#1a1e2c"/><stop offset="1" stop-color="#4a5370"/></linearGradient>
+<radialGradient id="gSteel" cx="36%" cy="30%" r="80%"><stop offset="0" stop-color="#c3cbe0"/><stop offset=".35" stop-color="#5a6380"/><stop offset="1" stop-color="#0d1019"/></radialGradient>
+<radialGradient id="gBall" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#c9d2e8"/><stop offset="1" stop-color="#2c3247"/></radialGradient>
+<radialGradient id="gBrass" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#d9a640"/><stop offset="1" stop-color="#5a3c0a"/></radialGradient>
+<radialGradient id="gRed" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffb3be"/><stop offset=".35" stop-color="#ff2050"/><stop offset="1" stop-color="#5a0014"/></radialGradient>
+<radialGradient id="gGold" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#e8b84a"/><stop offset="1" stop-color="#6b4810"/></radialGradient>
+<linearGradient id="gDie" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7ae6"/><stop offset=".5" stop-color="#c2189c"/><stop offset="1" stop-color="#4a0640"/></linearGradient>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".3" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#171c2e"/><stop offset="1" stop-color="#06080e"/></linearGradient>
+<linearGradient id="gFelt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3326"/><stop offset="1" stop-color="#03130d"/></linearGradient>
+<linearGradient id="gCurtain" x1="0" x2="1"><stop offset="0" stop-color="#2a0838"/><stop offset=".25" stop-color="#5a1677"/><stop offset=".5" stop-color="#2a0838"/><stop offset=".75" stop-color="#5a1677"/><stop offset="1" stop-color="#2a0838"/></linearGradient>
+<linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00f0ff" stop-opacity=".05"/><stop offset="1" stop-color="#00f0ff" stop-opacity=".35"/></linearGradient>
+<linearGradient id="gCard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a1258"/><stop offset="1" stop-color="#12041e"/></linearGradient>
+<linearGradient id="gIvory" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf4df"/><stop offset="1" stop-color="#d9ccaa"/></linearGradient>
+<radialGradient id="gVig" cx="50%" cy="50%" r="70%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+<radialGradient id="gShade" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+<filter id="fGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="fGlow2" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="fShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity=".75"/></filter>
+<pattern id="pScan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1.2" fill="#000" opacity=".35"/></pattern>
+<pattern id="pBrush" width="200" height="2" patternUnits="userSpaceOnUse"><rect width="200" height=".7" fill="#fff" opacity=".05"/></pattern>
+<pattern id="pCheck" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="6" fill="#000" opacity=".35"/></pattern>
+</defs>`;
+const SVG=inner=>`<svg class="sk" viewBox="0 0 200 360" preserveAspectRatio="xMidYMid meet">${DEFS}${inner}</svg>`;
+const f1=n=>(+n).toFixed(1);
+const pipsSVG=(n,s,cx,cy,col)=>{const g=s/3.4,r=s*.09;return PIPS[n].map(k=>{const c=(k-1)%3-1,rw=Math.floor((k-1)/3)-1;return `<circle cx="${f1(cx+c*g)}" cy="${f1(cy+rw*g)}" r="${f1(r)}" fill="${col}"/>`}).join('')};
+const SEG7={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcfgd'};
+function segDigit(id,x,y,w,h){const t=7,r=[['a',x+6,y,w-12,t],['g',x+6,y+h/2-t/2,w-12,t],['d',x+6,y+h-t,w-12,t],['f',x,y+6,t,h/2-9],['b',x+w-t,y+6,t,h/2-9],['e',x,y+h/2+3,t,h/2-9],['c',x+w-t,y+h/2+3,t,h/2-9]];
+ return r.map(([k,a,b,c,d])=>`<rect class="sg ${id}${k}" x="${a}" y="${b}" width="${c}" height="${d}" rx="3" fill="#2a0a10"/>`).join('')}
+function setSeg(id,n){for(const k of 'abcdefg'){const el=Q('.'+id+k);if(!el)continue;const on=n!=null&&SEG7[n].includes(k);el.setAttribute('fill',on?'#ff2a48':'#2a0a10');el.setAttribute('filter',on?'url(#fGlow)':'')}}
+let rvRot=0,wheelRot=0;
+const WCOL=['#00f0ff','#ff2bd6','#39ff88','#ffb347','#b967ff','#ff3b6b'];
+const SKINS={
+ /* ---------- carnival wheel on a pole ---------- */
+ wheel:{build(el){const cx=100,cy=118,R=84;let seg='',pegs='',nums='';
+   for(let i=0;i<6;i++){const a0=(i*60-90)*Math.PI/180,a1=((i+1)*60-90)*Math.PI/180,am=((i+.5)*60-90)*Math.PI/180;
+    seg+=`<path d="M${cx},${cy} L${f1(cx+R*Math.cos(a0))},${f1(cy+R*Math.sin(a0))} A${R},${R} 0 0 1 ${f1(cx+R*Math.cos(a1))},${f1(cy+R*Math.sin(a1))} Z" fill="${hexA(WCOL[i],.32)}" stroke="${WCOL[i]}" stroke-width="1.5"/>`;
+    nums+=`<text x="${f1(cx+56*Math.cos(am))}" y="${f1(cy+56*Math.sin(am))}" text-anchor="middle" dominant-baseline="central" font-family="Orbitron" font-weight="700" font-size="30" fill="${WCOL[i]}" filter="url(#fGlow)" transform="rotate(${(i+.5)*60} ${f1(cx+56*Math.cos(am))} ${f1(cy+56*Math.sin(am))})">${i+1}</text>`;
+    pegs+=`<circle cx="${f1(cx+(R+1)*Math.cos(a0))}" cy="${f1(cy+(R+1)*Math.sin(a0))}" r="4" fill="url(#gSteel)" stroke="#05060b"/>`}
+   el.innerHTML=SVG(`<rect x="91" y="190" width="18" height="128" fill="url(#gMetal)"/><rect x="91" y="190" width="18" height="128" fill="url(#pBrush)"/>
+   <path d="M40,322 h120 l14,30 h-148z" fill="url(#gPanel)" stroke="#2a3553"/><rect x="58" y="330" width="84" height="14" rx="7" fill="none" stroke="#ff2bd6" stroke-width="2" filter="url(#fGlow)" class="flick"/><text x="100" y="341" text-anchor="middle" font-family="Orbitron" font-size="10" fill="#ff7ae6" letter-spacing="3">SPIN</text>
+   <circle cx="${cx}" cy="${cy}" r="${R+10}" fill="#05060b" filter="url(#fShadow)"/><circle cx="${cx}" cy="${cy}" r="${R+7}" fill="none" stroke="url(#gMetal)" stroke-width="9"/>
+   <g id="wh" style="transform-box:view-box;transform-origin:${cx}px ${cy}px;transform:rotate(${wheelRot}deg);transition:transform 2.8s cubic-bezier(.12,.7,.08,1)">${seg}${nums}<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#gShade)"/>${pegs}</g>
+   <circle cx="${cx}" cy="${cy}" r="20" fill="url(#gSteel)" stroke="#05060b" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="6" fill="#ff2bd6" filter="url(#fGlow)"/>
+   <ellipse cx="80" cy="76" rx="46" ry="20" fill="url(#gGlass)" transform="rotate(-25 80 76)"/>
+   <g id="flap" style="transform-box:view-box;transform-origin:100px 20px"><path d="M93,14 h14 l-4,26 l-3,6 l-3,-6z" fill="url(#gRed)" stroke="#3a0010" filter="url(#fShadow)"/><circle cx="100" cy="18" r="4" fill="url(#gSteel)"/></g>`)},
+  async roll(v,dur){const ix=oddsOf('wheel').v.indexOf(v);const c=(ix<0?v-1:ix)*60+30;const want=((-c)%360+360)%360;let d=want-((wheelRot%360)+360)%360;if(d<0)d+=360;wheelRot+=360*5+d+(rnd()*24-12);
+   const w=Q('#wh'),fl=Q('#flap');w.style.transitionDuration=dur+'s';w.style.transform=`rotate(${wheelRot}deg)`;
+   const n=34;let t=0;for(let i=0;i<n;i++){t+=(18+i*i*.12)*dur/2.8;setTimeout(()=>{SFX.tick();if(fl){fl.style.transform='rotate(-14deg)';setTimeout(()=>fl.style.transform='',50)}},t)}await sleep(dur*1000+120)}},
+ /* ---------- revolver: barrel up, brass cylinder, hammer ---------- */
+ revolver:{build(el){const cx=100,cy=130;let ch='';
+   for(let i=0;i<6;i++){const a=(i*60)*Math.PI/180,x=cx+42*Math.sin(a),y=cy-42*Math.cos(a),fa=a+Math.PI/6,fx=cx+60*Math.sin(fa),fy=cy-60*Math.cos(fa);
+    ch+=`<ellipse cx="${f1(fx)}" cy="${f1(fy)}" rx="5" ry="12" transform="rotate(${i*60+30} ${f1(fx)} ${f1(fy)})" fill="#0a0c14" opacity=".85"/>
+    <g class="chm" data-n="${i+1}"><circle cx="${f1(x)}" cy="${f1(y)}" r="18" fill="#05060b" stroke="#6c7590" stroke-width="1.5"/><circle cx="${f1(x)}" cy="${f1(y)}" r="14" fill="url(#gBrass)"/><circle class="pri" cx="${f1(x)}" cy="${f1(y)}" r="5" fill="url(#gSteel)" stroke="#5a3c0a"/>
+    <text x="${f1(x)}" y="${f1(y+11)}" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="8" fill="#4a3008">${i+1}</text></g>`}
+   el.innerHTML=SVG(`<rect x="86" y="0" width="28" height="60" fill="url(#gMetal)"/><rect x="86" y="0" width="28" height="60" fill="url(#pBrush)"/><rect x="95" y="0" width="10" height="6" fill="#05060b"/>
+   <path d="M38,${cy-44} q-8,44 0,88 h124 q8,-44 0,-88z" fill="url(#gMetal)" stroke="#0a0c14"/>
+   <g id="cyl" style="transform-box:view-box;transform-origin:${cx}px ${cy}px;transform:rotate(${rvRot}deg)"><circle cx="${cx}" cy="${cy}" r="74" fill="url(#gSteel)" stroke="#05060b" stroke-width="2"/>${ch}<circle cx="${cx}" cy="${cy}" r="11" fill="url(#gSteel)" stroke="#05060b"/><circle cx="${cx}" cy="${cy}" r="3" fill="#05060b"/></g>
+   <ellipse cx="76" cy="92" rx="40" ry="16" fill="url(#gGlass)" transform="rotate(-30 76 92)"/>
+   <path d="M60,206 h80 l6,18 h-92z" fill="url(#gMetalV)" stroke="#0a0c14"/>
+   <g id="ham" style="transform-box:view-box;transform-origin:112px 220px"><path d="M104,214 l10,-2 l20,22 l-6,6 z" fill="url(#gMetal)" stroke="#0a0c14"/></g>
+   <path d="M68,224 q-6,40 4,80 q4,30 -6,52 h64 q-14,-30 -6,-62 q8,-40 0,-70z" fill="#1d1420" stroke="#0a0c14"/><path d="M68,224 q-6,40 4,80 q4,30 -6,52 h64 q-14,-30 -6,-62 q8,-40 0,-70z" fill="url(#pCheck)"/>
+   <path d="M86,236 q-4,50 2,108" stroke="#00f0ff" stroke-width="2" fill="none" filter="url(#fGlow)" class="flick"/>
+   <path d="M110,226 q22,4 22,26 q0,18 -16,22" fill="none" stroke="url(#gMetal)" stroke-width="5"/><path d="M112,236 q6,8 0,18" stroke="#8892ad" stroke-width="3" fill="none"/>
+   <g id="flash" opacity="0"><polygon points="100,-6 108,14 128,8 112,22 122,40 100,28 78,40 88,22 72,8 92,14" fill="#ffd23d" filter="url(#fGlow2)"/><circle cx="100" cy="16" r="8" fill="#fff"/></g>`)},
+  async roll(v,dur){QA('.pri').forEach(p=>{p.setAttribute('fill','url(#gSteel)');p.removeAttribute('filter')});const ham=Q('#ham'),cyl=Q('#cyl');
+   await tween(180,u=>ham.style.transform=`rotate(${-28*u}deg)`);SFX.t(1600,.03,'square',.04);
+   const want=((-(v-1)*60)%360+360)%360;let d=want-((rvRot%360)+360)%360;if(d<0)d+=360;const from=rvRot;rvRot+=360*3+d;
+   let lastC=Math.floor(from/60);await tween(dur*800,u=>{const r=from+(rvRot-from)*EZ.o(u);cyl.style.transform=`rotate(${r}deg)`;const c=Math.floor(r/60);if(c!==lastC){lastC=c;SFX.t(2400,.012,'square',.03)}});
+   await sleep(160);await tween(60,u=>ham.style.transform=`rotate(${-28+28*u}deg)`);
+   const f=Q('#flash');f.setAttribute('opacity',1);SFX.n(.3,.14,800);SFX.t(80,.3,'sawtooth',.07,30);const pr=Q(`.chm[data-n="${v}"] .pri`);if(pr){pr.setAttribute('fill','url(#gRed)');pr.setAttribute('filter','url(#fGlow)')}
+   await tween(350,u=>f.setAttribute('opacity',1-u))}},
+ /* ---------- CRT terminal + keyboard + EXEC ---------- */
+ terminal:{build(el){let keys='';for(let r=0;r<3;r++)for(let c=0;c<10;c++)keys+=`<rect x="${18+c*12.5+(r%2)*4}" y="${252+r*13}" width="10" height="10" rx="2" fill="url(#gMetalV)" stroke="#05060b"/>`;
+   el.innerHTML=SVG(`<rect x="6" y="8" width="188" height="206" rx="16" fill="url(#gPanel)" stroke="#2a3553" stroke-width="2" filter="url(#fShadow)"/><rect x="6" y="8" width="188" height="206" rx="16" fill="url(#pBrush)"/>
+   <rect x="18" y="20" width="164" height="164" rx="18" fill="#021208" stroke="#0b2a18" stroke-width="3"/>
+   <g font-family="Share Tech Mono" fill="#39ff88"><text x="30" y="42" font-size="10" opacity=".75">&gt; rng.exe --d6</text><text id="tl1" x="30" y="56" font-size="10" opacity=".6">&gt; awaiting EXEC</text><text id="tl2" x="30" y="70" font-size="10" opacity=".45">&gt; entropy: --</text>
+   <text id="tmb" x="100" y="138" text-anchor="middle" font-size="52" filter="url(#fGlow)">0x0-</text><text id="tl3" x="30" y="170" font-size="10" opacity=".7">&gt; _</text></g>
+   <rect x="18" y="20" width="164" height="164" rx="18" fill="url(#pScan)"/><rect x="18" y="20" width="164" height="164" rx="18" fill="url(#gVig)"/><path d="M28,28 q60,-6 120,6 q-70,10 -120,34z" fill="url(#gGlass)"/>
+   <circle cx="174" cy="200" r="3" fill="#39ff88" filter="url(#fGlow)" class="blink"/><path d="M78,214 h44 l10,22 h-64z" fill="url(#gMetalV)"/>
+   <rect x="10" y="244" width="180" height="52" rx="8" fill="url(#gPanel)" stroke="#2a3553"/>${keys}
+   <rect x="10" y="302" width="180" height="50" rx="8" fill="url(#gPanel)" stroke="#2a3553"/><text x="26" y="331" font-family="Orbitron" font-size="9" fill="#6b7592" letter-spacing="2">EXECUTE</text>
+   <g id="exec"><circle cx="150" cy="327" r="19" fill="#3a0010"/><circle cx="150" cy="324" r="17" fill="url(#gRed)" filter="url(#fGlow)"/><ellipse cx="144" cy="317" rx="7" ry="4" fill="#fff" opacity=".45"/></g>`)},
+  async roll(v,dur){const b=Q('#tmb'),l1=Q('#tl1'),l2=Q('#tl2'),l3=Q('#tl3'),ex=Q('#exec');ex.setAttribute('transform','translate(0,3)');setTimeout(()=>ex.removeAttribute('transform'),160);b.setAttribute('fill','#39ff88');
+   const hx=()=>Math.floor(rnd()*65536).toString(16).padStart(4,'0');await cycleSteps(dur,()=>{b.textContent='0x0'+pick(oddsOf('terminal').v);l1.textContent='> '+hx()+' '+hx()+' '+hx();l2.textContent='> entropy: '+(rnd()*100).toFixed(2)+'%';l3.textContent='> '+hx()+hx();SFX.t(1800+rnd()*900,.012,'square',.018)});
+   b.textContent='0x0'+v;b.setAttribute('fill','#d8ffe8');l1.textContent='> LOCKED';l2.textContent='> result: '+v;l3.textContent='> move '+v+' _';SFX.t(880,.08,'square',.04);SFX.t(1320,.12,'square',.04,null,.08)}},
+ /* ---------- dice tower: the die falls from above ---------- */
+ dice:{build(el){const baffle=(x1,y1,x2,y2)=>`<path d="M${x1},${y1} L${x2},${y2} l0,7 L${x1},${y1+7}z" fill="url(#gMetal)" stroke="#0a0c14"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#00f0ff" stroke-opacity=".6"/>`;
+   el.innerHTML=SVG(`<path d="M22,6 h156 l-22,40 h-112z" fill="url(#gMetalV)" stroke="#0a0c14"/><path d="M22,6 h156 l-22,40 h-112z" fill="url(#pBrush)"/>
+   <rect x="38" y="40" width="124" height="240" fill="#070912"/>
+   ${baffle(44,96,132,124)}${baffle(156,164,70,194)}${baffle(44,228,124,252)}
+   <rect x="30" y="40" width="12" height="244" fill="url(#gMetal)"/><rect x="158" y="40" width="12" height="244" fill="url(#gMetal)"/>
+   <rect x="36" y="40" width="2" height="244" fill="#00f0ff" opacity=".5" filter="url(#fGlow)"/><rect x="162" y="40" width="2" height="244" fill="#ff2bd6" opacity=".5" filter="url(#fGlow)"/>
+   <path d="M12,286 h176 v52 q0,14 -14,14 h-148 q-14,0 -14,-14z" fill="url(#gMetalV)" stroke="#0a0c14"/><rect x="20" y="292" width="160" height="50" rx="8" fill="url(#gFelt)"/>
+   <rect x="20" y="342" width="160" height="3" fill="#39ff88" opacity=".5" filter="url(#fGlow)"/>
+   <g id="die" style="transform-box:view-box" transform="translate(100,-60)"><g id="dieR"><rect x="-19" y="-19" width="38" height="38" rx="8" fill="url(#gDie)" stroke="#ffb3f0" stroke-width="1.5" filter="url(#fShadow)"/><g id="pips">${pipsSVG(5,38,0,0,'#fff')}</g><path d="M-14,-15 h18 q-10,4 -16,14z" fill="#fff" opacity=".35"/></g></g>
+   <rect x="42" y="40" width="116" height="240" fill="url(#gGlass)" opacity=".7"/>`)},
+  async roll(v,dur){const die=Q('#die'),rot=Q('#dieR'),pp=Q('#pips');const T=dur*1000;let ang=0;
+   const path=[[100,-60],[88,88],[128,114],[132,150],[80,186],[72,214],[112,242],[104,300],[118,316],[126,317]];const legs=[.16,.11,.08,.13,.07,.11,.09,.13,.12];
+   for(let k=1;k<path.length;k++){const[a,b]=[path[k-1],path[k]],fall=b[1]>a[1]+20;const dA=R(60,160)*(rnd()<.5?-1:1);
+    await tween(T*legs[k-1],u=>{const e=fall?EZ.i(u):EZ.o(u);die.setAttribute('transform',`translate(${f1(a[0]+(b[0]-a[0])*u)},${f1(a[1]+(b[1]-a[1])*e)})`);rot.setAttribute('transform',`rotate(${f1(ang+dA*u)})`)});ang+=dA;
+    pp.innerHTML=pipsSVG(k===path.length-1?v:R(1,6),38,0,0,'#fff');SFX.t(260+rnd()*240,.05,'triangle',.06);SFX.n(.05,.04,2500)}
+   const a0=ang;await tween(220,u=>rot.setAttribute('transform',`rotate(${f1(a0+(Math.round(a0/90)*90-a0)*EZ.o(u))})`))}},
+ /* ---------- tall pachinko board ---------- */
+ drop:{build(el){let pg='';for(let r=0;r<11;r++)for(let c=0;c<9;c++){const x=22+c*20+(r%2?10:0);if(x>182)continue;const y=52+r*20;pg+=`<circle cx="${x}" cy="${y}" r="3" fill="url(#gBrass)"/>`}
+   let bins='';for(let k=0;k<6;k++){const x=14+k*29;bins+=`<rect class="bin" data-n="${k+1}" x="${x}" y="284" width="27" height="58" rx="3" fill="#0b0f1c" stroke="#ff2bd6" stroke-opacity=".5"/><text x="${x+13.5}" y="330" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="16" fill="#ff7ae6">${k+1}</text>`}
+   el.innerHTML=SVG(`<rect x="4" y="4" width="192" height="352" rx="18" fill="url(#gMetal)"/><rect x="10" y="10" width="180" height="340" rx="14" fill="url(#gPanel)"/>
+   <path d="M14,40 q86,-36 172,0" fill="none" stroke="#00f0ff" stroke-width="2" filter="url(#fGlow)" class="flick"/><text x="100" y="32" text-anchor="middle" font-family="Orbitron" font-size="9" fill="#7ef9ff" letter-spacing="3">DATA DROP</text>
+   ${pg}${bins}<rect x="10" y="276" width="180" height="3" fill="url(#gMetal)"/>
+   <circle id="ball" cx="100" cy="30" r="6.5" fill="url(#gBall)" filter="url(#fGlow)"/>
+   <path d="M14,14 h70 q-40,60 -70,140z" fill="url(#gGlass)"/>`)},
+  async roll(v,dur){QA('.bin').forEach(b=>b.setAttribute('fill','#0b0f1c'));const ball=Q('#ball');const tx=27.5+(v-1)*29;const pts=[[100,30]];
+   for(let r=0;r<11;r++){const p=(r+1)/12;pts.push([clamp(100+(tx-100)*p+(rnd()*22-11)*(1-p),18,182),44+r*20])}pts.push([tx,300]);pts.push([tx,318]);
+   const seg=dur*1000/(pts.length-1);for(let k=1;k<pts.length;k++){const[a,b]=[pts[k-1],pts[k]];await tween(seg,u=>{ball.setAttribute('cx',f1(a[0]+(b[0]-a[0])*u));ball.setAttribute('cy',f1(a[1]+(b[1]-a[1])*EZ.i(u)-Math.sin(u*Math.PI)*5))});SFX.t(900+k*70,.02,'triangle',.03)}
+   const b=Q(`.bin[data-n="${v}"]`);if(b){b.setAttribute('fill','#5a0a48');b.setAttribute('filter','url(#fGlow)')}SFX.t(660,.12,'square',.04)}},
+ /* ---------- take-a-number kiosk ---------- */
+ ticket:{build(el){el.innerHTML=SVG(`<rect x="22" y="8" width="156" height="344" rx="16" fill="url(#gMetal)" filter="url(#fShadow)"/><rect x="22" y="8" width="156" height="344" rx="16" fill="url(#pBrush)"/>
+   <rect x="34" y="22" width="132" height="30" rx="6" fill="#120408" stroke="#3a0a14"/><text x="100" y="42" text-anchor="middle" font-family="Orbitron" font-size="11" fill="#ff3050" letter-spacing="3" filter="url(#fGlow)">NOW SERVING</text>
+   <rect x="34" y="60" width="132" height="104" rx="8" fill="#0d0306" stroke="#3a0a14" stroke-width="2"/>${segDigit('dA',54,74,40,76)}${segDigit('dB',106,74,40,76)}<rect x="34" y="60" width="132" height="104" rx="8" fill="url(#gGlass)"/>
+   <text x="100" y="186" text-anchor="middle" font-family="Orbitron" font-size="7.5" fill="#1a1e2c" letter-spacing="2">SAINT AGNES CLINIC · QUEUE</text>
+   <circle cx="100" cy="214" r="16" fill="#0a2a14"/><circle cx="100" cy="212" r="14" fill="#39ff88" opacity=".85" filter="url(#fGlow)"/><text x="100" y="216" text-anchor="middle" font-family="Orbitron" font-size="7" fill="#052010">TAKE</text>
+   <rect x="46" y="246" width="108" height="8" rx="3" fill="#05060b" stroke="url(#gMetal)"/>
+   <clipPath id="tkc"><rect x="40" y="252" width="120" height="100"/></clipPath><g clip-path="url(#tkc)"><g id="paper" transform="translate(0,-90)"><rect x="54" y="252" width="92" height="84" fill="url(#gIvory)"/>
+   <text x="100" y="270" text-anchor="middle" font-family="Share Tech Mono" font-size="8" fill="#555">SAINT AGNES · QUEUE</text><text id="pnum" x="100" y="300" text-anchor="middle" font-family="Share Tech Mono" font-size="26" font-weight="700" fill="#111">No.--</text>
+   <g fill="#222">${Array.from({length:22},(_,k)=>`<rect x="${62+k*3.5}" y="310" width="${k%3?1.2:2.2}" height="14"/>`).join('')}</g>${Array.from({length:14},(_,k)=>`<circle cx="${58+k*6.4}" cy="336" r="1.3" fill="#999"/>`).join('')}</g></g>`)},
+  async roll(v,dur){const p=Q('#paper');p.setAttribute('transform','translate(0,-90)');await cycleSteps(dur*.72,()=>{setSeg('dA',0);setSeg('dB',pick(oddsOf('ticket').v));SFX.t(500,.02,'square',.025)});
+   setSeg('dA',0);setSeg('dB',v);SFX.t(1046,.15,'sine',.05);SFX.t(784,.2,'sine',.05,null,.15);Q('#pnum').textContent='No.0'+v;SFX.n(.5,.03,3000);
+   await tween(dur*280+260,u=>p.setAttribute('transform',`translate(0,${f1(-90+90*EZ.back(u))})`))}},
+ /* ---------- black ICE firewall stack ---------- */
+ ice:{build(el){let g='',tr='';for(let k=0;k<6;k++){const y=40+k*54;const hp=[0,1,2,3,4,5].map(q=>{const b=(q*60+30)*Math.PI/180;return f1(100+24*Math.cos(b))+','+f1(y+24*Math.sin(b))}).join(' ');
+    g+=`<g class="nd" data-n="${k+1}"><polygon points="${hp}" fill="#0b1426" stroke="#00f0ff" stroke-width="2"/><text x="100" y="${y+6}" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="17" fill="#7ef9ff">${k+1}</text>
+    <text x="40" y="${y+4}" text-anchor="middle" font-family="Share Tech Mono" font-size="9" fill="#3d5878">L${k+1}</text><text x="160" y="${y+4}" text-anchor="middle" font-family="Share Tech Mono" font-size="8" fill="#3d5878" class="st">ICE-${(k+1)*137%999}</text></g>`;
+    tr+=`<path d="M${k%2?0:200},${y} h${k%2?60:-60} v${k%2?14:-14}" fill="none" stroke="#12304a"/>`}
+   el.innerHTML=SVG(`<rect x="4" y="4" width="192" height="352" rx="14" fill="url(#gPanel)" stroke="#12304a"/>${tr}<line x1="100" y1="40" x2="100" y2="310" stroke="#00f0ff" stroke-opacity=".3" stroke-width="3" stroke-dasharray="4 6" class="flow"/>${g}
+   <text id="ist" x="100" y="350" text-anchor="middle" font-family="Share Tech Mono" font-size="10" fill="#7ef9ff">FIREWALL IDLE</text>`)},
+  async roll(v,dur){const nd=QA('.nd');const paint=(n,c,f)=>nd.forEach((g,k)=>{const p=g.querySelector('polygon');p.setAttribute('stroke',k+1===n?c:'#00f0ff');p.setAttribute('fill',k+1===n?f:'#0b1426');p.setAttribute('filter',k+1===n?'url(#fGlow)':'')});const st=Q('#ist');
+   let i=0,dir=1;await cycleSteps(dur,()=>{i+=dir;if(i>6){i=5;dir=-1}if(i<1){i=2;dir=1}paint(i,'#ffd23d','#3a3010');st.textContent='SCANNING LAYER '+i;SFX.t(700+i*90,.02,'square',.02)});
+   paint(v,'#ff2050','#4a0814');st.textContent='BLACK ICE · LAYER '+v;st.setAttribute('fill','#ff6b84');SFX.t(110,.35,'sawtooth',.06,60)}},
+ /* ---------- street oracle booth ---------- */
+ tarot:{build(el){let cards='';for(let k=0;k<6;k++){const x=14+(k%3)*60,y=196+Math.floor(k/3)*80;
+    cards+=`<g class="tc" data-k="${k}" style="transform-box:fill-box;transform-origin:center"><rect x="${x}" y="${y}" width="52" height="74" rx="5" fill="url(#gCard)" stroke="#e8b84a" stroke-width="1.5"/><rect x="${x+4}" y="${y+4}" width="44" height="66" rx="3" fill="none" stroke="#e8b84a" stroke-opacity=".5"/>
+    <g class="bk"><path d="M${x+26},${y+22} q12,15 0,30 q-12,-15 0,-30z" fill="none" stroke="#e8b84a" stroke-opacity=".8"/><circle cx="${x+26}" cy="${y+37}" r="4" fill="#e8b84a" opacity=".8"/><circle cx="${x+12}" cy="${y+14}" r="1.2" fill="#fff"/><circle cx="${x+40}" cy="${y+60}" r="1.2" fill="#fff"/></g>
+    <g class="fr" opacity="0"><rect x="${x}" y="${y}" width="52" height="74" rx="5" fill="url(#gIvory)" stroke="#e8b84a" stroke-width="1.5"/><text class="tn" x="${x+26}" y="${y+40}" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="26" fill="#3a1258"></text><text class="tt" x="${x+26}" y="${y+62}" text-anchor="middle" font-family="Orbitron" font-size="5.5" fill="#5a1677"></text></g></g>`}
+   el.innerHTML=SVG(`<path d="M6,180 v-120 q94,-70 188,0 v120z" fill="url(#gCurtain)" stroke="#e8b84a" stroke-opacity=".6"/><path d="M30,180 v-104 q70,-50 140,0 v104z" fill="#08030e"/>
+   <polygon points="100,128 66,172 134,172" fill="url(#gCone)"/><ellipse cx="100" cy="174" rx="22" ry="5" fill="url(#gMetal)"/>
+   <g class="holo" opacity=".9"><ellipse cx="100" cy="98" rx="22" ry="28" fill="none" stroke="#00f0ff" stroke-width="1.5" filter="url(#fGlow)"/><path d="M88,92 q4,-4 8,0 M104,92 q4,-4 8,0" stroke="#00f0ff" fill="none"/><path id="mouth" d="M92,112 q8,4 16,0" stroke="#00f0ff" fill="none"/><path d="M78,98 q-6,-30 22,-34 q28,4 22,34" fill="none" stroke="#00f0ff" stroke-opacity=".5"/></g>
+   <rect x="70" y="66" width="60" height="70" fill="url(#pScan)"/><text x="100" y="190" text-anchor="middle" font-family="Orbitron" font-size="7" fill="#e8b84a" letter-spacing="3">THE STREET ORACLE</text>${cards}`)},
+  async roll(v,dur){const cs=QA('.tc');cs.forEach(c=>{c.querySelector('.fr').setAttribute('opacity',0);c.querySelector('.bk').setAttribute('opacity',1);c.querySelector('rect').setAttribute('stroke','#e8b84a');c.style.transform=''});const mouth=Q('#mouth');
+   let last=0;await cycleSteps(dur*.8,i=>{last=R(0,5);cs.forEach((c,k)=>c.querySelector('rect').setAttribute('stroke',k===last?'#fff':'#e8b84a'));mouth.setAttribute('d',i%2?'M92,112 q8,8 16,0':'M92,112 q8,2 16,0');SFX.t(700,.02,'triangle',.025)});
+   const c=cs[last],names=['THE GLITCH','THE DAEMON','THE TOWER','THE CHROME','THE GHOST','THE NULL'];
+   await tween(160,u=>c.style.transform=`scaleX(${1-u})`);c.querySelector('.bk').setAttribute('opacity',0);c.querySelector('.fr').setAttribute('opacity',1);c.querySelector('.tn').textContent=v;c.querySelector('.tt').textContent=names[Math.max(0,oddsOf('tarot').v.indexOf(v))];
+   SFX.n(.3,.05,4000);await tween(200,u=>c.style.transform=`scaleX(${u})`);SFX.t(1318,.25,'sine',.04);mouth.setAttribute('d','M92,112 q8,6 16,0')}},
+ /* ---------- trading terminal ---------- */
+ stock:{build(el){let grid='';for(let k=0;k<6;k++)grid+=`<line x1="14" x2="186" y1="${70+k*34}" y2="${70+k*34}" stroke="#141c30"/>`;
+   el.innerHTML=SVG(`<rect x="4" y="4" width="192" height="300" rx="12" fill="url(#gPanel)" stroke="#2a3553" stroke-width="2"/>
+   <text x="16" y="28" font-family="Orbitron" font-size="11" fill="#ff7a8a">KYS ▼</text><text x="16" y="42" font-family="Share Tech Mono" font-size="8" fill="#6b7592">KESSLER-YAMA HOLDINGS</text>
+   <text id="stp" x="186" y="38" text-anchor="end" font-family="Share Tech Mono" font-size="20" fill="#fff">48.30</text>${grid}<g id="cdl"></g>
+   <rect x="10" y="260" width="180" height="20" fill="#0a0d18"/><clipPath id="tkr"><rect x="10" y="260" width="180" height="20"/></clipPath><g clip-path="url(#tkr)"><text id="tape" x="10" y="274" font-family="Share Tech Mono" font-size="10" fill="#ffd23d" xml:space="preserve">HLV 22.10 ▲  ARS 91.02 ▼  LTC 3.33 ▲  ORB 140.5 ▼  KYS 48.30 ▼  NMD 7.77 ▲  HLV 22.10 ▲  ARS 91.02 ▼</text></g>
+   <rect x="10" y="286" width="180" height="12" fill="#0a0d18"/><text id="std" x="100" y="295" text-anchor="middle" font-family="Share Tech Mono" font-size="8" fill="#6b7592">LAST DIGIT = YOUR ROLL</text>
+   <rect x="4" y="4" width="192" height="300" rx="12" fill="url(#gGlass)"/><path d="M80,304 h40 l10,22 h-60z" fill="url(#gMetalV)"/><rect x="30" y="326" width="140" height="26" rx="6" fill="url(#gMetalV)"/>`)},
+  async roll(v,dur){const cd=Q('#cdl'),tp=Q('#stp'),tape=Q('#tape');let price=R(40,60)+rnd(),cs=[];let off=0;
+   const draw=()=>{const mx=Math.max(...cs.map(c=>c.h)),mn=Math.min(...cs.map(c=>c.l));const Y=p=>240-(p-mn)/(mx-mn||1)*160;cd.innerHTML=cs.map((c,k)=>{const x=18+k*9.5,up=c.c>=c.o,col=up?'#39ff88':'#ff3050';return `<line x1="${x+3}" x2="${x+3}" y1="${f1(Y(c.h))}" y2="${f1(Y(c.l))}" stroke="${col}"/><rect x="${x}" y="${f1(Math.min(Y(c.o),Y(c.c)))}" width="6" height="${f1(Math.max(1.5,Math.abs(Y(c.o)-Y(c.c))))}" fill="${col}"/>`}).join('')};
+   for(let k=0;k<17;k++){const o=price,c=o+(rnd()-.55)*2;cs.push({o,c,h:Math.max(o,c)+rnd(),l:Math.min(o,c)-rnd()});price=c}draw();
+   await cycleSteps(dur,()=>{const o=price,c=o+(rnd()-.58)*2.4;cs.push({o,c,h:Math.max(o,c)+rnd()*1.2,l:Math.min(o,c)-rnd()*1.2});price=c;if(cs.length>18)cs.shift();draw();tp.textContent=price.toFixed(2);off-=6;tape.setAttribute('x',10+off%300);SFX.t(500+rnd()*300,.015,'square',.015)});
+   const whole=Math.floor(price),tenth=R(0,9);tp.innerHTML=`${whole}.${tenth}<tspan fill="#39ff88" font-size="26" filter="url(#fGlow)">${v}</tspan>`;Q('#std').textContent=`CLOSE ${whole}.${tenth}${v} · ROLL ${v}`;Q('#std').setAttribute('fill','#39ff88');SFX.t(880,.1,'square',.04)}},
+ /* ---------- six-channel EEG monitor ---------- */
+ eeg:{build(el){let lanes='';for(let k=0;k<6;k++){const y=56+k*44;lanes+=`<line x1="40" x2="186" y1="${y}" y2="${y}" stroke="#10283a"/><text x="14" y="${y+4}" font-family="Share Tech Mono" font-size="10" fill="#3d7896">CH${k+1}</text><polyline class="wv" data-n="${k+1}" points="" fill="none" stroke="#00f0ff" stroke-width="1.6" filter="url(#fGlow)"/>`}
+   el.innerHTML=SVG(`<rect x="4" y="4" width="192" height="352" rx="14" fill="url(#gMetal)"/><rect x="10" y="10" width="180" height="310" rx="10" fill="#020a10" stroke="#0b2a3a"/>
+   <text x="18" y="28" font-family="Orbitron" font-size="9" fill="#7ef9ff" letter-spacing="2">NEURAL MONITOR</text><text x="182" y="28" text-anchor="end" font-family="Share Tech Mono" font-size="9" fill="#ff6b84" class="blink">♥ 112</text>
+   ${lanes}<rect x="10" y="10" width="180" height="310" rx="10" fill="url(#pScan)"/><rect x="10" y="10" width="180" height="310" rx="10" fill="url(#gGlass)"/>
+   <text id="eet" x="100" y="342" text-anchor="middle" font-family="Share Tech Mono" font-size="11" fill="#111">AWAITING SIGNAL</text>`)},
+  async roll(v,dur){const wv=QA('.wv');const wave=(k,amp,spike)=>{const y=56+k*44;let p=[];for(let i=0;i<=36;i++){const x=40+i*4.06;let dy=Math.sin(i*.8+rnd()*2)*amp*rnd();if(spike&&i>=16&&i<=20)dy=[-10,-38,30,-12,4][i-16];p.push(f1(x)+','+f1(y+dy))}return p.join(' ')};
+   await cycleSteps(dur,()=>{wv.forEach((w,k)=>{w.setAttribute('points',wave(k,4+rnd()*12,rnd()<.15));w.setAttribute('stroke','#00f0ff')});SFX.t(200+rnd()*500,.02,'sine',.03)});
+   wv.forEach((w,k)=>{w.setAttribute('points',wave(k,k+1===v?3:2.5,k+1===v));w.setAttribute('stroke',k+1===v?'#ff2bd6':'#1d5a70')});Q('#eet').textContent='PEAK · CH'+v;SFX.t(1046,.18,'sine',.05)}},
+ /* ---------- drone descends a city shaft ---------- */
+ drone:{build(el){let win='';for(let y=12;y<250;y+=16)for(const x of [6,18,30,164,176,188-12])if(rnd()<.6)win+=`<rect x="${x}" y="${y}" width="8" height="9" fill="#ffcf8a" opacity="${f1(.2+rnd()*.5)}"/>`;
+   let pads='';for(let k=0;k<6;k++){const x=40+(k%3)*60,y=284+Math.floor(k/3)*38;pads+=`<g class="pd" data-n="${k+1}"><ellipse cx="${x}" cy="${y}" rx="24" ry="14" fill="#0b0f1c" stroke="#39ff88" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="13" fill="#39ff88">${k+1}</text></g>`}
+   el.innerHTML=SVG(`<rect width="200" height="360" fill="#05070d"/><rect x="0" y="0" width="44" height="264" fill="#0c101c"/><rect x="156" y="0" width="44" height="264" fill="#0c101c"/>${win}
+   <rect x="44" y="0" width="112" height="264" fill="url(#gCone)" opacity=".25"/><rect x="2" y="90" width="6" height="40" fill="#ff2bd6" filter="url(#fGlow)" class="flick"/><rect x="192" y="160" width="6" height="34" fill="#00f0ff" filter="url(#fGlow)" class="flick"/>
+   <path d="M0,262 h200 v98 h-200z" fill="url(#gPanel)" stroke="#2a3553"/>${pads}
+   <g id="drn" transform="translate(100,-30)"><rect id="pkg" x="-7" y="6" width="14" height="11" rx="1" fill="#e8b84a" stroke="#6b4810"/><line x1="-22" y1="-6" x2="22" y2="6" stroke="url(#gMetal)" stroke-width="3"/><line x1="-22" y1="6" x2="22" y2="-6" stroke="url(#gMetal)" stroke-width="3"/>
+   ${[[-22,-6],[22,6],[-22,6],[22,-6]].map(([x,y])=>`<ellipse class="rot" cx="${x}" cy="${y}" rx="10" ry="2.4" fill="#7ef9ff" opacity=".5"/>`).join('')}<rect x="-9" y="-6" width="18" height="12" rx="4" fill="url(#gSteel)" stroke="#05060b"/><circle cx="-6" cy="0" r="1.6" fill="#ff3050" class="blink"/><circle cx="6" cy="0" r="1.6" fill="#39ff88" class="blink"/></g>`)},
+  async roll(v,dur){QA('.pd ellipse').forEach(e=>{e.setAttribute('fill','#0b0f1c');e.removeAttribute('filter')});const d=Q('#drn'),pkg=Q('#pkg');pkg.setAttribute('y',6);
+   const pc=n=>[40+((n-1)%3)*60,284+Math.floor((n-1)/3)*38];const stops=[[100,-30]];for(let k=0;k<4;k++)stops.push([R(56,144),40+k*50]);const[tx,ty]=pc(v);stops.push([tx,ty-40]);stops.push([tx,ty-14]);
+   const seg=dur*1000/(stops.length-1);const hum=setInterval(()=>SFX.t(160+rnd()*40,.05,'sawtooth',.012),90);
+   for(let k=1;k<stops.length;k++){const[a,b]=[stops[k-1],stops[k]];await tween(seg,u=>{const e=EZ.io(u);d.setAttribute('transform',`translate(${f1(a[0]+(b[0]-a[0])*e)},${f1(a[1]+(b[1]-a[1])*e)}) rotate(${f1((b[0]-a[0])*.08*Math.sin(u*Math.PI))})`)})}
+   clearInterval(hum);await tween(220,u=>pkg.setAttribute('y',f1(6+8*u)));const p=Q(`.pd[data-n="${v}"] ellipse`);if(p){p.setAttribute('fill','#0f3a22');p.setAttribute('filter','url(#fGlow)')}SFX.t(140,.12,'square',.05)}},
+ /* ---------- slot cabinet with lever ---------- */
+ slot:{build(el){const FC=oddsOf('slot').v;const face=(n,y)=>`<g transform="translate(100,${y})"><rect x="-34" y="-34" width="68" height="68" rx="10" fill="${n===9?'url(#gGold)':'#f3ead0'}" stroke="#c9b78a"/>${n===9?'<text y="16" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="46" fill="#7a1010">9</text>':pipsSVG(n,68,0,0,'#c0102c')}</g>`;
+   let strip='';for(let r=0;r<6;r++)FC.forEach((n,i)=>strip+=face(n,150+((r*6+i)*84)));
+   el.innerHTML=SVG(`<path d="M18,60 q0,-52 82,-52 q82,0 82,52 v292 h-164z" fill="url(#gMetalV)" stroke="#0a0c14"/><path d="M26,62 q0,-44 74,-44 q74,0 74,44z" fill="#2a0620"/>
+   ${Array.from({length:11},(_,k)=>{const a=Math.PI*(k/10);return `<circle class="${k%2?'blink':'flick'}" cx="${f1(100-64*Math.cos(a))}" cy="${f1(58-40*Math.sin(a))}" r="3" fill="#ffd23d" filter="url(#fGlow)"/>`}).join('')}
+   <text x="100" y="52" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="14" fill="#ffd23d" filter="url(#fGlow)" letter-spacing="2">PACHINKO</text>
+   <rect x="46" y="98" width="108" height="104" rx="10" fill="#05060b" stroke="url(#gMetal)" stroke-width="5"/><clipPath id="rc"><rect x="50" y="102" width="100" height="96" rx="8"/></clipPath>
+   <g clip-path="url(#rc)"><g id="reel">${strip}</g><rect x="50" y="102" width="100" height="22" fill="#000" opacity=".5"/><rect x="50" y="176" width="100" height="22" fill="#000" opacity=".5"/></g>
+   <line x1="44" x2="156" y1="150" y2="150" stroke="#ff2050" stroke-width="1.5" opacity=".7"/><rect x="50" y="102" width="100" height="96" rx="8" fill="url(#gGlass)"/>
+   <g id="lever" style="transform-box:view-box;transform-origin:186px 176px"><rect x="183" y="96" width="6" height="80" rx="3" fill="url(#gMetal)"/><circle cx="186" cy="94" r="10" fill="url(#gRed)" filter="url(#fGlow)"/></g><rect x="176" y="168" width="14" height="18" rx="3" fill="url(#gMetal)"/>
+   <rect x="34" y="226" width="132" height="26" rx="6" fill="#120818"/>${[0,1,2].map(k=>`<circle cx="${70+k*30}" cy="239" r="8" fill="${['#ff2bd6','#00f0ff','#39ff88'][k]}" opacity=".8" filter="url(#fGlow)"/>`).join('')}
+   <path d="M34,296 h132 l-8,40 h-116z" fill="#05060b" stroke="url(#gMetal)" stroke-width="3"/>${Array.from({length:7},(_,k)=>`<ellipse cx="${60+k*13}" cy="${322-(k%2)*4}" rx="7" ry="3" fill="url(#gGold)"/>`).join('')}`)},
+  async roll(v,dur){const rl=Q('#reel'),lv=Q('#lever');await tween(220,u=>lv.style.transform=`rotate(${f1(EZ.o(u)*-0)}deg) scaleY(${f1(1-.55*u)})`);SFX.t(200,.08,'square',.04);setTimeout(()=>tween(260,u=>lv.style.transform=`scaleY(${f1(.45+.55*u)})`),200);
+   const end=-((4*6+Math.max(0,oddsOf('slot').v.indexOf(v)))*84);let last=0;await tween(dur*1000,u=>{const y=end*EZ.back(u);rl.setAttribute('transform',`translate(0,${f1(y)})`);const c=Math.floor(-y/84);if(c!==last){last=c;SFX.t(1500,.015,'square',.02)}});SFX.cash()}},
+ /* ---------- three binary coins ---------- */
+ coins:{build(el){el.innerHTML=SVG(`<rect x="4" y="4" width="192" height="352" rx="14" fill="url(#gPanel)" stroke="#2a3553"/><rect x="18" y="20" width="164" height="70" rx="8" fill="#020a10" stroke="#0b2a3a"/>
+   <text x="100" y="44" text-anchor="middle" font-family="Orbitron" font-size="9" fill="#7ef9ff" letter-spacing="2">BINARY READOUT</text><text id="cnr" x="100" y="76" text-anchor="middle" font-family="Share Tech Mono" font-size="22" fill="#7ef9ff" filter="url(#fGlow)">--- = ?</text>
+   <path d="M14,286 h172 v52 q0,12 -12,12 h-148 q-12,0 -12,-12z" fill="url(#gFelt)" stroke="url(#gMetal)" stroke-width="3"/>
+   ${[0,1,2].map(k=>`<g id="cn${k}" transform="translate(${50+k*50},-40)"><g class="cf"><circle r="22" fill="url(#gGold)" stroke="#6b4810" stroke-width="2"/><circle r="16" fill="none" stroke="#6b4810" stroke-opacity=".6"/><text class="cb" y="8" text-anchor="middle" font-family="Share Tech Mono" font-weight="700" font-size="22" fill="#5a3c0a">?</text></g></g>`).join('')}
+   <text x="100" y="120" text-anchor="middle" font-family="Share Tech Mono" font-size="9" fill="#6b7592">heads = 1 · tails = 0</text>`)},
+  async roll(v,dur){const bits=v.toString(2).padStart(3,'0');Q('#cnr').textContent='flipping…';for(let k=0;k<3;k++){const g=Q('#cn'+k);g.setAttribute('transform',`translate(${50+k*50},-40)`);g.querySelector('.cb').textContent='?'}
+   for(let k=0;k<3;k++){const g=Q('#cn'+k),cf=g.querySelector('.cf'),tb=g.querySelector('.cb');const x=50+k*50;
+    await tween(dur*1000/3,u=>{const y=-40+(312-(-40))*EZ.i(Math.min(1,u*1.15))-(u>.87?Math.sin((u-.87)/.13*Math.PI)*16:0);g.setAttribute('transform',`translate(${x},${f1(Math.min(312,y))})`);const s=Math.cos(u*Math.PI*9);cf.setAttribute('transform',`scale(${f1(Math.max(.08,Math.abs(s)))},1)`);tb.textContent=s>0?'1':'0'});
+    cf.setAttribute('transform','');tb.textContent=bits[k];SFX.t(1200,.05,'triangle',.05);SFX.n(.06,.04,3000);Q('#cnr').textContent=bits.slice(0,k+1).padEnd(3,'·')+' = ?'}
+   Q('#cnr').textContent=`${bits} = ${v}`}}
+};
+function buildRoller(){const el=$('#roller');if(el)(SKINS[SKIN]||SKINS.wheel).build(el);const o=$('#rollOdds');if(o)o.textContent=oddsOf(SKIN).t.toUpperCase()}
 function setSkin(k){SKIN=k;try{localStorage.setItem('neonlife_skin',k)}catch(e){}buildRoller()}
+
+const ODDS={wheel:{v:[1,2,3,4,5,6],t:'1–6 · fair'},revolver:{v:[1,2,3,4,5,6],t:'1–6 · fair'},dice:{v:[1,2,3,4,5,6],t:'1–6 · fair'},ice:{v:[1,2,3,4,5,6],t:'1–6 · fair'},
+ drop:{v:[1,2,3,4,5,6],w:[1,3,6,6,3,1],t:'1–6 · middle numbers likelier (3–4 are 60%)'},terminal:{v:[2,3,4,5,6,7],t:'2–7 · fair (overclocked)'},ticket:{v:[1,2,3,4],t:'1–4 · fair (short queue, slow)'},
+ tarot:{v:[1,2,3,4,6,8],t:'1, 2, 3, 4, 6 or 8 · fair'},stock:{v:[2,3,4,5,6,7,8],t:'2–8 · fair'},eeg:{v:[1,2,3,4,5,6],w:[1,1,2,2,3,3],t:'1–6 · skews high (5–6 are 50%)'},
+ drone:{v:[1,2,3,4,5,6],w:[3,3,2,2,1,1],t:'1–6 · skews low (1–2 are 50%)'},slot:{v:[1,2,3,4,5,9],w:[3,3,3,3,3,1],t:'1–5 · rare 9 jackpot (6%)'},coins:{v:[1,2,3,4,5,6,7],t:'1–7 · fair'}};
+const oddsOf=k=>ODDS[k]||ODDS.wheel;
+function rollValue(){const o=oddsOf(SKIN);if(!o.w)return pick(o.v);let r=rnd()*o.w.reduce((a,b)=>a+b,0);for(let i=0;i<o.v.length;i++){if((r-=o.w[i])<0)return o.v[i]}return o.v[0]}
 const BIG=new Set(['revolver','dice','slot','tarot','drone','ice']);
-async function spin(v=R(1,SPIN_N),dur=2.8){if(AUTO())return v;SFX.init();const big=BIG.has(SKIN)&&dur>=2;
+async function spin(v=rollValue(),dur=2.8){if(AUTO())return v;SFX.init();const big=BIG.has(SKIN)&&dur>=2;
  if(big){document.body.classList.add('bigmode');await sleep(260)}
  try{await (SKINS[SKIN]||SKINS.wheel).roll(v,dur);SFX.land();if(big)await sleep(750)}finally{if(big)document.body.classList.remove('bigmode')}return v}
 /* ===================== movement ===================== */
@@ -1090,7 +1279,7 @@ async function doFate(){
  let f=drawFate();
  if(mod('fateLuck')>0){const g=drawFate(f);if(g)f=await choose({kicker:'FATE',title:'Two futures',body:'You can see two of them. Choose which one happens.',cards:[f,g].map(k=>({html:card('fate',{t:k.t,x:k.x,i:k.i}),value:k})),options:[f,g].map(k=>({label:k.t,value:k}))})}
  if(f.choices){const ch=await choose({kicker:'FATE',cards:[{html:card('fate',{t:f.t,x:f.x,i:f.i})}],options:f.choices.map(c=>({label:c.l,value:c,disabled:c.c&&P.e<c.c}))});
-  const fx=ch.fx();const s=applyFx(fx,f.t.toLowerCase());log(`Fate — ${f.t}: ${ch.l}. ${s}${fx.note?' '+fx.note:''}`,'',P);toast(`${esc(f.t)} · ${s||'no change'}${fx.note?' · '+esc(fx.note):''}`)}
+  const fx=ch.fx();const s=applyFx(fx,f.t.toLowerCase());log(`Fate — ${f.t}: ${ch.l}. ${s}${fx.note?' '+fx.note:''}`,'',P);resultBanner({k:'FATE · '+f.t.toUpperCase(),t:ch.l,x:fx.note||'',sum:s||'Nothing changes.',tone:'#b967ff'});if(fx.move&&P.alive)await movePlayer(fx.move)}
  else{const fx=f.fx();if(fx.e&&!fx.noScale)fx.e=Math.round(fx.e*(1+DIST[CELLS[P.cell].d].col*.25)/100)*100;
   let shown=false;if(fx.e<0&&P.e>0){shown=true;const m=await penaltyHack(-fx.e,'the '+f.t.toLowerCase(),card('fate',{t:f.t,x:f.x+(fx.note?' <em>'+fx.note+'</em>':''),i:f.i}),'FATE');if(!P.alive)return;fx.e*=m}
   const s=applyFx(fx,f.t.toLowerCase());log(`Fate — ${f.t}. ${s}`,'',P);
@@ -1124,7 +1313,7 @@ async function doRipper(free){
  return {kicker:free?'TURNING POINT · RITE OF CHROME':'RIPPERDOC',title:free?'Your first chrome':'Back-room surgery',body:free?'Every kid in Megablock 9 gets a voucher on their eighteenth birthday. One implant, on the house. Most people take it. Humanity at 0 means cyberpsychosis.':`Humanity ${Math.round(P.hum)}/${P.maxHum}. Each implant also lowers your Humanity ceiling. At 0, you’re gone.`,cards:offers.map(k=>({html:card('chrome',{t:CHROME[k].name,x:CHROME[k].text,i:CHROMEI[k]||'chip',foot:`${free?'Free':fmt(chromePrice(k))} · −${chromeHum(k)} Humanity`}),value:k})),options:opts}};
  let k=free?await choose(mk()):await shopChoose('the ripperdoc',mk);;
  if(k==='flesh')k=null;
- if(k){installChrome(k,free?0:chromePrice(k));SFX.lock();if(P.alive&&P.hum<25&&!P.flags.w25){P.flags.w25=1;await notify({kicker:'WARNING',title:'The edges are coming apart',body:'You catch yourself staring at your hands, waiting for them to do something. Humanity below 25. One more bad week and the Quiet Men will come for you.'})}}
+ if(k){const pr=free?0:chromePrice(k),hc=chromeHum(k);installChrome(k,pr);SFX.lock();resultBanner({k:'CHROME',t:CHROME[k].name+' installed',x:CHROME[k].text,sum:[pr?`−${fmt(pr)}`:'',`−${hc} Humanity`,`Humanity ceiling ${P.maxHum}`].filter(Boolean).join(' · '),tone:'#ff3b6b'});if(P.alive&&P.hum<25&&!P.flags.w25){P.flags.w25=1;await notify({kicker:'WARNING',title:'The edges are coming apart',body:'You catch yourself staring at your hands, waiting for them to do something. Humanity below 25. One more bad week and the Quiet Men will come for you.'})}}
  else if(free){P.e+=1000;log('Refused the Rite of Chrome. Sold the voucher.','',P);story('Refused the chrome voucher at eighteen and sold it for rent.')}}
 async function doClinic(){
  while(true){const per=HM*22*D().cost*(1-clamp(mod('clinicDisc'),0,.8));const need=maxHp()-P.hp;const full=Math.round(need*per);const aff=Math.min(need,Math.floor(P.e/per));
@@ -1144,7 +1333,7 @@ async function doBar(){
  const v=await shopChoose('the fixer’s ledger',()=>({kicker:'BAR · THE CONTACT DECK',title:'Faces in the smoke',body:`Crew take wages every payday. ${P.crew.length}/4 hired.`,cards:offers.map(k=>({html:card('crew',{t:CREW[k].name,sub:CREW[k].role,x:CREW[k].text,i:CREWI[CREW[k].role]||'person',foot:`Hire <b>${fmt(price(k))}</b> · wage <b>${fmt(CREW[k].cut)}</b>/payday`}),value:k})),
   options:[...offers.map(k=>({label:`Recruit ${CREW[k].name}`,cta:'Recruit',why:need(price(k)),value:k,disabled:P.e<price(k)})),{label:'Drink alone',cta:'Drink alone · €$60',note:'+3 Humanity',value:'drink',card:{deck:'crew',t:'Drink alone',sub:'the bar',x:'A corner booth, a synthetic whiskey, nobody asking you for anything. Sometimes that’s enough.',i:'glass'}},{label:'Leave',value:0,exit:1}]}));
  if(v==='drink'){P.e=Math.max(0,P.e-60);applyFx({hum:3});return}
- if(v){P.e-=price(v);P.crew.push(v);story(`${CREW[v].name}, ${CREW[v].role.toLowerCase()}, joined the crew.`);SFX.good()}}
+ if(v){P.e-=price(v);P.crew.push(v);story(`${CREW[v].name}, ${CREW[v].role.toLowerCase()}, joined the crew.`);resultBanner({k:'CREW',t:`${CREW[v].name} is in`,x:CREW[v].text,sum:`−${fmt(price(v))} · wage ${fmt(CREW[v].cut)}/payday`,tone:'#ff6ec7',good:true})}}
 async function doHeart(title){
  if(P.partner)return partnerArc();
  if(P.dating&&P.safe>=1)return moveIn();
@@ -1157,9 +1346,9 @@ async function doHeart(title){
  const opts=home?[{label:'Commit — move in together',note:'starts a four-chapter story',value:'commit',cls:'pri'}]:[{label:'Start seeing them',note:'they move in once you have a home',value:'date',cls:'pri'}];
  opts.push({label:'One night',note:'+6 Humanity',value:'fling'},{label:'Walk away',value:0,exit:1});
  const v=await choose({kicker:(title||(inStacks?'FIRST CRUSH':'ENCOUNTER'))+' · THE HEART DECK',body:home?'':`<small style="color:var(--dim)">You’re still in a ${SAFE[P.safe].name.toLowerCase()}. You can start seeing them now — they’ll move in the moment you get a real home.</small>`,cards:[{html:card('heart',{t:h.name,sub:h.who,x:h.text,i:'heart',foot:`<b>Perk:</b> ${h.perk}<br><b>Risk:</b> ${RISKTXT[h.risk]}`})}],options:opts});
- if(v==='commit'){P.partner={id:k,stage:0,bond:5,bound:false};story(`Fell for ${h.name}, ${h.who}. They moved in.`);SFX.good()}
- else if(v==='date'){P.dating=k;story(`Started seeing ${h.name}, ${h.who}.`);SFX.good()}
- else if(v==='fling'){P.flings++;const s=applyFx({hum:6});log(`A night with ${h.name}. ${s}`,'',P)}}
+ if(v==='commit'){P.partner={id:k,stage:0,bond:5,bound:false};story(`Fell for ${h.name}, ${h.who}. They moved in.`);resultBanner({k:'HEART',t:`${h.name} moves in`,x:'Your story together begins — four chapters, if you both make it.',sum:`Perk: ${h.perk} · Bond 5/10`,tone:'#ff4d8d',good:true})}
+ else if(v==='date'){P.dating=k;story(`Started seeing ${h.name}, ${h.who}.`);resultBanner({k:'HEART',t:`Seeing ${h.name}`,x:'They’ll move in the moment you have a real home.',tone:'#ff4d8d',good:true})}
+ else if(v==='fling'){P.flings++;const s=applyFx({hum:6});log(`A night with ${h.name}. ${s}`,'',P);resultBanner({k:'HEART',t:'One night',x:`${h.name} is gone before the rain stops.`,sum:s,tone:'#ff4d8d'})}}
 async function moveIn(){if(!P.dating||P.partner||P.safe<1)return;const h=HEARTS[P.dating];P.partner={id:P.dating,stage:0,bond:6,bound:false};P.dating=null;story(`${h.name} moved in.`);SFX.good();
  await notify({kicker:'HEART',cards:[{html:card('heart',{t:'Moving in',sub:h.name,x:`${esc(h.name)} shows up with two bags and a plant that has survived three evictions. Your story together begins.`,i:'heart',foot:`<b>Perk now active:</b> ${h.perk}`})}]})}
 async function partnerArc(){
@@ -1169,7 +1358,8 @@ async function partnerArc(){
  const ch=await choose({kicker:`${h.name.toUpperCase()} · CHAPTER ${pt.stage+1} OF 4`,title:st.t,body:st.x(h)+`<br><small style="color:var(--dim)">Bond ${pt.bond}/10</small>`,cards:[{html:card('heart',{t:h.name,sub:h.who,x:h.text,i:'heart'})}],options:st.ch().map(c=>({label:c.l,value:c,disabled:c.c&&P.e<c.c}))});
  const s=applyFx(ch.fx,`protecting ${h.name}`);if(!P.alive)return;
  if(ch.promise)P.flags.promised=1;
- pt.bond=clamp(pt.bond+ch.b,0,10);pt.stage++;log(`${h.name}, chapter ${pt.stage}: ${ch.l}. ${s} Bond ${pt.bond}/10.`,'',P);
+ const b0=pt.bond;pt.bond=clamp(pt.bond+ch.b,0,10);pt.stage++;log(`${h.name}, chapter ${pt.stage}: ${ch.l}. ${s} Bond ${pt.bond}/10.`,'',P);
+ resultBanner({k:`${h.name.toUpperCase()} · CHAPTER ${pt.stage} OF 4`,t:pt.bond>b0?'Closer':'Distance',x:ch.r?ch.r(h):'',sum:[`Bond ${b0} → ${pt.bond}/10`,s].filter(Boolean).join(' · '),tone:'#ff4d8d',good:pt.bond>b0});
  const p=h.riskP*(pt.bond<=3?2.2:pt.bond>=8?.4:1)*(ch.risk||1);
  if(rnd()<p)return partnerRisk();
  if(pt.stage>=4&&pt.bond>=7){pt.bound=true;story(`Bound to ${h.name}. Whatever happens now, it happens to both of them.`);SFX.good();
@@ -1216,7 +1406,7 @@ async function doTurf(c){
  const own=S.turf[c.id],d=DIST[c.d];
  if(!own){const pr=()=>Math.round(HM*c.price*D().cost);
   const v=await shopChoose('the zoning registry',()=>{const price=pr();return{kicker:'TURF · '+d.name,cards:[{html:card('turf',{t:`Block ${c.i+1}, ${d.name}`,x:'Nobody holds this corner. Yet. Pay the right people and it answers to you.',i:'flag',foot:`Claim <b>${fmt(price)}</b> · yields <b>${fmt(c.yld)}</b>/payday${S.dominion[d.id]===P.id?' (×2 Dominion)':''}`})}],options:[{label:'Claim it',note:need(price)||fmt(price),value:1,disabled:P.e<price,cls:'pri'},{label:'Pass',value:0,exit:1}]}});const price=pr();
-  if(v){P.e-=price;S.turf[c.id]=P.id;SFX.good();if(turfCount(P.id)===1)story(`Claimed their first turf, in ${d.name}.`);log(`Claimed turf in ${d.name} for ${fmt(price)}.`,'good',P);checkDominionAll();renderBoard()}return}
+  if(v){P.e-=price;S.turf[c.id]=P.id;resultBanner({k:'TURF',t:'The block is yours',x:`Block ${c.i+1}, ${d.name}.`,sum:`−${fmt(price)} · +${fmt(c.yld)}/payday`,tone:'#00f0ff',good:true});if(turfCount(P.id)===1)story(`Claimed their first turf, in ${d.name}.`);log(`Claimed turf in ${d.name} for ${fmt(price)}.`,'good',P);checkDominionAll();renderBoard()}return}
  if(own===P.id){const s=applyFx({e:Math.round(c.yld*1.5*(1+mod('turfPct')+mod('tollPct')))});toast('Your people pay their dues · '+s,'good');log(`Collected tribute on your own turf. ${s}`,'good',P);return}
  const oname=ownerName(own),toll=Math.round(c.yld*2*D().cost),odds=fightOdds();
  const v=await choose({kicker:'TURF · '+d.name,cards:[{html:card('turf',{t:`${oname}’s turf`,x:`This block belongs to ${esc(oname)}. Their people are watching you walk in.`,i:'flag',foot:`Tribute <b>${fmt(toll)}</b> · take it by force <b>${pct(odds)}</b>`})}],options:[{label:'Pay tribute',note:fmt(Math.min(toll,P.e)),value:'pay'},{label:'⌁ Hack their books',note:`works: pay nothing · fails: pay ${fmt(toll*2)}`,value:'hack',cls:'hackb'},{label:'Take it',note:`${pct(odds)} · lose and get hurt`,value:'fight',cls:'pri'}]});
@@ -1243,7 +1433,7 @@ async function doHazard(d){
  log(`${h.t}. ${res} ${s}${extra}`,'bad',P);
  if(P.alive)await notify({kicker:'HAZARD · '+d.name,cards:[{html:card('haz',{t:h.t,x:h.x+(res?' <em>'+res+'</em>':'')+extra,i:'bolt',foot:s||'Unharmed.'})}]})}
 const realtyCost=t=>Math.round(HM*SAFE[t].cost*D().cost*(1-clamp(mod('realtyDisc'),0,.5))/100)*100;
-async function buyHome(t,price,how){P.e-=price;P.safe=t;story(`Moved into a ${SAFE[t].name.toLowerCase()}${how?' '+how:''}.`);SFX.good();if(P.dating)await moveIn()}
+async function buyHome(t,price,how){P.e-=price;P.safe=t;story(`Moved into a ${SAFE[t].name.toLowerCase()}${how?' '+how:''}.`);resultBanner({k:'SAFEHOUSE',t:`Home: ${SAFE[t].name}`,x:SAFE[t].text,sum:`−${fmt(price)}`,tone:'#ffd166',good:true});if(P.dating)await moveIn()}
 async function doRealty(passing){
  const nx=SAFE[P.safe+1];
  if(!nx){const s=applyFx({hp:10});await notify({kicker:'SAFEHOUSE',title:'Nothing finer for sale',body:`You already sleep above the rain. ${s}`});return}
@@ -1253,9 +1443,9 @@ async function doRealty(passing){
 async function doRep(){
  const r=REPS[draw('rep')];
  const ch=await choose({kicker:'FACTION',body:'<small style="color:var(--dim)">Reputation unlocks perks at 25, 50 and 75 (see the sidebar).</small>',cards:[{html:card('rep',{t:r.t,x:r.x,i:'shield'})}],options:r.ch.map(c=>({label:c.l,note:[Object.entries(typeof c.fx==='function'?{}:c.fx).filter(([k])=>REPN[k]).map(([k,v])=>`${v>0?'+':''}${v} ${REPF[k].n}`).join(' · '),repNote(typeof c.fx==='function'?{}:c.fx)].filter(Boolean).join(' · '),value:c,disabled:c.c&&P.e<c.c}))});
- const fx=typeof ch.fx==='function'?ch.fx():ch.fx;const s=applyFx(fx,r.t.toLowerCase());log(`${r.t}: ${ch.l}. ${s}${fx.note?' '+fx.note:''}`,'',P);if(s)toast(s+(fx.note?' · '+esc(fx.note):''))}
+ const fx=typeof ch.fx==='function'?ch.fx():ch.fx;const s=applyFx(fx,r.t.toLowerCase());log(`${r.t}: ${ch.l}. ${s}${fx.note?' '+fx.note:''}`,'',P);resultBanner({k:'FACTION · '+r.t.toUpperCase(),t:ch.l,x:fx.note||'',sum:s||'You stay out of it.',tone:'#8f9bff'})}
 async function doHit(d){
- const targets=[...S.rivals.filter(r=>r.alive&&!r.finished).map(r=>({kind:'ai',r,name:RIVALS[r.id].name,id:r.id,color:RIVALS[r.id].color})),...S.players.filter(p=>p!==P&&p.alive&&!p.finished).map(p=>({kind:'h',p,name:p.name,id:p.id,color:p.color}))];
+ const targets=[...S.rivals.filter(r=>r.alive&&!r.finished).map(r=>({kind:'ai',r,name:RN(r.id),id:r.id,color:RIVALS[r.id].color})),...S.players.filter(p=>p!==P&&p.alive&&!p.finished).map(p=>({kind:'h',p,name:p.name,id:p.id,color:p.color}))];
  if(!targets.length){const s=applyFx({hum:2});await notify({kicker:'CONTRACT',title:'An empty board',body:`The fixer’s contract board has nothing on it. Everyone worth moving against is already gone. ${s}`});return}
  const t=await choose({kicker:'CONTRACT · '+d.name,title:'Move against someone',body:'A fixer can arrange it. It will cost you something either way.',cards:targets.map(x=>({html:card('rival',{t:x.name,sub:x.kind==='ai'?RIVALS[x.id].tag:'player',x:x.kind==='ai'?RIVALS[x.id].bio:'Another life in the same city, climbing the same road.',i:'target',foot:`HP ${Math.round(x.kind==='ai'?x.r.hp:x.p.hp)} · ${fmt(x.kind==='ai'?x.r.e:x.p.e)} · turf ${turfCount(x.id)}`}),value:x})),options:[...targets.map(x=>({label:`Target ${x.name}`,value:x})),{label:'Let it go',note:'+3 Humanity',value:null,exit:1}]});
  if(!t){applyFx({hum:3});return}
@@ -1303,7 +1493,7 @@ async function doFinal(){
 
 /* ===================== AI rivals ===================== */
 async function rivalAct(r){
- const def=RIVALS[r.id],diff=D(),v=R(1,SPIN_N);let cell=r.cell,act='';S.mover=r.id;
+ const def=rdef(r),diff=D(),v=rollValue();let cell=r.cell,act='';S.mover=r.id;
  const A=()=>!QUIET&&!AUTO()&&!skipCpu;const show=(c)=>{if(S.follow&&S.view!==c.d)setView(c.d,false);else renderTokens()};
  if(A()){S.anim=r.id;cpuShow(r,'spinning…');show(CELLS[cell]);await spin(v,1);if(A())cpuShow(r,`spun <b>${v}</b>`)}
  for(let s=0;s<v;s++){const nx=nextOf(r,cell,false);if(nx==null)break;cell=nx;const c=CELLS[cell];if(c.type==='payday'&&s<v-1)r.e+=def.salary;
@@ -1319,7 +1509,7 @@ async function rivalAct(r){
    if(!own){const price=c.price*diff.cost;if(r.e>price*1.2&&rnd()<def.turf){r.e-=price;S.turf[c.id]=r.id;act=`claimed turf for <b>${fmt(price)}</b>`;log(`${nm} claimed turf in ${d.name}.`,'rv');checkDominionAll()}}
    else if(isHuman(own)){const h=hById(own);if(h.alive&&!h.finished&&!QUIET&&rnd()<def.aggro*.3*diff.aggro&&!mod('turfGuard',h)&&!mod('legalImm',h)){S.turf[c.id]=r.id;act=`seized <b>${esc(h.name)}</b>’s turf`;log(`${nm} seized ${esc(h.name)}’s turf in ${d.name}.`,'bad');toast(`${def.name} seized ${esc(h.name)}’s turf`,'bad');checkDominionAll()}
     else{const pay=Math.min(r.e,Math.round(c.yld*2*diff.cost*(1+mod('tollPct',h))));r.e-=pay;h.e+=pay;act=`paid <b>${esc(h.name)}</b> ${fmt(pay)} tribute`;log(`${nm} paid ${esc(h.name)} ${fmt(pay)} tribute in ${d.name}.`,'good')}}
-   else if(own!==r.id){const o=S.rivals.find(x=>x.id===own);const pay=Math.min(r.e,c.yld*2);r.e-=pay;if(o)o.e+=pay;act=`paid tribute to ${o?RIVALS[o.id].name:'a rival'}`}break}
+   else if(own!==r.id){const o=S.rivals.find(x=>x.id===own);const pay=Math.min(r.e,c.yld*2);r.e-=pay;if(o)o.e+=pay;act=`paid tribute to ${o?RN(o.id):'a rival'}`}break}
   case'danger':{const dm=R(10,30)*d.danger*diff.dmg*(1-r.armor);r.hp-=dm;act=`hit a hazard <b>−${Math.round(dm)} HP</b>`}r.cause=`cut down in ${d.name}`;break;
   case'ripper':if(rnd()<def.chrome&&r.e>3500){r.e-=3000;r.chrome++;r.armor=Math.min(.5,r.armor+.07);r.hum-=R(7,15)*diff.hum;act='installed new <b>chrome</b>';log(`${nm} installed new chrome.`,'rv')}else act='browsed the ripperdoc';break;
   case'clinic':act='visited a clinic';if(r.hp<75&&r.e>1200){r.e-=1200;r.hp=Math.min(100+r.chrome*6,r.hp+35)}if(r.hum<45&&r.e>1800){r.e-=1800;r.hum=Math.min(100,r.hum+20)}break;
@@ -1330,7 +1520,7 @@ async function rivalAct(r){
   case'heart':if(!r.partner&&rnd()<.35){r.partner=true;act='found <b>someone</b>';log(`${nm} has someone now.`,'rv')}else act='spent a night out alone';break;
   case'realty':{const nx=SAFE[r.safe+1];if(nx&&r.e>nx.cost*1.15){r.e-=nx.cost;r.safe++;act=`moved into a <b>${nx.name}</b>`}break}
   case'hit':if(targets.length&&!QUIET&&rnd()<.55+r.grudge*.1){const tg=pick(targets);if(A())cpuShow(r,`is moving against <b>${esc(tg.name)}</b>…`);await rivalStrike(r,tg);act=`moved against <b>${esc(tg.name)}</b>`}
-   else{const o=S.rivals.filter(x=>x!==r&&x.alive&&!x.finished);if(o.length){const t=pick(o);t.hp-=R(15,35)*(1-t.armor);t.cause=`killed on ${def.name}’s orders`;act=`moved against <b>${RIVALS[t.id].name}</b>`;log(`${nm} moved against ${RIVALS[t.id].name}.`,'rv')}}break;
+   else{const o=S.rivals.filter(x=>x!==r&&x.alive&&!x.finished);if(o.length){const t=pick(o);t.hp-=R(15,35)*(1-t.armor);t.cause=`killed on ${def.name}’s orders`;act=`moved against <b>${RN(t.id)}</b>`;log(`${nm} moved against ${RN(t.id)}.`,'rv')}}break;
   case'stop':if(c.stop==='home'&&r.safe<1&&r.e>3500){r.e-=3500;r.safe=1;act='moved out of the coffin hotel'}else if(c.stop==='velvet'&&!r.partner&&rnd()<.6){r.partner=true;act='met someone at the <b>Velvet Heart</b>'}else if(c.stop==='career'){r.e+=3000;act=`started a career in <b>${DIST[def.path].name}</b>`}else act=`reached the <b>${STOPN[c.stop]}</b>`;break;
   case'final':r.finished=true;act='reached <b>Last Light</b>';log(`${nm} reached Last Light.`,'rv');break}
  if(A()){renderSide();if(S.view===c.d)renderBoard();cpuShow(r,(act||`landed on ${c.stop?STOPN[c.stop]:CT[c.type].name}`)+` <span style="color:var(--dim)">· ${esc(d.name)}</span>`);await sleep(act?1100:600)}
@@ -1339,10 +1529,10 @@ async function rivalAct(r){
  for(const x of S.rivals)if(x.alive){if(x.hp<=0)await killRival(x,x.cause||'flatlined');else if(x.hum<=0)await killRival(x,'lost to cyberpsychosis and put down by the Quiet Men')}}
 async function killRival(r,cause){
  if(!r.alive)return;r.alive=false;r.cause=cause;for(const k in S.turf)if(S.turf[k]===r.id)delete S.turf[k];checkDominionAll();
- const def=RIVALS[r.id];log(`<b style="color:${def.color}">${def.name}</b> is dead — ${cause}.`,'bad');
+ const def=rdef(r);log(`<b style="color:${def.color}">${def.name}</b> is dead — ${cause}.`,'bad');
  if(!QUIET){SFX.alarm();await notify({kicker:'A RIVAL FALLS',cards:[{html:card('rival',{t:def.name,sub:def.tag,x:`${def.bio} <em>Dead in ${DIST[CELLS[r.cell].d].name}: ${esc(cause)}.</em> Their turf is up for grabs.`,i:'skull'})}]})}}
 async function rivalStrike(r,target){
- const def=RIVALS[r.id];if(QUIET||!target||!target.alive||target.finished)return;
+ const def=rdef(r);if(QUIET||!target||!target.alive||target.finished)return;
  const prev=P;P=target;
  try{
   SFX.alarm();const res=clamp(mod('sabotageRes'),0,.8);
@@ -1376,7 +1566,7 @@ async function playerTurn(){
   if(P.flags.skip){P.flags.skip=0;log('Lost this turn.','bad',P);await notify({kicker:'LOCKDOWN',title:'You lose this turn',body:'The district is still sealed. You wait it out.'});renderAll();await advance();return}
   if(S.follow&&S.view!==CELLS[P.cell].d)setView(CELLS[P.cell].d,false);
   const v=await spin();let steps=v;
-  if(mod('spinAdj')>0){steps=await choose({kicker:'SYNAPTIC ACCELERATOR',title:`You spun ${v}`,body:'Time slows. You can take one step more, or one less.',options:[v-1,v,v+1].filter(n=>n>=1&&n<=SPIN_N+1).map(n=>({label:`Move ${n}`,value:n,cls:n===v?'pri':''}))})}
+  if(mod('spinAdj')>0){steps=await choose({kicker:'SYNAPTIC ACCELERATOR',title:`You spun ${v}`,body:'Time slows. You can take one step more, or one less.',options:[v-1,v,v+1].filter(n=>n>=1&&n<=12).map(n=>({label:`Move ${n}`,value:n,cls:n===v?'pri':''}))})}
   log(`Spun ${v}${steps!==v?` → moved ${steps}`:''}.`,'',P);
   await movePlayer(steps);await flushPending();
   if(P.alive&&!P.finished){const rg=mod('regen');if(rg&&P.hp<maxHp())P.hp=Math.min(maxHp(),P.hp+rg)}
@@ -1434,7 +1624,7 @@ async function finishGame(){
 function showEnd(){
  const anyAlive=S.players.some(p=>p.alive);
  const rows=[...S.players.map(p=>({name:p.name,color:p.color,alive:p.alive,score:p.alive?scoreHuman(p):0,fate:p.alive?(ENDINGS.find(e=>e.id===p.ending)||{}).t||'Survived':(p.cause==='psycho'?'Cyberpsychosis':'Dead — '+p.cause),human:true})),
-  ...S.rivals.map(r=>({name:RIVALS[r.id].name,color:RIVALS[r.id].color,alive:r.alive,score:r.alive?scoreRival(r):0,fate:r.alive?'Reached Last Light':'Dead — '+r.cause,human:false}))].sort((a,b)=>b.score-a.score);
+  ...S.rivals.map(r=>({name:RN(r.id),color:RIVALS[r.id].color,alive:r.alive,score:r.alive?scoreRival(r):0,fate:r.alive?'Reached Last Light':'Dead — '+r.cause,human:false}))].sort((a,b)=>b.score-a.score);
  const best=rows.find(r=>r.alive);
  const solo=S.players.length===1,p0=S.players[0];
  let head,cls;
@@ -1457,7 +1647,7 @@ function lineSVG(series,W,H,maxY,opts={}){
  for(const sr of series){if(!sr.pts.length)continue;const d=sr.pts.map((p,i)=>`${i?'L':'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('');const last=sr.pts[sr.pts.length-1];
   g+=`<path d="${d}" fill="none" stroke="${sr.c}" stroke-width="${sr.w||2}" stroke-opacity="${sr.dead?.45:1}" ${sr.dash?'stroke-dasharray="4 4"':''}/><circle cx="${X(last[0])}" cy="${Y(last[1])}" r="3" fill="${sr.c}"/><text x="${X(last[0])+6}" y="${Y(last[1])+4}" font-size="11" fill="${sr.c}" font-family="Rajdhani">${esc(sr.n)}${sr.dead?' ✝':''}</text>`}
  return g+'</svg>'}
-function worthChart(){const series=[...S.players.map(p=>({n:p.name.split(' ')[0],c:p.color,dead:!p.alive,w:3,pts:p.hist.map(h=>[h.t,h.nw])})),...S.rivals.map(r=>({n:RIVALS[r.id].name.split(' ')[0],c:RIVALS[r.id].color,dead:!r.alive,dash:1,pts:(r.hist||[]).map(h=>[h.t,h.nw])}))];
+function worthChart(){const series=[...S.players.map(p=>({n:p.name.split(' ')[0],c:p.color,dead:!p.alive,w:3,pts:p.hist.map(h=>[h.t,h.nw])})),...S.rivals.map(r=>({n:RN(r.id).split(' ')[0],c:RIVALS[r.id].color,dead:!r.alive,dash:1,pts:(r.hist||[]).map(h=>[h.t,h.nw])}))];
  const mx=Math.max(10000,...series.flatMap(s=>s.pts.map(p=>p[1])));return lineSVG(series,760,240,mx*1.08,{fmt:v=>v>=1000?Math.round(v/1000)+'k':Math.round(v)})}
 function lifeChart(p){if(p.hist.length<2)return'';return `<div style="font-size:11px;letter-spacing:.2em;color:var(--dim);margin-top:8px">HEALTH <span style="color:#ff3b5c">━</span> · HUMANITY <span style="color:#00f0ff">━</span></div>`+lineSVG([{n:'HP',c:'#ff3b5c',pts:p.hist.map(h=>[h.t,h.hp])},{n:'Hum',c:'#00f0ff',pts:p.hist.map(h=>[h.t,h.hum])}],760,150,130)}
 function breakdown(p){
@@ -1471,17 +1661,17 @@ function breakdown(p){
  ${hl.length?`<div style="font-size:12px;color:var(--dim);margin-top:6px">${Math.round(hl.filter(([k])=>k.startsWith('chrome')).reduce((a,b)=>a+b[1],0)/totH*100)}% of it went to chrome.</div>`:''}</div></div>`}
 
 /* ===================== setup ===================== */
-let setupState={names:['Kade Ishikawa'],rivals:2,diff:'edge',len:'std'};
+let setupState={names:[rname()],rivals:2,diff:'edge',len:'std'};
 function showSetup(){
  const sv=loadSave();const el=$('#setup');const st=setupState;
  const minR=st.names.length===1?1:0;st.rivals=Math.max(st.rivals,minR);
  el.innerHTML=`<div class="sp-panel"><div class="title-big">NEON<b>//</b>LIFE</div><div class="tagline">A LIFE IN THE SPRAWL · SURVIVE IT</div>
  ${sv&&sv.players?`<div class="opts" style="justify-content:flex-start;margin-bottom:6px"><button class="btn pri" id="btnResume">RESUME RUN<small>${sv.players.map(p=>esc(p.name)).join(', ')} · turn ${sv.turn}</small></button></div>`:''}
- <div class="lbl">PLAYERS · hot-seat on this computer</div><div id="plist">${st.names.map((n,i)=>`<div class="pl-row"><span class="sw" style="background:${HCOL[i]};box-shadow:0 0 8px ${HCOL[i]}"></span><input data-i="${i}" maxlength="18" value="${esc(n)}" placeholder="Player ${i+1}">${st.names.length>1?`<button data-rm="${i}" title="Remove">✕</button>`:''}</div>`).join('')}</div>
+ <div class="lbl">PLAYERS · hot-seat on this computer</div><div id="plist">${st.names.map((n,i)=>`<div class="pl-row"><span class="sw" style="background:${HCOL[i]};box-shadow:0 0 8px ${HCOL[i]}"></span><input data-i="${i}" maxlength="22" value="${esc(n)}" placeholder="random name"><button data-rr="${i}" title="Random name">🎲</button>${st.names.length>1?`<button data-rm="${i}" title="Remove">✕</button>`:''}</div>`).join('')}</div>
  ${st.names.length<4?'<button class="btn" id="addP" style="margin-top:6px">+ Add a player</button>':''}
  <div class="lbl">AI RIVALS</div><div class="seg" id="segR">${[0,1,2,3].map(n=>`<button data-v="${n}" class="${st.rivals===n?'on':''}" ${n<minR?'disabled style="opacity:.3"':''}>${n}<small>${n===0?'humans only':n===1?'a nemesis':n===2?'a rivalry':'a full table'}</small></button>`).join('')}</div>
  <div class="lbl">GAME LENGTH</div><div class="seg" id="segL">${Object.entries(LENS).map(([k,L])=>`<button data-v="${k}" class="${st.len===k?'on':''}">${L.n}<small>${L.est}${L.extra?' · +2 districts':''}</small></button>`).join('')}</div>
- <div class="lbl">ROLLER · how you roll 1–6</div><div class="seg" id="segK">${SKIN_LIST.map(([k,n,d])=>`<button data-v="${k}" class="${SKIN===k?'on':''}">${n}<small>${d}</small></button>`).join('')}</div>
+ <div class="lbl">ROLLER · how you roll 1–6</div><div class="pl-row"><select id="selK" class="sel">${SKIN_LIST.map(([k,n,d])=>`<option value="${k}" ${SKIN===k?'selected':''}>${n} · ${oddsOf(k).t} — ${d}</option>`).join('')}</select></div>
  <div class="lbl">DIFFICULTY</div><div class="seg" id="segD"><button data-v="edge" class="${st.diff==='edge'?'on':''}">Edgerunner<small>Tough but fair</small></button><button data-v="night" class="${st.diff==='night'?'on':''}">Nightmare<small>Most runs end in a body bag</small></button></div>
  <div class="opts" style="margin-top:22px"><button class="btn pri big" id="btnStart">JACK IN</button></div>
  ${sv?'<p style="color:var(--dim);font-size:12px;text-align:center">Starting a new run overwrites the saved one.</p>':''}
@@ -1499,13 +1689,14 @@ function showSetup(){
  <li><b>Map</b> (M) shows every district; click one to zoom in. Your run auto-saves every turn.</li></ul></details></div>`;
  el.classList.add('open');
  el.querySelectorAll('#plist input').forEach(inp=>inp.oninput=()=>{st.names[+inp.dataset.i]=inp.value});
+ el.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>{st.names[+b.dataset.rr]=rname();showSetup()});
  el.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{st.names.splice(+b.dataset.rm,1);showSetup()});
- const ap=$('#addP');if(ap)ap.onclick=()=>{st.names.push(['Rhea Vance','Ozzie Lam','Nadia Kross'][st.names.length-1]||'Runner');if(st.rivals>2)st.rivals=2;showSetup()};
+ const ap=$('#addP');if(ap)ap.onclick=()=>{st.names.push(rname());if(st.rivals>2)st.rivals=2;showSetup()};
  el.querySelectorAll('#segR button').forEach(b=>b.onclick=()=>{if(+b.dataset.v>=minR){st.rivals=+b.dataset.v;showSetup()}});
  el.querySelectorAll('#segD button').forEach(b=>b.onclick=()=>{st.diff=b.dataset.v;showSetup()});
  el.querySelectorAll('#segL button').forEach(b=>b.onclick=()=>{st.len=b.dataset.v;showSetup()});
- el.querySelectorAll('#segK button').forEach(b=>b.onclick=()=>{setSkin(b.dataset.v);showSetup()});
- $('#btnStart').onclick=()=>{SFX.init();const names=st.names.map((n,i)=>n.trim()||`Player ${i+1}`);startGame(names,st.rivals,st.diff,st.len)};
+ $('#selK').onchange=e=>setSkin(e.target.value);
+ $('#btnStart').onclick=()=>{SFX.init();const names=st.names.map(n=>n.trim()||rname());setupState.names=st.names.map(()=>rname());startGame(names,st.rivals,st.diff,st.len)};
  const rb=$('#btnResume');if(rb)rb.onclick=()=>{SFX.init();resumeGame(sv)}}
 function startGame(names,nR,diff,len){newGame(names,nR,diff,len);log(`${names.join(', ')} ${names.length>1?'were':'was'} born in Megablock 9.`,'story');for(const p of S.players)p.story.push({t:1,d:'The Stacks',x:'Born in Megablock 9.'});$('#setup').classList.remove('open');enterGame()}
 function resumeGame(sv){S=sv;buildBoard(S.seed,S.len||'std');P=S.players[S.cur]||S.players.find(p=>p.alive&&!p.finished);$('#setup').classList.remove('open');enterGame()}
@@ -1525,7 +1716,7 @@ function initUI(){
  $('#btnMusic').onclick=()=>{SFX.init();MUSIC.toggle()};MUSIC.label();
  $('#over').addEventListener('click',e=>{const g=e.target.closest('.oc');if(g){S.follow=g.dataset.d===CELLS[P.cell].d;setView(g.dataset.d,false)}});
  $('#btnMenu').onclick=async()=>{if(busy||!S)return;const v=await choose({kicker:'MENU',title:'Paused',body:'Your run saves automatically at the start of every turn.',options:[{label:'Resume',value:0,cls:'pri'},{label:'Change roller',value:'skin'},{label:'Save & quit to title',value:'quit'},{label:'Abandon this run',value:'abandon'}]});
-  if(v==='skin'){const k=await choose({kicker:'ROLLER',title:'How do you roll?',noStats:1,options:SKIN_LIST.map(([k,n,d])=>({label:n,note:d,value:k,cls:SKIN===k?'pri':''}))});if(k)setSkin(k)}
+  if(v==='skin'){const el=openModal(`<div class="kicker">ROLLER</div><h2>How do you roll?</h2><div class="pl-row"><select id="selK2" class="sel">${SKIN_LIST.map(([k,n,d])=>`<option value="${k}" ${SKIN===k?'selected':''}>${n} · ${oddsOf(k).t} — ${d}</option>`).join('')}</select></div><div class="opts" style="margin-top:12px"><button class="btn pri" id="skOk">Done</button></div>`);el.querySelector('#selK2').onchange=e=>setSkin(e.target.value);await new Promise(r=>el.querySelector('#skOk').onclick=()=>{closeModal();r()})}
   if(v==='quit'){save();showSetup()}
   if(v==='abandon'){const c=await choose({title:'Abandon the run?',body:'The save will be deleted. This can’t be undone.',options:[{label:'Keep playing',value:0},{label:'Abandon',value:1}]});if(c){clearSave();showSetup()}}};
  $('#map').addEventListener('click',e=>{const g=e.target.closest('.mblock');if(g){S.follow=false;setView(g.dataset.d,true)}});
