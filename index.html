@@ -80,6 +80,7 @@ body.lowhum #dtitle h2,body.lowhum .who .nm{animation:jit 2.4s infinite}
 .dating{font-size:12.5px;color:#ff8fb3}
 #map{position:absolute;top:0;left:0;bottom:0;right:0;width:100%;height:100%}
 #stage.mapmode #dtitle{display:none}
+.toggles{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
 .auto{display:flex;align-items:center;gap:7px;font-size:13px;letter-spacing:.1em;color:var(--txt);cursor:pointer;user-select:none}.auto input{width:16px;height:16px;accent-color:#ff2bd6;cursor:pointer}
 #map{display:none}#stage.mapmode #map{display:block}#stage.mapmode #board{display:none}
 #rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -250,7 +251,7 @@ body.bigmode::after{content:'';position:fixed;inset:0;background:rgba(3,4,9,.6);
    <div class="rk" id="rollOdds">ROLL</div>
    <div id="roller"></div>
    <div id="dockR"><div id="spinWho"></div><button id="spinBtn">SPIN</button>
-   <label class="auto" title="Spin automatically at the start of each of your turns"><input type="checkbox" id="autoSpin"> AUTO-SPIN</label></div>
+   <div class="toggles"><label class="auto" title="Spin automatically at the start of each of your turns"><input type="checkbox" id="autoSpin"> AUTO-SPIN</label><label class="auto" title="Roll as fast as the AI rivals do"><input type="checkbox" id="fastRoll"> FAST ROLL</label></div></div>
   </div></aside>
  <aside id="side"></aside>
 </div>
@@ -1532,7 +1533,7 @@ async function rivalStrike(r,target){
  }finally{P=prev}}
 
 /* ===================== turn flow ===================== */
-let autoSpin=false;try{autoSpin=localStorage.getItem('neonlife_auto')==='1'}catch(e){}
+let autoSpin=false,fastRoll=false;try{autoSpin=localStorage.getItem('neonlife_auto')==='1';fastRoll=localStorage.getItem('neonlife_fast')==='1'}catch(e){}
 function overlayOpen(){return['#modal','#setup','#handoff','#end'].some(q=>$(q).classList.contains('open'))}
 function maybeAuto(){if(!autoSpin||AUTO())return;setTimeout(()=>{if(autoSpin&&!busy&&S&&P&&P.alive&&!P.finished&&!overlayOpen())playerTurn()},800)}
 async function playerTurn(){
@@ -1540,7 +1541,7 @@ async function playerTurn(){
  try{
   if(P.flags.skip){P.flags.skip=0;log('Lost this turn.','bad',P);await notify({kicker:'LOCKDOWN',title:'You lose this turn',body:'The district is still sealed. You wait it out.'});renderAll();await advance();return}
   if(S.follow&&S.view!==CELLS[P.cell].d)setView(CELLS[P.cell].d,false);
-  const v=await spin();let steps=v;
+  const v=await spin(undefined,fastRoll?1:2.8);let steps=v;
   if(mod('spinAdj')>0){steps=await choose({kicker:'SYNAPTIC ACCELERATOR',title:`You spun ${v}`,body:'Time slows. You can take one step more, or one less.',options:[v-1,v,v+1].filter(n=>n>=1&&n<=12).map(n=>({label:`Move ${n}`,value:n,cls:n===v?'pri':''}))})}
   log(`Spun ${v}${steps!==v?` → moved ${steps}`:''}.`,'',P);
   await movePlayer(steps);await flushPending();
@@ -1682,6 +1683,7 @@ function initUI(){
  buildRoller();
  $('#spinBtn').onclick=()=>playerTurn();
  $('#roller').onclick=()=>{if(!$('#spinBtn').disabled)playerTurn()};$('#roller').title='Click to roll';
+ const fr=$('#fastRoll');fr.checked=fastRoll;fr.onchange=()=>{fastRoll=fr.checked;try{localStorage.setItem('neonlife_fast',fastRoll?'1':'0')}catch(e){}};
  const as=$('#autoSpin');as.checked=autoSpin;as.onchange=()=>{autoSpin=as.checked;try{localStorage.setItem('neonlife_auto',autoSpin?'1':'0')}catch(e){};if(autoSpin)maybeAuto()};
  let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(S&&!$('#stage').classList.contains('mapmode'))renderBoard()},150)});
  $('#cpuSkip').onclick=()=>{skipCpu=true;cpuHide()};
