@@ -66,7 +66,6 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 14px;
 .oc:hover{border-color:var(--dc)}.oc.view{background:color-mix(in srgb,var(--dc) 22%,#0a0d18);color:#fff}.oc.here{box-shadow:0 0 0 1px var(--pc),0 0 12px var(--pc)}.oc.off{opacity:.3;flex:0 0 10px;padding:0}.oc.off .nm{display:none}
 .oc .nm{overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}.oc .dots{display:flex;gap:2px}.oc .dots i{width:7px;height:7px;border-radius:50%;display:block}
 .oc .tb{position:absolute;left:0;right:0;bottom:0;height:3px;display:flex;background:#1a2033}.oc .tb b{display:block;height:100%}
-.oc:not(:last-child)::after{content:'';}
 #stage.glitch #board{animation:glitch .38s steps(2) 1}
 @keyframes glitch{0%{transform:translate(4px,-2px);filter:drop-shadow(-4px 0 #ff0050) drop-shadow(4px 0 #00f0ff) hue-rotate(40deg)}40%{transform:translate(-5px,2px);filter:drop-shadow(5px 0 #ff0050) drop-shadow(-5px 0 #00f0ff)}80%{transform:translate(2px,1px)}100%{transform:none;filter:none}}
 body.lowhum #dtitle h2,body.lowhum .who .nm{animation:jit 2.4s infinite}
@@ -108,25 +107,7 @@ body.bigmode #roller{position:fixed;left:50%;top:50%;height:84vh;width:calc(84vh
 body.bigmode::after{content:'';position:fixed;inset:0;background:rgba(3,4,9,.6);z-index:55;backdrop-filter:blur(2px)}
 @keyframes bigin{from{opacity:0;transform:translate(-50%,-50%) scale(.5)}}
 .sk{width:100%;height:100%;display:block}
-#wheelSvg{filter:drop-shadow(0 0 12px rgba(255,43,214,.35))}
-#cyl{transition:transform 2s cubic-bezier(.15,.75,.15,1)}
-.chamber.fire circle{fill:#ffd23d;filter:url(#rvglow)}.flash{opacity:0}.flash.go{animation:mflash .45s ease-out}@keyframes mflash{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
-.term{background:#031208;border:2px solid #1f3d2a;border-radius:10px;box-shadow:inset 0 0 18px rgba(57,255,136,.25),0 0 14px rgba(57,255,136,.25);overflow:hidden;font-family:'Share Tech Mono',monospace;color:#39ff88;padding:7px 8px;box-sizing:border-box}
-.term::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none}
-.term .ln{font-size:9.5px;opacity:.7;white-space:nowrap;overflow:hidden;height:12px}.term .big{font-size:34px;line-height:40px;text-align:center;text-shadow:0 0 10px #39ff88}.term .big.lock{color:#d8ffe8;text-shadow:0 0 16px #39ff88,0 0 30px #39ff88}
-.term .rb{position:absolute;right:7px;bottom:7px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a8a,#c00020);box-shadow:0 0 8px #ff2050}
-.dice{perspective:340px}.dice svg{position:absolute;inset:0}
-.cube{position:absolute;left:33px;top:46px;width:46px;height:46px;transform-style:preserve-3d}
-.cube .f{position:absolute;inset:0;background:#0b0f1c;border:2px solid #ff2bd6;border-radius:8px;box-shadow:inset 0 0 10px rgba(255,43,214,.5);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5px;box-sizing:border-box}
-.cube .f i{width:8px;height:8px;border-radius:50%;background:#00f0ff;box-shadow:0 0 6px #00f0ff;place-self:center}
-.f1{transform:translateZ(23px)}.f6{transform:rotateY(180deg) translateZ(23px)}.f3{transform:rotateY(90deg) translateZ(23px)}.f4{transform:rotateY(-90deg) translateZ(23px)}.f2{transform:rotateX(90deg) translateZ(23px)}.f5{transform:rotateX(-90deg) translateZ(23px)}
-.tkt{background:#0b0d14;border:2px solid #2a3150;border-radius:8px;overflow:hidden;box-sizing:border-box}
-.tkt .lbl{font-size:8px;letter-spacing:.25em;color:#ff7a8a;text-align:center;margin-top:6px;font-family:Orbitron,sans-serif}
-.tkt .led{font-family:'Share Tech Mono',monospace;font-size:36px;line-height:38px;text-align:center;color:#ff3050;text-shadow:0 0 10px #ff2040;letter-spacing:4px;background:#14060a;margin:3px 10px;border-radius:4px}
-.tkt .slot{position:absolute;left:18px;right:18px;bottom:22px;height:4px;background:#000;border-radius:2px;box-shadow:0 1px 0 #333}
-.tkt .paper{position:absolute;left:24px;right:24px;top:86px;height:42px;background:#efe8d6;color:#222;border-radius:0 0 3px 3px;font-family:'Share Tech Mono',monospace;font-size:10px;text-align:center;line-height:13px;padding-top:3px;transform:translateY(-44px);transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
-.tkt .paper b{font-size:16px;display:block}.tkt .paper.out{transform:translateY(0)}
-#wheel{transition:transform 2.8s cubic-bezier(.12,.7,.08,1)}
+
 #spinBtn{font-family:Orbitron;font-size:16px;letter-spacing:.2em;padding:12px 0;background:linear-gradient(90deg,#ff2bd6,#7a2bff);border:0;color:#fff;border-radius:4px;cursor:pointer;box-shadow:0 0 18px rgba(255,43,214,.5)}
 #spinBtn:disabled{filter:grayscale(1) brightness(.5);cursor:default;box-shadow:none}
 #spinWho{font-size:13px;color:var(--dim);letter-spacing:.1em}#spinWho b{color:var(--pc,#fff)}
@@ -997,13 +978,6 @@ function renderTop(){$('#hTurn').textContent=S.turn;$('#hDist').textContent=DIST
 function renderAll(){document.body.classList.toggle('lowhum',!!(P&&P.alive&&P.hum<25));renderHUD();renderSide();renderOver();if($('#stage').classList.contains('mapmode'))renderMap();else renderBoard();renderTop()}
 
 /* ===================== spinner ===================== */
-const SPIN_N=6,SEG=360/SPIN_N;
-function buildSpinner(){const cols=['#00f0ff','#ff2bd6','#39ff88','#ffb347','#b967ff','#ff3b6b'];let s='<g id="wheel">';
- for(let i=0;i<SPIN_N;i++){const a0=(i*SEG-90)*Math.PI/180,a1=((i+1)*SEG-90)*Math.PI/180,r=96;const am=((i+.5)*SEG-90)*Math.PI/180;
-  s+=`<path d="M0,0 L${(r*Math.cos(a0)).toFixed(2)},${(r*Math.sin(a0)).toFixed(2)} A${r},${r} 0 0 1 ${(r*Math.cos(a1)).toFixed(2)},${(r*Math.sin(a1)).toFixed(2)} Z" fill="${hexA(cols[i],.12)}" stroke="${cols[i]}" stroke-width="1.5"/>`;
-  s+=`<text x="${(66*Math.cos(am)).toFixed(1)}" y="${(66*Math.sin(am)).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Orbitron" font-size="26" fill="${cols[i]}" transform="rotate(${(i+.5)*SEG} ${(66*Math.cos(am)).toFixed(1)} ${(66*Math.sin(am)).toFixed(1)})">${i+1}</text>`}
- s+='<circle r="20" fill="#05060b" stroke="#fff" stroke-width="1.5"/><circle r="6" fill="#ff2bd6"/></g><path d="M0,-92 L-10,-110 L10,-110 Z" fill="#fff" style="filter:drop-shadow(0 0 6px #fff)"/>';
- $('#wheelSvg').innerHTML=s}
 const SKIN_LIST=[['wheel','Neon Wheel','A carnival wheel on a chrome pole.'],['revolver','Revolver','Six chambers. One of them is yours.'],['terminal','Hacker Terminal','Hex scrolls until the digits lock.'],['dice','Dice Tower','The die drops from the rafters and clatters down.'],['drop','Data Drop','A packet bounces through a full pachinko board.'],['ticket','Take a Number','NOW SERVING: you.'],['ice','Black ICE Roulette','A firewall stack. One layer stays red.'],['tarot','Street Oracle','A hologram fortune-teller turns a card.'],['stock','Stock Ticker','The closing digit of a crashing corp stock.'],['eeg','EEG Spike','Six brainwave channels; the tallest spike wins.'],['drone','Drone Drop','A courier drone picks a landing pad.'],['slot','Pachinko Reel','Pull the lever. One reel, six faces.'],['coins','Binary Coins','Three holo-coins spell the number in binary.']];
 let SKIN='wheel';try{SKIN=localStorage.getItem('neonlife_skin')||'wheel'}catch(e){}
 if(!SKIN_LIST.some(x=>x[0]===SKIN))SKIN='wheel';
