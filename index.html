@@ -1076,46 +1076,50 @@ const SKINS={
   async roll(v,dur){const ix=oddsOf('wheel').v.indexOf(v);const c=(ix<0?v-1:ix)*60+30;const want=((-c)%360+360)%360;let d=want-((wheelRot%360)+360)%360;if(d<0)d+=360;wheelRot+=360*5+d+(rnd()*24-12);
    const w=Q('#wh'),fl=Q('#flap');w.style.transitionDuration=dur+'s';w.style.transform=`rotate(${wheelRot}deg)`;w.style.filter='blur(1.6px)';setTimeout(()=>w.style.filter='blur(.7px)',dur*400);setTimeout(()=>w.style.filter='',dur*750);
    const n=34;let t=0;for(let i=0;i<n;i++){t+=(18+i*i*.12)*dur/2.8;setTimeout(()=>{SFX.tick();if(fl){fl.style.transform='rotate(-14deg)';setTimeout(()=>fl.style.transform='',50)}},t)}await sleep(dur*1000+120)}},
- /* ---------- revolver: barrel up, cylinder swung out on the crane ---------- */
- revolver:{build(el){const cx=150,cy=196;let ch='';
-   for(let i=0;i<6;i++){const a=(i*60)*Math.PI/180,x=cx+24*Math.sin(a),y=cy-24*Math.cos(a),fa=a+Math.PI/6,fx=cx+33*Math.sin(fa),fy=cy-33*Math.cos(fa);
-    ch+=`<ellipse cx="${f1(fx)}" cy="${f1(fy)}" rx="3" ry="7" transform="rotate(${i*60+30} ${f1(fx)} ${f1(fy)})" fill="#05060b" opacity=".9"/>
-    <g class="chm" data-n="${i+1}"><circle cx="${f1(x)}" cy="${f1(y)}" r="10.5" fill="#030407" stroke="#4a5370" stroke-width="1"/><circle cx="${f1(x)}" cy="${f1(y)}" r="8.4" fill="url(#gBrass)"/><circle cx="${f1(x)}" cy="${f1(y)}" r="8.4" fill="none" stroke="#fff3c4" stroke-opacity=".35" stroke-width=".8"/>
-    <circle class="pri" cx="${f1(x)}" cy="${f1(y)}" r="3" fill="url(#gSteel)" stroke="#5a3c0a" stroke-width=".6"/><text x="${f1(cx+42*Math.sin(a))}" y="${f1(cy-42*Math.cos(a)+3)}" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="7" fill="#7ef9ff" opacity=".8">${i+1}</text></g>`}
-   el.innerHTML=SVG(`<linearGradient id="gBlue" x1="0" x2="1"><stop offset="0" stop-color="#0a0f1c"/><stop offset=".35" stop-color="#2c3a5c"/><stop offset=".5" stop-color="#7f8fb8"/><stop offset=".62" stop-color="#26324f"/><stop offset="1" stop-color="#070a14"/></linearGradient>
-   <linearGradient id="gCarbon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1f2a"/><stop offset="1" stop-color="#07080c"/></linearGradient>
-   <pattern id="pCarbon" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#fff" opacity=".05"/><rect x="3" y="3" width="3" height="3" fill="#fff" opacity=".05"/></pattern>
-   <ellipse cx="90" cy="352" rx="70" ry="6" fill="#000" opacity=".7" filter="url(#fSoft)"/>
-   <rect x="62" y="12" width="26" height="140" rx="3" fill="url(#gBlue)" filter="url(#fSpec)"/><rect x="62" y="12" width="26" height="140" rx="3" filter="url(#fBrush)" opacity=".45"/>
-   <rect x="66" y="6" width="18" height="8" rx="2" fill="url(#gBlue)"/><rect x="72" y="2" width="6" height="6" fill="#0a0f1c"/><circle cx="75" cy="10" r="3.2" fill="#020205"/>
-   <rect x="73.5" y="18" width="3" height="128" fill="#00f0ff" opacity=".8" filter="url(#fGlow)" class="flick"/>
-   ${Array.from({length:9},(_,k)=>`<rect x="66" y="${24+k*13}" width="18" height="3" fill="#05070d" opacity=".7"/>`).join('')}
-   <rect x="88" y="44" width="9" height="108" rx="3" fill="url(#gBlue)"/><circle cx="92.5" cy="46" r="3.5" fill="url(#gSteel)"/>
-   <path d="M54,150 h52 q6,0 6,6 v62 q0,10 -10,14 l-48,0 q-8,-2 -8,-12 v-64 q0,-6 8,-6z" fill="url(#gBlue)" stroke="#05070d" filter="url(#fSpec)"/>
-   <rect x="62" y="158" width="38" height="58" rx="4" fill="#04050a" stroke="#1a2236"/><rect x="62" y="158" width="38" height="58" rx="4" fill="url(#gShade)"/>
-   <g id="ham" style="transform-box:view-box;transform-origin:62px 232px"><path d="M58,228 q-14,4 -22,18 l6,4 q8,-10 20,-14z" fill="url(#gBlue)" stroke="#05070d"/><path d="M38,246 l4,3" stroke="#7f8fb8"/></g>
-   <path d="M98,230 q24,2 26,26 q0,20 -22,24 l-6,-6 q16,-4 16,-18 q-2,-16 -16,-18z" fill="url(#gBlue)" stroke="#05070d"/><path d="M92,234 q10,10 4,26" stroke="url(#gMetal)" stroke-width="4" fill="none" stroke-linecap="round"/>
-   <path d="M50,232 h50 q2,28 -6,52 q-6,26 0,62 h-50 q-10,-36 -2,-66 q6,-24 8,-48z" fill="url(#gCarbon)" stroke="#05070d" filter="url(#fShadow)"/><path d="M50,232 h50 q2,28 -6,52 q-6,26 0,62 h-50 q-10,-36 -2,-66 q6,-24 8,-48z" fill="url(#pCarbon)"/>
-   <path d="M60,244 q-4,40 0,94" stroke="#ff2bd6" stroke-width="2" fill="none" filter="url(#fGlow)" class="flick"/><circle cx="74" cy="262" r="3" fill="url(#gSteel)"/><circle cx="72" cy="318" r="3" fill="url(#gSteel)"/>
-   <text x="78" y="292" text-anchor="middle" font-family="Orbitron" font-size="6" fill="#ff7ae6" opacity=".7" transform="rotate(-86 78 292)">KY-6 · ROULETTE</text>
-   <g id="cylw"><rect id="crane" x="100" y="190" width="${cx-100}" height="10" rx="3" fill="url(#gBlue)"/>
-   <circle cx="${cx}" cy="${cy+4}" r="40" fill="#000" opacity=".6" filter="url(#fSoft)"/>
-   <g id="cyl" style="transform-box:view-box;transform-origin:${cx}px ${cy}px;transform:rotate(${rvRot}deg)"><circle cx="${cx}" cy="${cy}" r="38" fill="url(#gBlue)" stroke="#05070d" stroke-width="1.5" filter="url(#fSpec)"/>${ch}
-   <circle cx="${cx}" cy="${cy}" r="7" fill="url(#gSteel)" stroke="#05070d"/>${Array.from({length:6},(_,k)=>{const a=k*60*Math.PI/180;return `<path d="M${cx},${cy} L${f1(cx+6*Math.sin(a))},${f1(cy-6*Math.cos(a))}" stroke="#05070d"/>`}).join('')}</g>
-   <ellipse cx="${cx-12}" cy="${cy-16}" rx="20" ry="9" fill="url(#gGlass)" transform="rotate(-30 ${cx-12} ${cy-16})"/>
-   <path d="M${cx-5},${cy-50} h10 l-5,7z" fill="#ff2050" filter="url(#fGlow)"/></g>
-   <text id="rvt" x="150" y="268" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="11" fill="#7ef9ff" filter="url(#fGlow)" opacity="0">CHAMBER -</text>
-   <g id="flash" opacity="0"><polygon points="75,-14 82,2 98,-6 86,8 96,20 75,12 54,20 64,8 52,-6 68,2" fill="#ffd23d" filter="url(#fGlow2)"/><circle cx="75" cy="4" r="6" fill="#fff"/></g>`)},
-  async roll(v,dur){const cw=Q('#cylw'),cyl=Q('#cyl'),ham=Q('#ham'),t=Q('#rvt');t.setAttribute('opacity',0);QA('.pri').forEach(p=>{p.setAttribute('fill','url(#gSteel)');p.removeAttribute('filter')});
-   cw.removeAttribute('transform');cw.setAttribute('opacity',1);
-   await tween(160,u=>ham.style.transform=`rotate(${f1(30*u)}deg)`);SFX.t(1600,.03,'square',.04);
+ /* ---------- revolver: side profile + cylinder close-up ---------- */
+ revolver:{build(el){const cx=100,cy=276;let ch='';
+   for(let i=0;i<6;i++){const a=(i*60)*Math.PI/180,x=cx+34*Math.sin(a),y=cy-34*Math.cos(a),fa=a+Math.PI/6,fx=cx+47*Math.sin(fa),fy=cy-47*Math.cos(fa);
+    ch+=`<ellipse cx="${f1(fx)}" cy="${f1(fy)}" rx="4.5" ry="10" transform="rotate(${i*60+30} ${f1(fx)} ${f1(fy)})" fill="#05060b" opacity=".85"/>
+    <g class="chm" data-n="${i+1}"><circle cx="${f1(x)}" cy="${f1(y)}" r="14" fill="#030407" stroke="#3a4560" stroke-width="1.2"/><circle cx="${f1(x)}" cy="${f1(y)}" r="11" fill="url(#gBrass)"/><circle cx="${f1(x)}" cy="${f1(y)}" r="11" fill="none" stroke="#fff3c4" stroke-opacity=".35"/>
+    <circle class="pri" cx="${f1(x)}" cy="${f1(y)}" r="4" fill="url(#gSteel)" stroke="#5a3c0a" stroke-width=".7"/><text x="${f1(cx+52*Math.sin(a))}" y="${f1(cy-52*Math.cos(a)+3)}" text-anchor="middle" font-family="Orbitron" font-weight="700" font-size="8" fill="#7ef9ff">${i+1}</text></g>`}
+   el.innerHTML=SVG(`<linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8090b8"/><stop offset=".18" stop-color="#3a4868"/><stop offset=".55" stop-color="#151c30"/><stop offset=".85" stop-color="#0a0e1a"/><stop offset="1" stop-color="#2c3756"/></linearGradient>
+   <linearGradient id="gCylS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f1c"/><stop offset=".3" stop-color="#5a6890"/><stop offset=".5" stop-color="#9aa8cc"/><stop offset=".72" stop-color="#34405e"/><stop offset="1" stop-color="#070a14"/></linearGradient>
+   <linearGradient id="gGrip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1c2a"/><stop offset="1" stop-color="#0c080e"/></linearGradient>
+   <pattern id="pKnurl" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="4" fill="#000" opacity=".45"/></pattern>
+   <clipPath id="cylClip"><rect x="92" y="69" width="38" height="40" rx="5"/></clipPath>
+   <rect x="6" y="22" width="188" height="170" rx="12" fill="#070912" stroke="#1d2a45"/><text x="16" y="38" font-family="Orbitron" font-size="7" fill="#3d5878" letter-spacing="2">KY-6 "ROULETTE" · .357</text>
+   <ellipse cx="100" cy="182" rx="84" ry="5" fill="#000" opacity=".7" filter="url(#fSoft)"/>
+   <g id="gun" filter="url(#fShadow)">
+    <path d="M140,110 L158,104 Q170,104 176,116 L186,160 Q188,174 176,178 L160,180 Q150,180 148,170 L140,134 Z" fill="url(#gGrip)" stroke="#05060b"/>
+    <path d="M144,114 L158,110 Q166,110 170,120 L178,158 Q179,168 170,170 L162,171 Q156,171 154,164 L146,134 Z" fill="url(#pKnurl)"/><path d="M150,118 L166,168" stroke="#ff2bd6" stroke-width="1.6" filter="url(#fGlow)" class="flick"/><circle cx="160" cy="140" r="2.6" fill="url(#gSteel)"/>
+    <path d="M112,116 Q110,138 126,140 Q140,140 142,122" fill="none" stroke="url(#gBlue)" stroke-width="5" stroke-linecap="round"/>
+    <path id="trig" d="M126,114 Q131,124 126,134" fill="none" stroke="url(#gMetal)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M84,66 L132,64 Q150,64 152,72 L152,108 Q152,118 140,118 L96,118 Q86,118 86,110 Z" fill="url(#gBlue)" stroke="#05060b" filter="url(#fSpec)"/>
+    <rect x="8" y="70" width="80" height="14" fill="url(#gBlue)" stroke="#05060b" filter="url(#fSpec)"/><rect x="8" y="66" width="80" height="5" rx="1" fill="url(#gBlue)" stroke="#05060b"/>
+    ${Array.from({length:7},(_,k)=>`<rect x="${14+k*10}" y="66.6" width="5" height="3" fill="#05070d"/>`).join('')}<path d="M10,66 l2,-7 h4 l1,7z" fill="url(#gBlue)" stroke="#05060b"/>
+    <path d="M40,84 H86 V93 H46 Q40,93 40,88.5 Z" fill="url(#gBlue)" stroke="#05060b"/><circle cx="43" cy="88.5" r="2.4" fill="url(#gSteel)"/>
+    <rect x="8" y="73" width="2" height="8" fill="#020205"/><rect x="10" y="71.5" width="78" height="1.6" fill="#00f0ff" opacity=".75" filter="url(#fGlow)" class="flick"/>
+    <g clip-path="url(#cylClip)"><rect x="92" y="69" width="38" height="40" fill="url(#gCylS)"/><g id="flutes">${[-26,-13,0,13,26,39].map(y=>`<rect x="96" y="${82+y}" width="30" height="5" rx="2.5" fill="#05070d" opacity=".75"/>`).join('')}</g><rect x="92" y="69" width="38" height="40" fill="url(#gShade)"/></g>
+    <rect x="92" y="69" width="38" height="40" rx="5" fill="none" stroke="#05060b"/><path d="M130,94 h6 v6 h-6z" fill="url(#gSteel)"/>
+    <path d="M128,66 h18 Q150,66 150,70 V76 H128 Z" fill="url(#gBlue)" stroke="#05060b"/><path d="M144,64 v4" stroke="#05070d" stroke-width="2"/>
+    <g id="ham" style="transform-box:view-box;transform-origin:148px 80px"><path d="M144,82 L146,70 Q150,58 162,52 L166,56 Q156,64 154,74 L152,84 Z" fill="url(#gBlue)" stroke="#05060b"/><path d="M158,55 l4,3 M156,58 l4,3 M154,61 l4,3" stroke="#7f8fb8" stroke-width=".8"/></g>
+    <circle cx="100" cy="112" r="1.8" fill="url(#gSteel)"/><circle cx="140" cy="112" r="1.8" fill="url(#gSteel)"/><path d="M98,114 H138" stroke="#7f8fb8" stroke-opacity=".3"/>
+   </g>
+   <g id="flash" opacity="0"><polygon points="4,77 -14,64 -6,74 -22,77 -6,80 -14,90" fill="#ffd23d" filter="url(#fGlow2)"/><circle cx="3" cy="77" r="5" fill="#fff"/></g>
+   <rect x="6" y="200" width="188" height="152" rx="12" fill="#070912" stroke="#1d2a45"/><text x="16" y="216" font-family="Orbitron" font-size="7" fill="#3d5878" letter-spacing="2">CYLINDER</text>
+   <circle cx="${cx}" cy="${cy+5}" r="64" fill="#000" opacity=".6" filter="url(#fSoft)"/>
+   <g id="cyl" style="transform-box:view-box;transform-origin:${cx}px ${cy}px;transform:rotate(${rvRot}deg)"><circle cx="${cx}" cy="${cy}" r="62" fill="url(#gSteel)" stroke="#05060b" stroke-width="2" filter="url(#fSpec)"/>${ch}<circle cx="${cx}" cy="${cy}" r="9" fill="url(#gSteel)" stroke="#05060b"/></g>
+   <ellipse cx="${cx-18}" cy="${cy-28}" rx="30" ry="12" fill="url(#gGlass)" transform="rotate(-30 ${cx-18} ${cy-28})"/>
+   <path d="M${cx-6},${cy-74} h12 l-6,8z" fill="#ff2050" filter="url(#fGlow)"/><text x="${cx+12}" y="${cy-67}" font-family="Share Tech Mono" font-size="7" fill="#ff6b84">FIRE</text>
+   <text id="rvt" x="182" y="216" text-anchor="end" font-family="Orbitron" font-weight="700" font-size="9" fill="#7ef9ff" filter="url(#fGlow)" opacity="0">CHAMBER -</text>`)},
+  async roll(v,dur){const cyl=Q('#cyl'),ham=Q('#ham'),fl=Q('#flutes'),t=Q('#rvt'),trig=Q('#trig');t.setAttribute('opacity',0);QA('.pri').forEach(p=>{p.setAttribute('fill','url(#gSteel)');p.removeAttribute('filter')});
+   await tween(180,u=>ham.style.transform=`rotate(${f1(-32*EZ.o(u))}deg)`);SFX.t(1600,.03,'square',.04);
    const want=((-(v-1)*60)%360+360)%360;let d=want-((rvRot%360)+360)%360;if(d<0)d+=360;const from=rvRot;rvRot+=360*3+d;let lastC=Math.floor(from/60);
-   await tween(dur*700,u=>{const r=from+(rvRot-from)*EZ.o(u);cyl.style.transform=`rotate(${r}deg)`;cyl.style.filter=u<.7?`blur(${f1(2*(1-u/.7))}px)`:'';const c=Math.floor(r/60);if(c!==lastC){lastC=c;SFX.t(2400,.012,'square',.03)}});
-   await sleep(120);await tween(180,u=>cw.setAttribute('transform',`translate(${f1(-69*EZ.i(u))},0) scale(${f1(1-.55*u)},1)`));cw.setAttribute('opacity',0);SFX.t(900,.04,'square',.06);SFX.t(500,.05,'square',.05,null,.04);
-   await sleep(140);await tween(60,u=>ham.style.transform=`rotate(${f1(30-30*u)}deg)`);
-   const f=Q('#flash');f.setAttribute('opacity',1);puff(75,-2,8);sparks(75,4,'#ffd23d',10);SFX.n(.3,.15,800);SFX.t(80,.3,'sawtooth',.07,30);
-   await tween(320,u=>f.setAttribute('opacity',1-u));const pr=Q(`.chm[data-n="${v}"] .pri`);if(pr){pr.setAttribute('fill','url(#gRed)');pr.setAttribute('filter','url(#fGlow)')}
-   cw.setAttribute('opacity',1);await tween(220,u=>cw.setAttribute('transform',`translate(${f1(-69*(1-EZ.o(u)))},0) scale(${f1(.45+.55*u)},1)`));cw.removeAttribute('transform');
+   await tween(dur*750,u=>{const r=from+(rvRot-from)*EZ.o(u);cyl.style.transform=`rotate(${r}deg)`;cyl.style.filter=u<.7?`blur(${f1(2*(1-u/.7))}px)`:'';fl.setAttribute('transform',`translate(0,${f1(((r/60)*13)%13)})`);const c=Math.floor(r/60);if(c!==lastC){lastC=c;SFX.t(2400,.012,'square',.03)}});
+   fl.removeAttribute('transform');await sleep(160);trig.setAttribute('transform','translate(2,0)');await tween(60,u=>ham.style.transform=`rotate(${f1(-32+32*u)}deg)`);
+   const f=Q('#flash');f.setAttribute('opacity',1);puff(2,74,8);sparks(4,77,'#ffd23d',10);SFX.n(.3,.15,800);SFX.t(80,.3,'sawtooth',.07,30);
+   const gun=Q('#gun');await tween(140,u=>gun.setAttribute('transform',`rotate(${f1(-4*Math.sin(u*Math.PI))} 150 120) translate(${f1(3*Math.sin(u*Math.PI))},0)`));gun.removeAttribute('transform');trig.removeAttribute('transform');
+   await tween(260,u=>f.setAttribute('opacity',1-u));const pr=Q(`.chm[data-n="${v}"] .pri`);if(pr){pr.setAttribute('fill','url(#gRed)');pr.setAttribute('filter','url(#fGlow)')}
    t.textContent='CHAMBER '+v;t.setAttribute('opacity',1)}},
  /* ---------- CRT terminal + keyboard + EXEC ---------- */
  terminal:{build(el){let keys='';for(let r=0;r<3;r++)for(let c=0;c<10;c++)keys+=`<rect x="${18+c*12.5+(r%2)*4}" y="${252+r*13}" width="10" height="10" rx="2" fill="url(#gMetalV)" stroke="#05060b"/>`;
