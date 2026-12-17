@@ -1643,18 +1643,18 @@ async function finishGame(){
  QUIET=false;showEnd()}
 function showEnd(){
  const anyAlive=S.players.some(p=>p.alive);
- const rows=[...S.players.map(p=>({name:p.name,color:p.color,alive:p.alive,score:p.alive?scoreHuman(p):0,fate:p.alive?(ENDINGS.find(e=>e.id===p.ending)||{}).t||'Survived':(p.cause==='psycho'?'Cyberpsychosis':'Dead — '+p.cause),human:true})),
-  ...S.rivals.map(r=>({name:RN(r.id),color:RIVALS[r.id].color,alive:r.alive,score:r.alive?scoreRival(r):0,fate:r.alive?'Reached Last Light':'Dead — '+r.cause,human:false}))].sort((a,b)=>b.score-a.score);
+ const rows=[...S.players.map(p=>({name:p.name,av:p.av,color:p.color,alive:p.alive,score:p.alive?scoreHuman(p):0,fate:p.alive?(ENDINGS.find(e=>e.id===p.ending)||{}).t||'Survived':(p.cause==='psycho'?'Cyberpsychosis':'Dead — '+p.cause),human:true})),
+  ...S.rivals.map(r=>({name:RN(r.id),av:RIVAV[r.id],color:RIVALS[r.id].color,alive:r.alive,score:r.alive?scoreRival(r):0,fate:r.alive?'Reached Last Light':'Dead — '+r.cause,human:false}))].sort((a,b)=>b.score-a.score);
  const best=rows.find(r=>r.alive);
  const solo=S.players.length===1,p0=S.players[0];
  let head,cls;
  if(solo){head=p0.alive?'YOU SURVIVED':p0.cause==='psycho'?'CYBERPSYCHOSIS':'FLATLINED';cls=p0.alive?'alive':'dead'}
  else{head=best?`${best.name.toUpperCase()} WINS`:'NO SURVIVORS';cls=best&&best.human?'alive':'dead'}
  const sub=solo&&p0.alive?`${rankName(scoreHuman(p0))} · ${fmt(scoreHuman(p0))} · ${best===rows.find(r=>r.human)?'richest survivor in the sprawl':'outlived — but not out-earned'}`:`Turn ${S.turn} · ${DIFFS[S.diff].name}`;
- const lives=S.players.map(p=>`<h3 style="color:${p.color};margin:18px 0 4px">${esc(p.name)}${p.alive?` · ${rankName(scoreHuman(p))}`:''}</h3><div class="epi">${epitaph(p)}</div>${lifeChart(p)}${breakdown(p)}<div class="storylist">${p.story.map(s=>`<div><span>T${s.t} · ${esc(s.d)}</span>${s.x}</div>`).join('')||'<div>Nothing anyone wrote down.</div>'}</div>`).join('');
+ const lives=S.players.map(p=>`<h3 style="color:${p.color};margin:18px 0 4px;display:flex;align-items:center;gap:10px"><span style="${p.alive?'':'filter:grayscale(.7);opacity:.6'}">${avatar(p.av,p.color,48)}</span>${esc(p.name)}${p.alive?` · ${rankName(scoreHuman(p))}`:''}</h3><div class="epi">${epitaph(p)}</div>${lifeChart(p)}${breakdown(p)}<div class="storylist">${p.story.map(s=>`<div><span>T${s.t} · ${esc(s.d)}</span>${s.x}</div>`).join('')||'<div>Nothing anyone wrote down.</div>'}</div>`).join('');
  const el=$('#end');el.innerHTML=`<div class="sp-panel"><div class="kicker">END OF THE ROAD</div><h1 class="end-h ${cls}">${esc(head)}</h1><div style="color:var(--dim);letter-spacing:.1em">${sub}</div>${lives}
   <div class="lbl">NET WORTH OVER TIME · eddies + turf + home</div>${worthChart()}
-  <div class="lbl">FINAL STANDINGS · only the living score</div><table class="tbl"><tr><th>#</th><th>NAME</th><th>FATE</th><th>SCORE</th></tr>${rows.map((r,i)=>`<tr><td>${r.alive?i+1:'—'}</td><td style="color:${r.color}">${esc(r.name)}${r.human?'':' <small style="color:var(--dim)">AI</small>'}</td><td>${esc(r.fate)}</td><td class="mono">${r.alive?fmt(r.score):'—'}</td></tr>`).join('')}</table>
+  <div class="lbl">FINAL STANDINGS · only the living score</div><table class="tbl"><tr><th>#</th><th>NAME</th><th>FATE</th><th>SCORE</th></tr>${rows.map((r,i)=>`<tr><td>${r.alive?i+1:'—'}</td><td style="color:${r.color}"><span style="display:inline-flex;align-items:center;gap:8px;vertical-align:middle"><span style="${r.alive?'':'filter:grayscale(.7);opacity:.55'}">${avatar(r.av,r.color,26)}</span>${esc(r.name)}</span>${r.human?'':' <small style="color:var(--dim)">AI</small>'}</td><td>${esc(r.fate)}</td><td class="mono">${r.alive?fmt(r.score):'—'}</td></tr>`).join('')}</table>
   <div class="opts" style="margin-top:16px"><button class="btn pri big" id="endNew">NEW RUN</button><button class="btn" id="endLog">FULL LOG</button></div><div id="endLogBox" style="display:none" class="storylist">${S.log.map(l=>`<div><span>T${l.t}</span>${l.x}</div>`).join('')}</div></div>`;
  el.classList.add('open');$('#endNew').onclick=()=>{el.classList.remove('open');showSetup()};$('#endLog').onclick=()=>{const b=$('#endLogBox');b.style.display=b.style.display==='none'?'block':'none'};
  if(anyAlive)SFX.good();else SFX.death()}
