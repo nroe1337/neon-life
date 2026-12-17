@@ -1211,7 +1211,7 @@ const ODDS={wheel:{v:[1,2,3,4,5,6],t:'1–6 · fair'},revolver:{v:[1,2,3,4,5,6],
 const oddsOf=k=>ODDS[k]||ODDS.wheel;
 function rollValue(){const o=oddsOf(SKIN);if(!o.w)return pick(o.v);let r=rnd()*o.w.reduce((a,b)=>a+b,0);for(let i=0;i<o.v.length;i++){if((r-=o.w[i])<0)return o.v[i]}return o.v[0]}
 const BIG=new Set(['revolver','dice','slot','tarot','drone','ice']);
-async function spin(v=rollValue(),dur=2.8){if(AUTO())return v;SFX.init();const big=BIG.has(SKIN)&&dur>=2;
+async function spin(v=rollValue(),dur=2.8){if(AUTO())return v;SFX.init();const big=false;
  if(big){document.body.classList.add('bigmode');await sleep(260)}
  try{await (SKINS[SKIN]||SKINS.wheel).roll(v,dur);SFX.land();if(big)await sleep(750)}finally{if(big)document.body.classList.remove('bigmode')}return v}
 /* ===================== movement ===================== */
